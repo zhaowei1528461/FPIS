@@ -63,6 +63,16 @@ dd { margin: 0; text-align: right; font-weight: 600; overflow-wrap: anywhere; }
 .legend i.global-plan-line { width: 17px; height: 3px; border-radius: 2px; background: #813eca; }
 .legend i.local-plan-line { width: 17px; height: 3px; border-radius: 2px; background: #079969; }
 .legend span[hidden] { display: none; }
+.map-panel:not(.sumo-chase) .chase-only, .sumo-chase .map-only, .sumo-chase #local-plan-legend { display: none; }
+.sumo-chase .ego { background: #114364; }
+.sumo-chase .npc { background: #9aafbe; }
+#sumo-guide-label::before { content: ""; width: 17px; height: 5px; border-radius: 2px; background: #22c6fb; }
+.sumo-chase #map-detail { top: auto; bottom: .8rem; max-width: calc(100% - 150px); }
+.sumo-chase .map-buttons button { background: #f7fbffdf; color: #103c53; border-color: #ffffff70; }
+.sumo-chase .map-buttons button:hover { background: #fff; }
+#map-fullscreen svg { vertical-align: middle; }
+#map-fullscreen[aria-pressed="false"] path:last-child, #map-fullscreen[aria-pressed="true"] path:first-child { display: none; }
+#map-view:fullscreen { height: 100%; border: 0; }
 .ego { background: #087baf; } .npc { background: #d47a27; } .start { background: #13826e; } .destination { background: #a03563; }
 .trail-option { margin-left: auto; font-size: inherit; cursor: pointer; }
 .trail-option input { width: auto; margin: 0; accent-color: #17665e; }
@@ -85,3 +95,9 @@ dd { margin: 0; text-align: right; font-weight: 600; overflow-wrap: anywhere; }
 @media (max-width: 1000px) { .map-title { flex-wrap: wrap; } .map-actions { justify-content: flex-start; } }
 @media (max-width: 820px) { .control-charts { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 650px) { .top { flex-wrap: wrap; } main { grid-template-columns: 1fr; } #map-view { height: 420px; } .readings dl { grid-template-columns: 1fr; } }
+@media (max-width: 650px) {
+  .local-sumo .content { display: contents; }
+  .local-sumo .map-panel { order: -1; }
+  .local-sumo .map-actions { align-items: center; }
+  .local-sumo .map-actions button { padding: .46rem .52rem; font-size: .75rem; }
+}

@@ -1,4 +1,4 @@
-import {makeMap} from "./map.js?v=20261212-1";
+import {makeMap} from "./map.js?v=20261216-1";
 import {FeedRate, TrailStore} from "./tracking.js?v=20261209-4";
 import {makeControlCharts} from "./control-charts.js?v=20261212-1";
 
@@ -96,6 +96,8 @@ function draw() {
   });
   const showBackground = byId("show-bg-trails").checked;
   map.render({
+    localSumo, preview:localSumo && !taskId,
+    source:historical ? "历史末帧" : localEgoSource === "csv" ? "轨迹回放" : "实车定位",
     start: state?.task?.start ?? point("start"),
     destination: state?.task?.destination ?? point("destination"),
     actors, egoPaths:egoTrails.paths(), globalPlan:globalPlan?.line, localPlan:state?.control_telemetry?.points,
@@ -379,6 +381,7 @@ form.addEventListener("submit", event => {
     }
     followActive = true;
     choose(value.task_id);
+    if (localSumo) selectView("chase");
     if (staged) await updateActiveTask();
     await populateTasks();
     if (!staged) await post("/api/tasks/" + value.task_id + "/start");
@@ -471,6 +474,21 @@ byId("fit").onclick = () => {
 };
 byId("zoom-in").onclick = () => map.zoom(1.3);
 byId("zoom-out").onclick = () => map.zoom(1 / 1.3);
+const mapView = byId("map-view");
+const fullscreen = byId("map-fullscreen");
+fullscreen.onclick = async () => {
+  try {
+    if (document.fullscreenElement === mapView) await document.exitFullscreen();
+    else await mapView.requestFullscreen();
+  } catch {
+    setNotice("浏览器未允许地图全屏");
+  }
+};
+document.addEventListener("fullscreenchange", () => {
+  const active = document.fullscreenElement === mapView;
+  fullscreen.setAttribute("aria-label", active ? "退出全屏" : "地图全屏");
+  fullscreen.setAttribute("aria-pressed", String(active));
+});
 
 async function updateVehicles() {
   try {
@@ -481,7 +499,10 @@ async function updateVehicles() {
     staged = vehicle.staged === true;
     if (vehicle.local_scenario && !localSumo) {
       localSumo = true;
+      document.body.classList.add("local-sumo");
       localEgoSource = vehicle.local_scenario.ego_source;
+      fullscreen.hidden = !document.fullscreenEnabled;
+      selectView("chase");
       byId("control-telemetry").hidden = false;
       document.title = "南湖本机 SUMO 测试平台";
       display("platform-subtitle", (localEgoSource === "csv" ? "实车轨迹回放" : "实车定位") + " · SUMO 背景车");

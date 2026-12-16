@@ -1,0 +1,195 @@
+{
+  "exit_code": 0,
+  "checkpoint": "C:\\Users\\MEC\\Desktop\\dreamer_huifang_10_21\\docs\\stage4_velocity_update\\velocity_cli_smoke\\latest.pt",
+  "checkpoint_sha256": "aac55b680a8abcca0795b43adc63cacee36a9f35ed1e3f036c924966404a17cf",
+  "device": "cpu",
+  "checkpoint_epoch": 32,
+  "optimization_steps": 32,
+  "prediction_type": "v_prediction",
+  "samples_per_window": 4,
+  "trajectory_space": "velocity",
+  "motion_limits": {
+    "max_speed": 40.0,
+    "max_accel": 4.0,
+    "max_decel": 8.0,
+    "max_jerk": 15.0,
+    "max_yaw_rate": 1.0,
+    "max_lateral_accel": 4.0
+  },
+  "splits": {
+    "train": {
+      "coverage": {
+        "selected_windows": 8,
+        "selected_episodes": 1,
+        "selected_parent_groups": 1,
+        "full_split_episodes": 1,
+        "full_split_parent_groups": 1,
+        "full_split_windows": 552
+      },
+      "metrics": {
+        "mean_ADE_m": 2.1465403652951993,
+        "mean_FDE_m": 4.119593059596538,
+        "minADE_m": 1.6839488303617602,
+        "minFDE_m": 3.126980195148498,
+        "endpoint_diversity_m": 1.634215423243975,
+        "constant_velocity_ADE_m": 2.24553552944326,
+        "constant_velocity_FDE_m": 5.2989110852914205
+      },
+      "sources": {
+        "predicted": {
+          "trajectories": 32,
+          "motion_valid_rate": 0.0,
+          "violation_counts": {
+            "max_accel": 32,
+            "max_decel": 11,
+            "max_jerk": 32,
+            "max_yaw_rate": 32,
+            "max_lateral_accel": 32
+          },
+          "peak_p95": {
+            "max_speed": 4.771955092995732,
+            "max_accel": 10.645236309231167,
+            "max_decel": 11.823862359613585,
+            "max_jerk": 105.44351048948695,
+            "max_yaw_rate": 4.931371156218836,
+            "max_lateral_accel": 11.036977168826862,
+            "initial_velocity_jump_m_per_s": 2.267866565899373,
+            "interior_jerk_after_first_3_intervals": 105.44351048948695
+          },
+          "road_checked_samples": 0,
+          "road_valid_rate": null,
+          "worst_jerk_case": {
+            "episode_id": "c4c745e14ccbd182d2815682",
+            "target_id": "obs_010",
+            "window_index": 2,
+            "failures": [
+              "max_accel",
+              "max_decel",
+              "max_jerk",
+              "max_yaw_rate",
+              "max_lateral_accel"
+            ],
+            "peaks": {
+              "max_speed": 4.806615275254741,
+              "max_accel": 8.795028447140806,
+              "max_decel": 10.248046654655532,
+              "max_jerk": 107.23751263485025,
+              "max_yaw_rate": 3.364787359175204,
+              "max_lateral_accel": 9.33067199993529,
+              "initial_velocity_jump_m_per_s": 1.7765108858125764,
+              "interior_jerk_after_first_3_intervals": 107.23751263485025
+            }
+          }
+        },
+        "recorded_states": {
+          "trajectories": 8,
+          "motion_valid_rate": 1.0,
+          "violation_counts": {},
+          "peak_p95": {
+            "max_speed": 3.498736426306423,
+            "max_accel": 0.7885490334773629,
+            "max_decel": 1.664296387343959,
+            "max_jerk": 9.617551234602917,
+            "max_yaw_rate": 0.05494320207481595,
+            "max_lateral_accel": 0.18743363459699253,
+            "initial_velocity_jump_m_per_s": 0.24373945856482468,
+            "interior_jerk_after_first_3_intervals": 7.096982907382452
+          },
+          "road_checked_samples": 0,
+          "road_valid_rate": null,
+          "worst_jerk_case": {
+            "episode_id": "c4c745e14ccbd182d2815682",
+            "target_id": "obs_012",
+            "window_index": 6,
+            "failures": [],
+            "peaks": {
+              "max_speed": 3.092690040515728,
+              "max_accel": 0.4521263833456968,
+              "max_decel": 1.5268617126477435,
+              "max_jerk": 12.151740476490339,
+              "max_yaw_rate": 0.030581478902251824,
+              "max_lateral_accel": 0.06640559918758862,
+              "initial_velocity_jump_m_per_s": 0.2711803212323729,
+              "interior_jerk_after_first_3_intervals": 8.273943049997314
+            }
+          }
+        },
+        "recorded_xy_reconstructed": {
+          "trajectories": 8,
+          "motion_valid_rate": 1.0,
+          "violation_counts": {},
+          "peak_p95": {
+            "max_speed": 3.492010502019538,
+            "max_accel": 0.7878178667793162,
+            "max_decel": 1.6667572399280968,
+            "max_jerk": 10.122145649826384,
+            "max_yaw_rate": 0.3262279641044604,
+            "max_lateral_accel": 1.0292496470306167,
+            "initial_velocity_jump_m_per_s": 0.2449363700137106,
+            "interior_jerk_after_first_3_intervals": 7.548552604315633
+          },
+          "road_checked_samples": 0,
+          "road_valid_rate": null,
+          "worst_jerk_case": {
+            "episode_id": "c4c745e14ccbd182d2815682",
+            "target_id": "obs_012",
+            "window_index": 6,
+            "failures": [],
+            "peaks": {
+              "max_speed": 3.0898301956045606,
+              "max_accel": 0.4526259163048207,
+              "max_decel": 1.5254171679517026,
+              "max_jerk": 12.225370235395923,
+              "max_yaw_rate": 0.30711717776578007,
+              "max_lateral_accel": 0.4822824678549089,
+              "initial_velocity_jump_m_per_s": 0.27418323374910514,
+              "interior_jerk_after_first_3_intervals": 8.265996319225533
+            }
+          }
+        },
+        "constant_velocity": {
+          "trajectories": 8,
+          "motion_valid_rate": 1.0,
+          "violation_counts": {},
+          "peak_p95": {
+            "max_speed": 3.4647294209549226,
+            "max_accel": 1.4205868385695642e-12,
+            "max_decel": 1.501575011451351e-12,
+            "max_jerk": 4.774852987880766,
+            "max_yaw_rate": 1.552979966845669e-12,
+            "max_lateral_accel": 2.889648657466687e-12,
+            "initial_velocity_jump_m_per_s": 2.8986635222271803e-13,
+            "interior_jerk_after_first_3_intervals": 3.1278723797216616e-11
+          },
+          "road_checked_samples": 0,
+          "road_valid_rate": null,
+          "worst_jerk_case": {
+            "episode_id": "c4c745e14ccbd182d2815682",
+            "target_id": "obs_012",
+            "window_index": 6,
+            "failures": [],
+            "peaks": {
+              "max_speed": 3.3638630846184796,
+              "max_accel": 8.159322498433873e-13,
+              "max_decel": 8.159322498429175e-13,
+              "max_jerk": 5.372306392359687,
+              "max_yaw_rate": 8.526512829121202e-13,
+              "max_lateral_accel": 2.866668659730409e-12,
+              "initial_velocity_jump_m_per_s": 2.979263071916035e-13,
+              "interior_jerk_after_first_3_intervals": 2.929642751054232e-11
+            }
+          }
+        }
+      },
+      "target_selection": "fixed training hash at epoch0"
+    }
+  },
+  "simulation_verified": false,
+  "notes": [
+    "Violation counts overlap; each failed trajectory may violate multiple thresholds.",
+    "Recorded positions and constant velocity use the same state reconstruction as generated candidates.",
+    "Train target choices are frozen at epoch0 for this audit; optimization varies targets each epoch.",
+    "Road checks use current bound geometry; map identity at recording is not certified.",
+    "All motion limits are provisional and are not calibrated per vehicle type."
+  ]
+}

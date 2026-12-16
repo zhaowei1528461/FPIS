@@ -1,0 +1,43 @@
+{
+  "zip": "C:\\Users\\MEC\\Desktop\\dreamer_huifang_10_21\\artifacts\\stage4_velocity_space_update.zip",
+  "zip_bytes": 17264,
+  "zip_sha256": "4af49fe8cb3ba908e771a6fb2c0b3a92f27bb89501d6536497d18e18a1099d3e",
+  "patch_sha256": "eb179468abae7c4fe0fea738b3395d1c46b8ac739a8b5fcafae709867d7cbba6",
+  "changed_files": 7,
+  "new_files": 3,
+  "dry_run_and_apply": [
+    {
+      "dry_run": true,
+      "returncode": 0,
+      "stdout": "checking file embodied/envs/trajectory_diffusion.py\nchecking file embodied/envs/train_trajectory_diffusion.py\nchecking file embodied/envs/trajectory_training.py\nchecking file embodied/envs/audit_trajectory_motion.py\nchecking file tests/test_trajectory_diffusion.py\nchecking file tests/test_trajectory_training.py\nchecking file docs/long_tail_stage4.md\nchecking file embodied/envs/trajectory_codec.py\nchecking file tests/test_trajectory_codec.py\nchecking file docs/stage4_velocity_space.md\n",
+      "stderr": ""
+    },
+    {
+      "dry_run": false,
+      "returncode": 0,
+      "stdout": "patching file embodied/envs/trajectory_diffusion.py\npatching file embodied/envs/train_trajectory_diffusion.py\npatching file embodied/envs/trajectory_training.py\npatching file embodied/envs/audit_trajectory_motion.py\npatching file tests/test_trajectory_diffusion.py\npatching file tests/test_trajectory_training.py\npatching file docs/long_tail_stage4.md\npatching file embodied/envs/trajectory_codec.py\npatching file tests/test_trajectory_codec.py\npatching file docs/stage4_velocity_space.md\n",
+      "stderr": ""
+    }
+  ],
+  "all_applied_files_match": true,
+  "zip_crc_passed": true,
+  "frozen_data_unchanged": true,
+  "legacy_checkpoints_outputs_equal": true,
+  "full_suite": {
+    "tests": 194,
+    "seconds": 48.985,
+    "result": "OK"
+  },
+  "file_sha256_lf_after": {
+    "embodied/envs/trajectory_diffusion.py": "f82926d02dd94d418a1f24557c73b6b0d5c22bba3d33217726e126915640a353",
+    "embodied/envs/train_trajectory_diffusion.py": "0f1c18145613fc27db56b3a74de203e1d50c30f29ae38e305dfdead3000c1a87",
+    "embodied/envs/trajectory_training.py": "3446994dee2b980e1efce428cf9b061964eb4f5eecf449a4d8217b126f9b7757",
+    "embodied/envs/audit_trajectory_motion.py": "55ca564d4435e86dbb6fc2e922d49251909f8cdfdcbd4e54b537203763e86071",
+    "tests/test_trajectory_diffusion.py": "dd38f75ae5888c51fc80082446c899164cf8561946c1d922b61645ccdd85a370",
+    "tests/test_trajectory_training.py": "087e092b441110c357f9b9aa6778c6cf062e39e9e9ddc85f0abb13cf8e975229",
+    "docs/long_tail_stage4.md": "f750d8f67a8c31e58f859b1d6f0465e1291403f237e163f3d2b502b765ede09d",
+    "embodied/envs/trajectory_codec.py": "a4fff733624891f6f58aafac23ade72514568d47276b241c76ba65e758330fba",
+    "tests/test_trajectory_codec.py": "e68781769cec0bebd390f99340ac7e75e7e254091c5dc72a0316c2dfcebc42b0",
+    "docs/stage4_velocity_space.md": "2607080460162544cd9340c5c040164286c92776ba3695d15ddb5e74a77d6a6c"
+  }
+}

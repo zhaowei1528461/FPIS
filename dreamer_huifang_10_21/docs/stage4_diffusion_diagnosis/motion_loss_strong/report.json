@@ -1,0 +1,344 @@
+{
+  "scope": "fixed eight TRAIN windows, not independent validation",
+  "weights": [
+    0.1,
+    0.1,
+    0.1
+  ],
+  "scales": [
+    5.0,
+    5.0,
+    15.0
+  ],
+  "base": "v_prediction",
+  "probes": {
+    "0": {
+      "constant_velocity": {
+        "mean_ADE_m": 2.24553552944326,
+        "mean_FDE_m": 5.2989110852914205,
+        "minADE_m": 2.24553552944326,
+        "minFDE_m": 5.2989110852914205,
+        "endpoint_diversity_m": 0.0
+      },
+      "noise_and_x0_errors_by_t": {
+        "0": {
+          "alpha_bar": 0.9993687272071838,
+          "epsilon_MSE": 1.1335123777389526,
+          "x0_RMSE_normalized": 0.026758316904306412,
+          "epsilon_error_amplification": 0.025133077055215836
+        },
+        "25": {
+          "alpha_bar": 0.8356205821037292,
+          "epsilon_MSE": 0.8831513524055481,
+          "x0_RMSE_normalized": 0.41680869460105896,
+          "epsilon_error_amplification": 0.4435260593891144
+        },
+        "50": {
+          "alpha_bar": 0.47826462984085083,
+          "epsilon_MSE": 0.36604630947113037,
+          "x0_RMSE_normalized": 0.6319155097007751,
+          "epsilon_error_amplification": 1.044458031654358
+        },
+        "75": {
+          "alpha_bar": 0.1334948092699051,
+          "epsilon_MSE": 0.067134328186512,
+          "x0_RMSE_normalized": 0.6601243019104004,
+          "epsilon_error_amplification": 2.547729969024658
+        },
+        "98": {
+          "alpha_bar": 0.00024285723338834941,
+          "epsilon_MSE": 9.687708370620385e-05,
+          "x0_RMSE_normalized": 0.6315130591392517,
+          "epsilon_error_amplification": 64.16108703613281
+        },
+        "99": {
+          "alpha_bar": 2.428572258850181e-07,
+          "epsilon_MSE": 9.69739630818367e-08,
+          "x0_RMSE_normalized": 0.6319019198417664,
+          "epsilon_error_amplification": 2029.197998046875
+        }
+      },
+      "ddim_20": {
+        "mean_ADE_m": 25.86676119458579,
+        "mean_FDE_m": 25.990132085248746,
+        "minADE_m": 23.77145544777764,
+        "minFDE_m": 14.462318631059466,
+        "endpoint_diversity_m": 36.35786337613933,
+        "max_abs_normalized_xy": 4.724849224090576,
+        "motion_valid_rate": 0.0,
+        "elapsed_seconds": 0.47050140000000074
+      },
+      "ddim_100": {
+        "mean_ADE_m": 26.836362520211438,
+        "mean_FDE_m": 27.118157477319357,
+        "minADE_m": 24.67922133992319,
+        "minFDE_m": 14.990265859866259,
+        "endpoint_diversity_m": 38.16314745740795,
+        "max_abs_normalized_xy": 4.92760705947876,
+        "motion_valid_rate": 0.0,
+        "elapsed_seconds": 2.1717620999999996
+      },
+      "ddpm_100": {
+        "mean_ADE_m": 26.259977869848182,
+        "mean_FDE_m": 22.967835167718803,
+        "minADE_m": 24.0844679445165,
+        "minFDE_m": 11.348456391857123,
+        "endpoint_diversity_m": 30.58260436620562,
+        "max_abs_normalized_xy": 4.682768821716309,
+        "motion_valid_rate": 0.0,
+        "elapsed_seconds": 2.266555499999999
+      },
+      "motion_peaks_p95": {
+        "jerk": 33323.76754924295,
+        "accel": 4056.09991521133,
+        "initial_velocity_jump": 230.05520351510424
+      }
+    },
+    "128": {
+      "constant_velocity": {
+        "mean_ADE_m": 2.24553552944326,
+        "mean_FDE_m": 5.2989110852914205,
+        "minADE_m": 2.24553552944326,
+        "minFDE_m": 5.2989110852914205,
+        "endpoint_diversity_m": 0.0
+      },
+      "noise_and_x0_errors_by_t": {
+        "0": {
+          "alpha_bar": 0.9993687272071838,
+          "epsilon_MSE": 0.98233962059021,
+          "x0_RMSE_normalized": 0.024910157546401024,
+          "epsilon_error_amplification": 0.025133077055215836
+        },
+        "25": {
+          "alpha_bar": 0.8356205821037292,
+          "epsilon_MSE": 0.5089222192764282,
+          "x0_RMSE_normalized": 0.31640610098838806,
+          "epsilon_error_amplification": 0.4435260593891144
+        },
+        "50": {
+          "alpha_bar": 0.47826462984085083,
+          "epsilon_MSE": 0.21155808866024017,
+          "x0_RMSE_normalized": 0.4804031252861023,
+          "epsilon_error_amplification": 1.044458031654358
+        },
+        "75": {
+          "alpha_bar": 0.1334948092699051,
+          "epsilon_MSE": 0.04661200940608978,
+          "x0_RMSE_normalized": 0.5500501990318298,
+          "epsilon_error_amplification": 2.547729969024658
+        },
+        "98": {
+          "alpha_bar": 0.00024285723338834941,
+          "epsilon_MSE": 9.314565977547318e-05,
+          "x0_RMSE_normalized": 0.6192308068275452,
+          "epsilon_error_amplification": 64.16108703613281
+        },
+        "99": {
+          "alpha_bar": 2.428572258850181e-07,
+          "epsilon_MSE": 9.434347703063395e-08,
+          "x0_RMSE_normalized": 0.6232625246047974,
+          "epsilon_error_amplification": 2029.197998046875
+        }
+      },
+      "ddim_20": {
+        "mean_ADE_m": 19.00195159566257,
+        "mean_FDE_m": 23.002677233869605,
+        "minADE_m": 16.866420435042123,
+        "minFDE_m": 12.781386108548986,
+        "endpoint_diversity_m": 30.619604621867136,
+        "max_abs_normalized_xy": 3.3122456073760986,
+        "motion_valid_rate": 0.0,
+        "elapsed_seconds": 0.4596909999999994
+      },
+      "ddim_100": {
+        "mean_ADE_m": 19.706543087647155,
+        "mean_FDE_m": 24.070509405273064,
+        "minADE_m": 17.497130182337315,
+        "minFDE_m": 13.284877788510343,
+        "endpoint_diversity_m": 32.296347685745026,
+        "max_abs_normalized_xy": 3.484282970428467,
+        "motion_valid_rate": 0.0,
+        "elapsed_seconds": 2.1871250000000018
+      },
+      "ddpm_100": {
+        "mean_ADE_m": 20.26110354280354,
+        "mean_FDE_m": 20.133252400185153,
+        "minADE_m": 17.861909664150566,
+        "minFDE_m": 8.876820410997226,
+        "endpoint_diversity_m": 27.28833048749729,
+        "max_abs_normalized_xy": 3.4685635566711426,
+        "motion_valid_rate": 0.0,
+        "elapsed_seconds": 2.209270700000001
+      },
+      "motion_peaks_p95": {
+        "jerk": 17281.848390549098,
+        "accel": 1831.1427095523043,
+        "initial_velocity_jump": 177.12731701555307
+      }
+    },
+    "512": {
+      "constant_velocity": {
+        "mean_ADE_m": 2.24553552944326,
+        "mean_FDE_m": 5.2989110852914205,
+        "minADE_m": 2.24553552944326,
+        "minFDE_m": 5.2989110852914205,
+        "endpoint_diversity_m": 0.0
+      },
+      "noise_and_x0_errors_by_t": {
+        "0": {
+          "alpha_bar": 0.9993687272071838,
+          "epsilon_MSE": 0.7248660326004028,
+          "x0_RMSE_normalized": 0.021398067474365234,
+          "epsilon_error_amplification": 0.025133077055215836
+        },
+        "25": {
+          "alpha_bar": 0.8356205821037292,
+          "epsilon_MSE": 0.2606932818889618,
+          "x0_RMSE_normalized": 0.2264561504125595,
+          "epsilon_error_amplification": 0.4435260593891144
+        },
+        "50": {
+          "alpha_bar": 0.47826462984085083,
+          "epsilon_MSE": 0.13744769990444183,
+          "x0_RMSE_normalized": 0.3872217833995819,
+          "epsilon_error_amplification": 1.044458031654358
+        },
+        "75": {
+          "alpha_bar": 0.1334948092699051,
+          "epsilon_MSE": 0.043853260576725006,
+          "x0_RMSE_normalized": 0.5335244536399841,
+          "epsilon_error_amplification": 2.547729969024658
+        },
+        "98": {
+          "alpha_bar": 0.00024285723338834941,
+          "epsilon_MSE": 8.363476808881387e-05,
+          "x0_RMSE_normalized": 0.5867659449577332,
+          "epsilon_error_amplification": 64.16108703613281
+        },
+        "99": {
+          "alpha_bar": 2.428572258850181e-07,
+          "epsilon_MSE": 8.41961593778251e-08,
+          "x0_RMSE_normalized": 0.5887998938560486,
+          "epsilon_error_amplification": 2029.197998046875
+        }
+      },
+      "ddim_20": {
+        "mean_ADE_m": 14.59224837692643,
+        "mean_FDE_m": 19.54119179251407,
+        "minADE_m": 12.435086046926298,
+        "minFDE_m": 10.435754313378101,
+        "endpoint_diversity_m": 25.491446621575506,
+        "max_abs_normalized_xy": 2.8261866569519043,
+        "motion_valid_rate": 0.0,
+        "elapsed_seconds": 0.4597083999999967
+      },
+      "ddim_100": {
+        "mean_ADE_m": 14.967075412090285,
+        "mean_FDE_m": 20.337250388323916,
+        "minADE_m": 12.691950862399434,
+        "minFDE_m": 10.78712776492735,
+        "endpoint_diversity_m": 26.805530348582824,
+        "max_abs_normalized_xy": 2.965054512023926,
+        "motion_valid_rate": 0.0,
+        "elapsed_seconds": 2.131961099999998
+      },
+      "ddpm_100": {
+        "mean_ADE_m": 14.115723283873114,
+        "mean_FDE_m": 16.594980100573775,
+        "minADE_m": 11.676790992355269,
+        "minFDE_m": 8.353738458095226,
+        "endpoint_diversity_m": 21.05742017711798,
+        "max_abs_normalized_xy": 1.9361777305603027,
+        "motion_valid_rate": 0.0,
+        "elapsed_seconds": 2.2336223000000004
+      },
+      "motion_peaks_p95": {
+        "jerk": 8617.26407880214,
+        "accel": 980.510328297577,
+        "initial_velocity_jump": 116.60157915242665
+      }
+    },
+    "1024": {
+      "constant_velocity": {
+        "mean_ADE_m": 2.24553552944326,
+        "mean_FDE_m": 5.2989110852914205,
+        "minADE_m": 2.24553552944326,
+        "minFDE_m": 5.2989110852914205,
+        "endpoint_diversity_m": 0.0
+      },
+      "noise_and_x0_errors_by_t": {
+        "0": {
+          "alpha_bar": 0.9993687272071838,
+          "epsilon_MSE": 0.6431570053100586,
+          "x0_RMSE_normalized": 0.02015599049627781,
+          "epsilon_error_amplification": 0.025133077055215836
+        },
+        "25": {
+          "alpha_bar": 0.8356205821037292,
+          "epsilon_MSE": 0.17924626171588898,
+          "x0_RMSE_normalized": 0.1877777874469757,
+          "epsilon_error_amplification": 0.4435260593891144
+        },
+        "50": {
+          "alpha_bar": 0.47826462984085083,
+          "epsilon_MSE": 0.1174636036157608,
+          "x0_RMSE_normalized": 0.35796672105789185,
+          "epsilon_error_amplification": 1.044458031654358
+        },
+        "75": {
+          "alpha_bar": 0.1334948092699051,
+          "epsilon_MSE": 0.03999798372387886,
+          "x0_RMSE_normalized": 0.509533166885376,
+          "epsilon_error_amplification": 2.547729969024658
+        },
+        "98": {
+          "alpha_bar": 0.00024285723338834941,
+          "epsilon_MSE": 7.751781231490895e-05,
+          "x0_RMSE_normalized": 0.5649011731147766,
+          "epsilon_error_amplification": 64.16108703613281
+        },
+        "99": {
+          "alpha_bar": 2.428572258850181e-07,
+          "epsilon_MSE": 7.772595012056627e-08,
+          "x0_RMSE_normalized": 0.5657225847244263,
+          "epsilon_error_amplification": 2029.197998046875
+        }
+      },
+      "ddim_20": {
+        "mean_ADE_m": 12.119345196976244,
+        "mean_FDE_m": 18.353015353119506,
+        "minADE_m": 9.920686827162754,
+        "minFDE_m": 10.571965832777014,
+        "endpoint_diversity_m": 22.76158523317085,
+        "max_abs_normalized_xy": 2.515312671661377,
+        "motion_valid_rate": 0.0,
+        "elapsed_seconds": 0.5480160999999981
+      },
+      "ddim_100": {
+        "mean_ADE_m": 12.305329344227761,
+        "mean_FDE_m": 18.958418385296078,
+        "minADE_m": 10.02196858732762,
+        "minFDE_m": 10.852357982113917,
+        "endpoint_diversity_m": 23.763923648550037,
+        "max_abs_normalized_xy": 2.6132969856262207,
+        "motion_valid_rate": 0.0,
+        "elapsed_seconds": 2.2103699000000034
+      },
+      "ddpm_100": {
+        "mean_ADE_m": 10.771621470417303,
+        "mean_FDE_m": 14.445878665681285,
+        "minADE_m": 8.146114983391286,
+        "minFDE_m": 7.375949592572583,
+        "endpoint_diversity_m": 17.03359635755658,
+        "max_abs_normalized_xy": 1.6803960800170898,
+        "motion_valid_rate": 0.0,
+        "elapsed_seconds": 2.1658541999999983
+      },
+      "motion_peaks_p95": {
+        "jerk": 6146.46138960039,
+        "accel": 671.5913215804304,
+        "initial_velocity_jump": 82.39020447162252
+      }
+    }
+  }
+}

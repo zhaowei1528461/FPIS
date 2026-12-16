@@ -1,0 +1,11 @@
+{
+  "archive": "C:\\Users\\MEC\\Desktop\\dreamer_huifang_10_21\\artifacts\\stage4_motion_audit.zip",
+  "bytes": 6509,
+  "sha256": "87d7ef76c4dc79a0cf4f18c284d6455880260d6e13cf42818caaf48b1b3e4d6c",
+  "files": [
+    "embodied/envs/audit_trajectory_motion.py",
+    "docs/stage4_motion_audit.md"
+  ],
+  "crc_passed": true,
+  "training_and_validator_modules_changed": false
+}

@@ -1,0 +1,455 @@
+diff --git a/embodied/envs/trajectory_diffusion.py b/embodied/envs/trajectory_diffusion.py
+--- a/embodied/envs/trajectory_diffusion.py
++++ b/embodied/envs/trajectory_diffusion.py
+@@ -6,8 +6,10 @@
+ 
+ try:
+     from .trajectory_denoiser import ConditionalTrajectoryDenoiser
++    from .trajectory_codec import TrajectoryCodec
+ except ImportError:
+     from trajectory_denoiser import ConditionalTrajectoryDenoiser
++    from trajectory_codec import TrajectoryCodec
+ 
+ 
+ def _extract(values, time, shape):
+@@ -15,12 +17,14 @@
+ 
+ 
+ class TrajectoryDiffusion(nn.Module):
+-    def __init__(self, denoiser, config):
++    def __init__(self, denoiser, config, normalizer=None):
+         super().__init__()
+         self.denoiser, self.config = denoiser, dict(config)
+         self.prediction_type = config.get('prediction_type', 'epsilon')
+         if self.prediction_type not in ('epsilon', 'v_prediction'):
+             raise ValueError('Unknown diffusion prediction type')
++        self.trajectory_space = config.get('trajectory_space', 'position')
++        self.codec = TrajectoryCodec(self.trajectory_space, config.get('dt'), normalizer)
+         self.num_steps, self.future = int(config.get('diffusion_steps', 100)), int(config['future'])
+         if self.num_steps < 2:
+             raise ValueError('At least two diffusion steps required')
+@@ -74,6 +78,9 @@
+         if not torch.isfinite(future_xy[mask]).all():
+             raise ValueError('Nonfinite active future label')
+         start = torch.where(mask[..., None], future_xy, torch.zeros_like(future_xy))
++        if self.trajectory_space == 'velocity' and not mask.all():
++            raise ValueError('Velocity trajectory space requires complete future masks')
++        start = self.codec.encode_future(start, condition)
+         t = torch.randint(self.num_steps, (len(start),), device=start.device) if t is None else t
+         noise = torch.randn_like(start) if noise is None else noise
+         prediction = self.denoiser(self.q_sample(start, t, noise), t, condition)
+@@ -121,7 +128,7 @@
+                     x = prev_bar.sqrt()*start+torch.sqrt((1-prev_bar-sigma**2).clamp(min=0))*epsilon
+                     if eta and previous >= 0:
+                         x = x+sigma*torch.randn(shape, device=x.device, dtype=x.dtype, generator=generator)
+-            return x.reshape(batch, num_samples, self.future, 2)
++            return self.codec.decode_samples(x.reshape(batch, num_samples, self.future, 2), condition)
+         finally:
+             self.train(training)
+ 
+@@ -133,7 +140,7 @@
+     std = torch.as_tensor(normalizer['std'])
+     if mean.shape != (8,) or std.shape != (8,) or not torch.isfinite(mean).all() or not torch.isfinite(std).all() or (std <= 0).any():
+         raise ValueError('Invalid eight-field normalizer')
+-    return TrajectoryDiffusion(ConditionalTrajectoryDenoiser(config, normalizer), config)
++    return TrajectoryDiffusion(ConditionalTrajectoryDenoiser(config, normalizer), config, normalizer)
+ 
+ 
+ def collate_samples(samples):
+diff --git a/embodied/envs/train_trajectory_diffusion.py b/embodied/envs/train_trajectory_diffusion.py
+--- a/embodied/envs/train_trajectory_diffusion.py
++++ b/embodied/envs/train_trajectory_diffusion.py
+@@ -32,6 +32,8 @@
+     parser.add_argument('--beta-schedule', choices=('cosine', 'linear'), default='cosine')
+     parser.add_argument('--prediction-type', choices=('epsilon', 'v_prediction'), default='epsilon',
+                         help='v_prediction avoids inverse terminal-signal amplification; stored in checkpoint')
++    parser.add_argument('--trajectory-space', choices=('position', 'velocity'), default='position',
++                        help='velocity integrates interval velocities from the recorded anchor; recommended with v_prediction')
+     parser.add_argument('--sampling-steps', type=int, default=20)
+     parser.add_argument('--samples', type=int, default=4)
+     parser.add_argument('--log-every', type=int, default=100)
+diff --git a/embodied/envs/trajectory_training.py b/embodied/envs/trajectory_training.py
+--- a/embodied/envs/trajectory_training.py
++++ b/embodied/envs/trajectory_training.py
+@@ -227,6 +227,7 @@
+             count += n
+         report = {key: value/count for key, value in sums.items()}
+         report['prediction_type'] = model.prediction_type
++        report['trajectory_space'] = model.trajectory_space
+         # Keep the historical alias meaningful for existing epsilon reports.
+         report['noise_prediction_loss'] = report['diffusion_prediction_loss'] if model.prediction_type == 'epsilon' else None
+         report.update(evaluated_windows=count, evaluation_split=dataset.split, samples_per_window=num_samples,
+@@ -261,7 +262,8 @@
+     config = dict(history=train.config['history'], future=train.config['future'], dt=train.config['dt'],
+                   base_dim=args.base_dim, dim_mults=args.dim_mults, condition_dim=args.condition_dim,
+                   diffusion_steps=args.diffusion_steps, beta_schedule=args.beta_schedule,
+-                  prediction_type=getattr(args, 'prediction_type', 'epsilon'))
++                  prediction_type=getattr(args, 'prediction_type', 'epsilon'),
++                  trajectory_space=getattr(args, 'trajectory_space', 'position'))
+     if args.sampling_steps > args.diffusion_steps:
+         raise ValueError('Sampling steps cannot exceed diffusion steps')
+     output = new_output(args.output)
+diff --git a/embodied/envs/audit_trajectory_motion.py b/embodied/envs/audit_trajectory_motion.py
+--- a/embodied/envs/audit_trajectory_motion.py
++++ b/embodied/envs/audit_trajectory_motion.py
+@@ -179,6 +179,7 @@
+                   'checkpoint_sha256': _hash(args.checkpoint), 'device': str(device),
+                   'checkpoint_epoch': checkpoint['epoch'], 'optimization_steps': checkpoint['optimization_steps'],
+                   'prediction_type': model.prediction_type, 'samples_per_window': args.samples,
++                  'trajectory_space': model.trajectory_space,
+                   'motion_limits': PROVISIONAL_LIMITS, 'splits': reports, 'simulation_verified': False,
+                   'notes': ['Violation counts overlap; each failed trajectory may violate multiple thresholds.',
+                             'Recorded positions and constant velocity use the same state reconstruction as generated candidates.',
+diff --git a/tests/test_trajectory_diffusion.py b/tests/test_trajectory_diffusion.py
+--- a/tests/test_trajectory_diffusion.py
++++ b/tests/test_trajectory_diffusion.py
+@@ -189,6 +189,47 @@
+         with self.assertRaisesRegex(ValueError, 'prediction'):
+             subject.make_model(dict(config_fixture(), prediction_type='not_supported'), normalizer_fixture())
+ 
++    def test_velocity_space_training_noises_interval_velocities_and_rejects_partial_futures(self):
++        cfg = dict(config_fixture(), prediction_type='v_prediction', trajectory_space='velocity')
++        model = subject.make_model(cfg, normalizer_fixture())
++        self.assertEqual(getattr(model, 'trajectory_space', None), 'velocity')
++        condition = condition_fixture()
++        positions = torch.randn(2, 30, 2)
++        expected = (positions-torch.cat((condition['target_history'][:, -1:, :2], positions[:, :-1]), dim=1))/.2
++        t, noise = torch.tensor([0, 7]), torch.randn_like(positions)
++        bar = model.alpha_bars[t, None, None]
++        v = bar.sqrt()*noise-(1-bar).sqrt()*expected
++        with mock.patch.object(model, 'q_sample', wraps=model.q_sample) as noising:
++            with mock.patch.object(model.denoiser, 'forward', return_value=v):
++                self.assertAlmostEqual(float(model.training_loss(condition, positions, t=t, noise=noise)), 0., places=6)
++            torch.testing.assert_close(noising.call_args[0][0], expected)
++        mask = torch.ones(2, 30, dtype=torch.bool)
++        mask[:, -1] = False
++        with self.assertRaisesRegex(ValueError, 'complete|mask'):
++            model.training_loss(condition, positions, mask)
++
++    def test_velocity_oracle_sampling_returns_integrated_positions_in_all_sample_axes(self):
++        cfg = dict(config_fixture(), prediction_type='v_prediction', trajectory_space='velocity')
++        model = subject.make_model(cfg, normalizer_fixture())
++        self.assertEqual(getattr(model, 'trajectory_space', None), 'velocity')
++        condition = condition_fixture()
++        velocity = torch.randn(2, 30, 2)
++        positions = condition['target_history'][:, -1:, :2]+torch.cumsum(velocity*.2, dim=1)
++        def output(noisy, time, context):
++            bar = model.alpha_bars[time, None, None]
++            truth = velocity[context[:, 0].long()]
++            noise = (noisy-bar.sqrt()*truth)/(1-bar).sqrt()
++            return bar.sqrt()*noise-(1-bar).sqrt()*truth
++        with mock.patch.object(model.denoiser, 'encode_condition', return_value=torch.arange(2, dtype=torch.float32)[:, None]):
++            with mock.patch.object(model.denoiser, 'predict_noise', side_effect=output):
++                for method, steps in [('ddim', 4), ('ddpm', 8)]:
++                    sampled = model.sample(condition, num_samples=3, method=method, steps=steps)
++                    torch.testing.assert_close(sampled, positions[:, None].expand_as(sampled), rtol=1e-5, atol=1e-5)
++
++    def test_unknown_trajectory_space_is_an_error(self):
++        with self.assertRaisesRegex(ValueError, 'trajectory|space'):
++            subject.make_model(dict(config_fixture(), trajectory_space='unsupported'), normalizer_fixture())
++
+ 
+ if __name__ == '__main__':
+     unittest.main()
+diff --git a/tests/test_trajectory_training.py b/tests/test_trajectory_training.py
+--- a/tests/test_trajectory_training.py
++++ b/tests/test_trajectory_training.py
+@@ -130,7 +130,7 @@
+                 '--max-steps', '1', '--train-limit', '4', '--val-limit', '2', '--batch-size', '2',
+                 '--base-dim', '8', '--dim-mults', '1', '2', '--condition-dim', '16',
+                 '--diffusion-steps', '8', '--sampling-steps', '4', '--samples', '2', '--torch-threads', '1',
+-                '--prediction-type', 'v_prediction'],
++                '--prediction-type', 'v_prediction', '--trajectory-space', 'velocity'],
+                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding='utf-8')
+             self.assertEqual(result.returncode, 0, result.stdout+result.stderr)
+             report = json.loads(result.stdout)
+@@ -139,11 +139,14 @@
+             self.assertTrue(report['validation']['limited_evaluation'])
+             self.assertEqual(normalizer_before, (work/'windows/normalizer.json').read_bytes())
+             self.assertEqual(report['model_config']['prediction_type'], 'v_prediction')
++            self.assertEqual(report['model_config']['trajectory_space'], 'velocity')
++            self.assertEqual(report['validation']['trajectory_space'], 'velocity')
+             self.assertEqual(report['validation']['prediction_type'], 'v_prediction')
+             self.assertIsNone(report['validation']['noise_prediction_loss'])
+             self.assertTrue(np.isfinite(report['validation']['diffusion_prediction_loss']))
+             model, payload = training.load_checkpoint(work/'train/latest.pt')
+             self.assertEqual(model.prediction_type, 'v_prediction')
++            self.assertEqual(model.trajectory_space, 'velocity')
+             result = subprocess.run([sys.executable, str(ROOT/'embodied/envs/sample_trajectories.py'),
+                 '--dataset-manifest', str(manifest), '--checkpoint', str(work/'train/latest.pt'),
+                 '--output', str(work/'samples'), '--split', 'val', '--limit', '2', '--samples', '2',
+@@ -152,6 +155,7 @@
+             self.assertEqual(result.returncode, 0, result.stdout+result.stderr)
+             sampled = json.loads(result.stdout)
+             self.assertEqual(sampled['prediction_type'], 'v_prediction')
++            self.assertEqual(sampled['trajectory_space'], 'velocity')
+             self.assertEqual(sampled['generation']['model_config']['prediction_type'], 'v_prediction')
+ 
+     def test_legacy_checkpoint_without_prediction_type_retains_epsilon_samples(self):
+@@ -159,6 +163,7 @@
+         config, normalizer = config_fixture(), normalizer_fixture()
+         model = training.make_model(config, normalizer)
+         self.assertEqual(getattr(model, 'prediction_type', None), 'epsilon')
++        self.assertEqual(getattr(model, 'trajectory_space', None), 'position')
+         payload = {'format': 'sumo_direct_trajectory_diffusion', 'schema_version': 1,
+                    'model_config': config, 'normalizer': normalizer,
+                    'dataset_fingerprint': {'normalizer_id': normalizer['normalizer_id']},
+diff --git a/docs/long_tail_stage4.md b/docs/long_tail_stage4.md
+--- a/docs/long_tail_stage4.md
++++ b/docs/long_tail_stage4.md
+@@ -3,6 +3,8 @@
+ 本版已实现固定窗口加载、无引导扩散训练、保存/加载、离线评估和候选导出。输入沿用阶段四已经冻结的划分、窗口索引和归一化器；不需要重新采集或重新训练 Dreamer。
+ 
+ 2026-10-29 更新：新增显式 `--prediction-type v_prediction`，用于缓解 cosine 末端 epsilon 误差在轨迹还原时的放大。下列新训练命令已加入该参数；旧 checkpoint 仍按其原配置加载。诊断、兼容规则及当前服务器路径见 [采样稳定性说明](stage4_sampling_stability.md)。运动有效性和独立泛化质量仍未验收。
++
++2026-10-30 更新：针对诊断确认的起点跳变和内部抖动，新增可选 `--trajectory-space velocity`，从实测位置积分输出同样的30帧位置；默认仍为position以保持旧checkpoint兼容。本地固定训练批次的结果不代表全池质量。当前服务器对照命令见 [速度空间说明](stage4_velocity_space.md)，其中仅改变表示、保留原128/32窗口以控制实验变量。
+ 
+ 实现完成不代表生成质量达标。本地只有一个真实 episode；40 次真实样本更新后的运动有效率为 0，不能作为可执行危险场景使用。服务器全量 train/val 尚未在本地运行。
+ 
+diff --git a/embodied/envs/trajectory_codec.py b/embodied/envs/trajectory_codec.py
+new file mode 100644
+--- /dev/null
++++ b/embodied/envs/trajectory_codec.py
+@@ -0,0 +1,59 @@
++"""Optional interval-velocity diffusion; public outputs stay normalized x/y."""
++import math
++
++import torch
++from torch import nn
++
++
++class TrajectoryCodec(nn.Module):
++    def __init__(self, space='position', dt=None, normalizer=None):
++        super().__init__()
++        if space not in ('position', 'velocity'):
++            raise ValueError('Unknown trajectory space')
++        self.space, self.dt = space, dt
++        if space == 'position':
++            return
++        if dt is None or not math.isfinite(float(dt)) or float(dt) <= 0:
++            raise ValueError('Velocity trajectory space requires a positive finite dt')
++        self.dt = float(dt)
++        if not isinstance(normalizer, dict) or normalizer.get('coordinate_frame') != 'ego-centric':
++            raise ValueError('Velocity trajectory space requires the frozen ego-centric normalizer')
++        mean = torch.as_tensor(normalizer.get('mean', []), dtype=torch.float32)
++        std = torch.as_tensor(normalizer.get('std', []), dtype=torch.float32)
++        if mean.shape != (8,) or std.shape != (8,) or not torch.isfinite(mean).all() or not torch.isfinite(std).all() or (std <= 0).any():
++            raise ValueError('Invalid frozen normalizer for trajectory codec')
++        self.register_buffer('position_std', std[:2].clone())
++        self.register_buffer('velocity_mean', mean[2:4].clone())
++        self.register_buffer('velocity_std', std[2:4].clone())
++
++    @staticmethod
++    def _anchor(condition, batch):
++        history, mask = condition.get('target_history'), condition.get('target_mask')
++        if (not torch.is_tensor(history) or history.ndim != 3 or history.shape[0] != batch
++                or history.shape[1] < 1 or history.shape[2] != 8 or not torch.is_tensor(mask)
++                or tuple(mask.shape) != tuple(history.shape[:-1]) or not mask[:, -1].bool().all()
++                or not torch.isfinite(history[:, -1, :2]).all()):
++            raise ValueError('Velocity trajectory space requires a finite recorded target anchor')
++        return history[:, -1, :2]
++
++    def encode_future(self, positions, condition):
++        if self.space == 'position':
++            return positions
++        if positions.ndim != 3 or positions.shape[-1] != 2 or positions.shape[1] < 1 or not torch.isfinite(positions).all():
++            raise ValueError('Expected finite complete future positions[B,F,2]')
++        anchor = self._anchor(condition, len(positions))
++        previous = torch.cat((anchor[:, None], positions[:, :-1]), dim=1)
++        # Position means cancel in the difference. Avoid adding/subtracting a
++        # large map offset before differencing nearby points.
++        velocity = (positions-previous)*self.position_std/self.dt
++        return (velocity-self.velocity_mean)/self.velocity_std
++
++    def decode_samples(self, samples, condition):
++        if self.space == 'position':
++            return samples
++        if samples.ndim != 4 or samples.shape[-1] != 2 or min(samples.shape[1:3]) < 1:
++            raise ValueError('Expected velocity samples[B,K,F,2]')
++        anchor = self._anchor(condition, len(samples))
++        velocity = samples*self.velocity_std+self.velocity_mean
++        increments = velocity*self.dt/self.position_std
++        return anchor[:, None, None]+torch.cumsum(increments, dim=-2)
+diff --git a/tests/test_trajectory_codec.py b/tests/test_trajectory_codec.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_trajectory_codec.py
+@@ -0,0 +1,84 @@
++"""Known-unit and anchor tests for optional integrated velocity trajectories."""
++import importlib
++from pathlib import Path
++import sys
++import unittest
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'embodied/envs'))
++try:
++    import torch
++except ImportError:
++    torch = None
++try:
++    subject = importlib.import_module('trajectory_codec')
++except ImportError:
++    subject = None
++
++
++def fixture():
++    normalizer = {'coordinate_frame': 'ego-centric', 'mean': [20., -7., 2., -3., .4, 0., 4.5, 1.8],
++                  'std': [10., 4., 3., 2., .7, 1., 1., .5]}
++    history = torch.zeros(2, 3, 8)
++    history[:, -1, :2] = torch.tensor([[3., -2.], [-1., 4.5]])
++    condition = {'target_history': history, 'target_mask': torch.ones(2, 3, dtype=torch.bool)}
++    velocity = torch.tensor([[5., -1.], [0., 2.]])[:, None].repeat(1, 30, 1)
++    anchor = history[:, -1, :2]*torch.tensor(normalizer['std'][:2])+torch.tensor(normalizer['mean'][:2])
++    positions = anchor[:, None]+torch.cumsum(velocity*.2, dim=1)
++    positions = (positions-torch.tensor(normalizer['mean'][:2]))/torch.tensor(normalizer['std'][:2])
++    return normalizer, condition, velocity, positions
++
++
++@unittest.skipIf(torch is None, 'PyTorch required')
++class TrajectoryCodecTest(unittest.TestCase):
++    def setUp(self):
++        self.assertIsNotNone(subject, 'Trajectory codec is missing')
++
++    def test_position_mode_is_identity_and_adds_no_state_keys(self):
++        codec = subject.TrajectoryCodec('position', None)
++        _, condition, _, positions = fixture()
++        self.assertIs(codec.encode_future(positions, condition), positions)
++        samples = positions[:, None].repeat(1, 3, 1, 1)
++        self.assertIs(codec.decode_samples(samples, condition), samples)
++        self.assertEqual(dict(codec.state_dict()), {})
++
++    def test_known_velocity_units_arbitrary_anchor_and_roundtrip(self):
++        norm, condition, velocity, positions = fixture()
++        codec = subject.TrajectoryCodec('velocity', .2, norm)
++        encoded = codec.encode_future(positions, condition)
++        expected = (velocity-torch.tensor(norm['mean'][2:4]))/torch.tensor(norm['std'][2:4])
++        torch.testing.assert_close(encoded, expected, rtol=0, atol=1e-5)
++        sampled = encoded[:, None].repeat(1, 3, 1, 1)
++        decoded = codec.decode_samples(sampled, condition)
++        torch.testing.assert_close(decoded, positions[:, None].expand_as(decoded), rtol=0, atol=1e-6)
++        self.assertGreater(len(codec.state_dict()), 0)
++
++    def test_sample_axis_integration_is_independent_and_differentiable(self):
++        norm, condition, velocity, positions = fixture()
++        codec = subject.TrajectoryCodec('velocity', .2, norm)
++        encoded = codec.encode_future(positions, condition)
++        samples = torch.stack((encoded, encoded+.5), dim=1).detach().requires_grad_()
++        decoded = codec.decode_samples(samples, condition)
++        shift = torch.arange(1, 31)[None, :, None]*.2*.5*torch.tensor(norm['std'][2:4])/torch.tensor(norm['std'][:2])
++        torch.testing.assert_close(decoded[:, 1]-decoded[:, 0], shift.expand(2, -1, -1), rtol=1e-5, atol=1e-6)
++        decoded.sum().backward()
++        self.assertTrue(torch.isfinite(samples.grad).all())
++        self.assertGreater(float(samples.grad.abs().sum()), 0.)
++
++    def test_invalid_config_and_missing_or_nonfinite_anchor_are_rejected(self):
++        norm, condition, _, positions = fixture()
++        for space, dt, normalizer in [('unknown', .2, norm), ('velocity', 0., norm),
++                                      ('velocity', float('nan'), norm), ('velocity', .2, None)]:
++            with self.assertRaises(ValueError):
++                subject.TrajectoryCodec(space, dt, normalizer)
++        codec = subject.TrajectoryCodec('velocity', .2, norm)
++        condition['target_mask'][:, -1] = False
++        with self.assertRaisesRegex(ValueError, 'anchor'):
++            codec.encode_future(positions, condition)
++        condition['target_mask'][:, -1] = True
++        condition['target_history'][0, -1, 0] = float('nan')
++        with self.assertRaisesRegex(ValueError, 'anchor'):
++            codec.decode_samples(positions[:, None], condition)
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/docs/stage4_velocity_space.md b/docs/stage4_velocity_space.md
+new file mode 100644
+--- /dev/null
++++ b/docs/stage4_velocity_space.md
+@@ -0,0 +1,89 @@
++# 阶段四：从速度序列积分生成轨迹
++
++日期：2026-10-30。本次保持数据集、归一化器、时序网络、v预测目标和30帧位置输出不变，新增可选 `--trajectory-space velocity`。被扩散的变量改为每个0.2秒间隔的速度，再从实测目标位置积分得到未来轨迹。它仍是直接轨迹生成，没有引入CVAE或预训练TrafficModel。
++
++## 当前报告能确定的问题
++
++用户1024步模型的诊断表明：
++
++- train128只覆盖1个episode、1/108个父场景；val32只覆盖1个episode、1/14个父场景。当前结果不是779/98个episode的整体质量。
++- train生成512条、val生成128条候选全部运动失败。train平均ADE5.85m，恒速1.31m；val平均ADE6.21m，恒速1.78m。训练样本自身也未拟合到足够质量。
++- val真实录制状态、用真实位置重建的状态均100%通过运动和道路检查。不能用放宽阈值解释或掩盖生成失败。
++- val生成轨迹的初始速度跳变95分位70.90m/s，内部jerk95分位6136.89m/s³，明显超过真实重建轨迹的0.202m/s和12.91m/s³。问题同时存在于起点和轨迹内部。
++
++本地先试了两组位置空间导数Huber辅助损失；1024步后仍运动0，ADE反而变差。那些研究代码和权重没有加入正式训练。接着测试速度表示，使用相同固定8个真实train窗口、seed0、网络、优化器、T100、v预测。原位置表示1024步ADE3.768m、运动0；速度表示原型及正式实现的对照结果约ADE0.507m、运动37.5%。这是固定训练批次检查，既不是用户服务器val，也不是全池泛化或仿真验收。
++
++这里的运动通过率沿用暂定阈值，尚未按车型标定；所有候选仍保留 `simulation_verified:false`。
++
++## 数据和接口保持一致
++
++数据加载器继续返回归一化的 `future_xy[B,30,2]`。速度编码只读取它作为训练标签，以及条件中的历史目标anchor：
++
++```text
++interval_v[t] = (normalized_xy[t] - normalized_xy[t-1]) * frozen_xy_std / dt
++interval_v_normalized = (interval_v - frozen_velocity_mean) / frozen_velocity_std
++```
++
++其中第一个前置位置来自实测目标历史末帧。已有八维归一化器的vx/vy统计直接复用，不重新拟合。当前ego-centric坐标是围绕固定ego anchor的旋转/平移，速度只旋转、不减ego速度，因此位置差分与速度字段使用一致的坐标系。
++
++采样后将区间速度反归一化，再积分：
++
++```text
++future_normalized_xy = normalized_recorded_anchor
++                     + cumulative_sum(interval_v * dt / frozen_xy_std)
++```
++
++公开 `training_loss` 输入和 `sample` 输出仍是位置；输出保持 `[B,K,30,2]`，世界坐标还原、位置参考和候选导出契约不变。积分从已知位置起步，并不硬性保证速度、加速度、jerk或道路有效性；这些指标继续按原规则检查。没有裁剪、投影或后处理平滑。
++
++`prediction_type=v_prediction` 表示扩散的预测目标，`trajectory_space=velocity` 表示被扩散的数据空间，两者是不同配置。新的`TrajectoryCodec`保存冻结的统计buffer。默认`trajectory_space=position`；旧epsilon/v checkpoint缺少此字段时保持原位置模式和原状态键。不能把旧位置权重在采样时临时解释成速度权重。
++
++速度编码需要完整未来和有效实测anchor；现有窗口已保证完整目标轨迹。新模式遇到部分future mask会明确报错，不跨未知位置差分。原位置模式保留原有部分mask行为。条件分支仍只读取历史和静态条件，未来标签不进入条件编码器。
++
++## 服务器受控对照
++
++同步本次代码，或将 `stage4_velocity_space_update.zip` 放进项目根目录后应用。已完整同步新代码时跳过补丁应用。
++
++```bash
++cd /home/ubuntu/zw/dreamer_huifang_10_29
++unzip -o stage4_velocity_space_update.zip
++patch --dry-run --batch --forward -p1 < stage4_velocity_space_update.patch &&
++patch --batch --forward -p1 < stage4_velocity_space_update.patch
++python embodied/envs/train_trajectory_diffusion.py --help
++```
++
++帮助中应出现 `--trajectory-space {position,velocity}`。继续使用同一128/32窗口和1024步，仅更换表示：
++
++```bash
++RUN="$PWD/sumo_fpi_log/20261021-105954_osrp_sumo_lag_vector_danger_sumo_None_0"
++MANIFEST="$RUN/stage4_windows_20261029_172323/window_dataset_manifest.json"
++SPLIT="$RUN/stage4_dataset_20261026_151923/split_manifest.json"
++POOL="$RUN/posttrain_episode_pool"
++DATA=(--dataset-manifest "$MANIFEST" --split-manifest "$SPLIT" --input-root "$POOL")
++VELRUN="$RUN/stage4_velocity_1024_$(date +%Y%m%d_%H%M%S)"
++
++env -u LD_LIBRARY_PATH -u LD_PRELOAD \
++  python -u embodied/envs/train_trajectory_diffusion.py "${DATA[@]}" \
++  --output "$VELRUN" --train-limit 128 --val-limit 32 \
++  --epochs 64 --max-steps 1024 --batch-size 8 \
++  --base-dim 16 --dim-mults 1 2 --condition-dim 32 \
++  --diffusion-steps 100 --prediction-type v_prediction --trajectory-space velocity \
++  --sampling-steps 20 --samples 4 --device cuda:0 --seed 0 --log-every 64
++```
++
++成功报告应包含两项配置、`exit_code:0`和checkpoint往返检查通过。不要直接比较不同表示的扩散损失绝对值；比较同一val窗口上的米制ADE/FDE与运动/道路有效率。
++
++如需诊断同一1024步模型，用latest.pt保持比较一致：
++
++```bash
++env -u LD_LIBRARY_PATH -u LD_PRELOAD \
++  python -u embodied/envs/audit_trajectory_motion.py "${DATA[@]}" \
++  --checkpoint "$VELRUN/latest.pt" --output "$VELRUN/motion_audit.json" \
++  --train-limit 128 --val-limit 32 --batch-size 8 --samples 4 \
++  --sampling-steps 20 --device cuda:0 --seed 0
++```
++
++这轮仍然是单父场景前缀上的表示对照。确认连续性和质量改善后，正式训练/评估需要覆盖108个train父场景、14个val父场景；现有`--train-limit 0`/`--val-limit 0`可使用全split，但本次没有在本地运行完整池。冻结划分与normalizer保持不变。
++
++## 本地验证范围
++
++已新增已知速度/任意anchor/不同xy与速度尺度的编码逆变换、batch/K轴与梯度、无效anchor与mask、解析DDPM/DDIM积分输出、真实格式CLI/checkpoint/采样等回归。完整测试194项通过（48.985秒）。GPU新模式、完整951池、服务器held-out质量和SUMO执行仍待外部验证。实际原型和生产对照证据位于`docs/stage4_diffusion_diagnosis/velocity_space_1024/report.json`及`docs/stage4_velocity_update/controlled_production_1024/report.json`。

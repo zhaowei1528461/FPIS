@@ -1,0 +1,92 @@
+{
+  "scope": "fixed8 train windows only; not validation",
+  "model_config": {
+    "history": 11,
+    "future": 30,
+    "dt": 0.2,
+    "base_dim": 16,
+    "dim_mults": [
+      1,
+      2
+    ],
+    "condition_dim": 32,
+    "diffusion_steps": 100,
+    "beta_schedule": "cosine",
+    "prediction_type": "v_prediction",
+    "trajectory_space": "velocity"
+  },
+  "cv": {
+    "mean_ADE_m": 2.24553552944326,
+    "mean_FDE_m": 5.2989110852914205,
+    "minADE_m": 2.24553552944326,
+    "minFDE_m": 5.2989110852914205,
+    "endpoint_diversity_m": 0.0
+  },
+  "probes": {
+    "0": {
+      "mean_ADE_m": 3.887405308963919,
+      "mean_FDE_m": 7.518269267986167,
+      "minADE_m": 3.3172457961322657,
+      "minFDE_m": 6.3135737132288945,
+      "endpoint_diversity_m": 1.5097065653199444,
+      "motion_valid_rate": 0.0,
+      "peak_p95": {
+        "jerk": 182.46486638634764,
+        "initial_velocity_jump": 2.4901560409947687,
+        "accel": 16.88384045949267
+      }
+    },
+    "32": {
+      "mean_ADE_m": 2.089501045446916,
+      "mean_FDE_m": 3.980589254527017,
+      "minADE_m": 1.6711297992527503,
+      "minFDE_m": 3.058194861785018,
+      "endpoint_diversity_m": 1.5914744486610655,
+      "motion_valid_rate": 0.0,
+      "peak_p95": {
+        "jerk": 103.2551393734464,
+        "initial_velocity_jump": 2.2997285974479964,
+        "accel": 10.96285044045948
+      }
+    },
+    "128": {
+      "mean_ADE_m": 1.7013267131661405,
+      "mean_FDE_m": 3.4937982276751143,
+      "minADE_m": 1.0401764564078433,
+      "minFDE_m": 1.983578674769926,
+      "endpoint_diversity_m": 2.220321094125107,
+      "motion_valid_rate": 0.0,
+      "peak_p95": {
+        "jerk": 78.47664307633674,
+        "initial_velocity_jump": 1.9371797734359253,
+        "accel": 7.808037379226837
+      }
+    },
+    "512": {
+      "mean_ADE_m": 0.8620657734523967,
+      "mean_FDE_m": 1.2476828634597954,
+      "minADE_m": 0.5185754447462682,
+      "minFDE_m": 0.6001814399382346,
+      "endpoint_diversity_m": 1.1858830823714002,
+      "motion_valid_rate": 0.03125,
+      "peak_p95": {
+        "jerk": 64.33032090315456,
+        "initial_velocity_jump": 1.6095279549967418,
+        "accel": 6.139762694714542
+      }
+    },
+    "1024": {
+      "mean_ADE_m": 0.5065642212233918,
+      "mean_FDE_m": 0.8538556341448513,
+      "minADE_m": 0.31124781447795985,
+      "minFDE_m": 0.3852288507758214,
+      "endpoint_diversity_m": 0.9769255428661282,
+      "motion_valid_rate": 0.375,
+      "peak_p95": {
+        "jerk": 47.8546103641282,
+        "initial_velocity_jump": 0.9092847561353938,
+        "accel": 5.169411867703491
+      }
+    }
+  }
+}

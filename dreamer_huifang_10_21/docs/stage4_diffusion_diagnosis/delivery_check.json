@@ -1,0 +1,41 @@
+{
+  "patch": "C:\\Users\\MEC\\Desktop\\dreamer_huifang_10_21\\artifacts\\stage4_v_prediction_update.patch",
+  "zip": "C:\\Users\\MEC\\Desktop\\dreamer_huifang_10_21\\artifacts\\stage4_v_prediction_update.zip",
+  "zip_bytes": 20090,
+  "patch_sha256": "49e099a1bf68def4cc9bb90fe6eb9f6eec6009efe3e227de0cece7c9d5e4b820",
+  "zip_sha256": "31b763bce2f710854022c6d484aa5db735953205096d9832d37d2e7fc5528724",
+  "changed_file_count": 6,
+  "new_file_count": 1,
+  "dry_run_and_apply": [
+    {
+      "dry_run": true,
+      "returncode": 0,
+      "stdout": "checking file embodied/envs/trajectory_diffusion.py\nchecking file embodied/envs/trajectory_training.py\nchecking file embodied/envs/train_trajectory_diffusion.py\nchecking file tests/test_trajectory_diffusion.py\nchecking file tests/test_trajectory_training.py\nchecking file docs/long_tail_stage4.md\nchecking file docs/stage4_sampling_stability.md\n",
+      "stderr": ""
+    },
+    {
+      "dry_run": false,
+      "returncode": 0,
+      "stdout": "patching file embodied/envs/trajectory_diffusion.py\npatching file embodied/envs/trajectory_training.py\npatching file embodied/envs/train_trajectory_diffusion.py\npatching file tests/test_trajectory_diffusion.py\npatching file tests/test_trajectory_training.py\npatching file docs/long_tail_stage4.md\npatching file docs/stage4_sampling_stability.md\n",
+      "stderr": ""
+    }
+  ],
+  "all_applied_files_match": true,
+  "zip_crc_passed": true,
+  "file_sha256_lf_after": {
+    "embodied/envs/trajectory_diffusion.py": "b2758f790f57f193cb6143b46f90ec93313d61fd0eaa7675adbf635def2c98cd",
+    "embodied/envs/trajectory_training.py": "da320e2ba9ece0974a8ef6e565c6a59c369e1954220a247d960f4423b0321ec4",
+    "embodied/envs/train_trajectory_diffusion.py": "e510c1e1631c7caaada54843e1c41908b631b65adfe20d60838f3f1e1361574e",
+    "tests/test_trajectory_diffusion.py": "65ea8349c31782569f173df4fecb037423b6f8c528e78bcbfe0863b09b39ce9d",
+    "tests/test_trajectory_training.py": "61768ae5eb69f5fc45ccdfbf6dbf9ba53bddc63ef1fbf83ef0bbd0b094a9893c",
+    "docs/long_tail_stage4.md": "a0154afcf60fac5e1d2636f861b03fcf2b0b5588c517c4677e8edafa7479db7f",
+    "docs/stage4_sampling_stability.md": "9ca2c9322fbb7ba79f3733069d5a63a4eae323b9876a3af37af6a4e3e4d66377"
+  },
+  "frozen_data_and_original_source_hashes_unchanged": true,
+  "legacy_epsilon_outputs_exactly_preserved": true,
+  "full_suite": {
+    "tests": 187,
+    "seconds": 41.227,
+    "result": "OK"
+  }
+}

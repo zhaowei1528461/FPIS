@@ -1,51 +1,86 @@
 // Perspective models for SUMO traffic. The body axes follow each reported heading.
-export function drawTraffic(ctx, project, path, {point:[x,y],actor,depth}, camera) {
+export function drawTraffic(ctx, project, path, {point:[x,y],actor,distance}, eye) {
   const angle = actor.heading*Math.PI/180, sin = Math.sin(angle), cos = Math.cos(angle);
   const width = actor.width || 1.85, length = actor.length || 4.6;
   const h = length > 6 ? 2.55 : 1.55;
   const at = (u,v,z) => [x + width*u*cos + length*v*sin, y - width*u*sin + length*v*cos, z*h];
-  const dx = camera[0] - x, dy = camera[1] - y;
+  const dx = eye[0] - x, dy = eye[1] - y;
   const across = (dx*cos - dy*sin)/width, along = (dx*sin + dy*cos)/length;
   const dark = Number(actor.id) % 3 === 1;
-  const side = dark ? "#708697" : "#b6c6d0", roof = dark ? "#b0c4d1" : "#f6fafb";
-  function face(points, fill) {
-    path(points.map(p => at(...p)),fill);
+  const side = dark ? "#657d91" : "#bdcdd6", roof = dark ? "#acc2d2" : "#f6fafc";
+  const base = dark ? "#465d71" : "#8d9eac";
+  const face = (points,fill) => path(points.map(p => at(...p)),fill);
+  const end = along < 0 ? -1 : 1;
+  const s = across < 0 ? -1 : 1;
+
+  if (distance < 42) {
+    for (const k of [-1,1]) for (const v of [-1,1]) {
+      path([[k*.42,v*.55,0],[k*.6,v*.55,0],[k*.6,v*.43,0]].map(p => at(...p)),
+        null, distance < 18 ? "#278bee" : "#ecf6ff",1.8);
+    }
   }
-  for (const s of [-1,1]) {
-    if (s*across < .46) continue;
+  face([[-.53,-.51,0],[.53,-.51,0],[.53,.51,0],[-.53,.51,0]],"#1c34465c");
+  face([[-.45,-.47,0],[.45,-.47,0],[.45,.47,0],[-.45,.47,0]],"#1a283589");
+
+  function wheel(u,v,radius,color) {
+    const outline = [];
+    for (let i = 0; i < 14; i++) {
+      const a = i*Math.PI/7;
+      outline.push([u,v+radius*Math.cos(a)/length,(.34+radius*Math.sin(a))/h]);
+    }
+    face(outline,color);
+  }
+  for (const v of [-.32,.32]) {
+    for (const k of [-1,1]) {
+      face([[k*.34,v-.065,.04],[k*.48,v-.065,.04],[k*.48,v+.065,.04],[k*.34,v+.065,.04]],"#20303a");
+      wheel(k*.44,v,.34,"#1d2832");
+    }
+  }
+  face([[-.49,-.47,.58],[.49,-.47,.58],[.49,.47,.58],[-.49,.47,.58]],roof);
+  if (Math.abs(across) > .46) {
+    const panel = (v1,v2,z1,z2,color) => face(
+      [[s*.49,v1,z1],[s*.49,v2,z1],[s*.49,v2,z2],[s*.49,v1,z2]],color);
+    panel(-.49,.49,.13,.58,side);
+    panel(-.49,.49,.13,.19,base);
+    panel(-.49,.49,.5,.56,roof);
+    panel(-.47,-.38,.4,.48,"#d84752");
+    panel(.39,.49,.4,.48,"#fffde6");
     for (const v of [-.32,.32]) {
-      const p = project(at(s*.49,v,.2));
-      if (!p) continue;
-      const radius = .32*ctx.canvas.clientHeight/depth;
-      ctx.fillStyle = "#273744";
-      ctx.beginPath();
-      ctx.ellipse(...p,radius*Math.max(.25,Math.abs(across*width/depth)),radius,0,0,Math.PI*2);
-      ctx.fill();
-    }
-    face([[s*.49,-.5,.16],[s*.49,.5,.16],[s*.49,.48,.55],[s*.49,-.47,.57]], side);
-    face([[s*.49,-.47,.56],[s*.49,.3,.56],[s*.41,.14,1],[s*.41,-.32,1]], roof);
-    face([[s*.49,-.42,.59],[s*.49,.25,.59],[s*.42,.12,.96],[s*.42,-.3,.96]], "#455f74");
-    face([[s*.49,-.04,.59],[s*.49,-.01,.59],[s*.42,-.04,.96],[s*.42,-.07,.96]], "#263e50");
-  }
-  face([[-.49,.3,.56],[.49,.3,.56],[.49,.5,.55],[-.49,.5,.55]], roof);
-  for (const s of [-1,1]) {
-    const rear = s < 0, end = rear ? -.47 : .3, top = rear ? -.32 : .14;
-    if (along*s > .48) {
-      face([[-.49,.5*s,.12],[.49,.5*s,.12],[.49,.5*s,.56],[-.49,.5*s,.56]],side);
-      face([[-.48,.5*s,.12],[.48,.5*s,.12],[.48,.5*s,.2],[-.48,.5*s,.2]], "#536775");
-      face([[-.49,.5*s,.56],[.49,.5*s,.56],[.49,end,.56],[-.49,end,.56]], roof);
-      for (const k of [-1,1]) {
-        face([[k*.48,.5*s,.39],[k*.13,.5*s,.41],[k*.13,.5*s,.47],[k*.48,.5*s,.48]],
-          rear ? "#db495d" : "#fffde6");
-      }
-      face([[-.11,.5*s,.26],[.11,.5*s,.26],[.11,.5*s,.35],[-.11,.5*s,.35]], "#506577");
-    }
-    if (along*s > -.5) {
-      face([[-.49,end,.56],[.49,end,.56],[.41,top,1],[-.41,top,1]], roof);
-      face([[-.455,end,.59],[.455,end,.59],[.39,top,.96],[-.39,top,.96]], rear ? "#50687d" : "#688299");
+      wheel(s*.496,v,.365,"#213140");
+      wheel(s*.497,v,.205,"#a1b2bb");
+      wheel(s*.498,v,.116,"#546878");
     }
   }
-  face([[-.41,-.32,1],[.41,-.32,1],[.41,.14,1],[-.41,.14,1]], roof);
+  if (Math.abs(along) > .47) {
+    const panel = (a,b,z1,z2,color) => face(
+      [[a,end*.49,z1],[b,end*.49,z1],[b,end*.49,z2],[a,end*.49,z2]],color);
+    panel(-.49,.49,.14,.58,side);
+    panel(-.48,.48,.14,.22,"#405362");
+    panel(-.46,.46,.23,.27,base);
+    panel(-.49,.49,.48,.56,roof);
+    panel(-.12,.12,.28,.35,"#456078");
+    if (end > 0) panel(-.28,.28,.37,.5,"#2c3c45");
+    for (const k of [-1,1]) {
+      panel(k*.48,k*.12,.39,.48,end < 0 ? "#ad2940" : "#fffde6");
+      panel(k*.48,k*.16,.43,.46,end < 0 ? "#ff6d63" : "#ffffff");
+    }
+  }
+
+  // Draw the windscreen before the nearer side windows to avoid the hood cutting through them.
+  if (along > -.6) {
+    face([[-.49,.34,.58],[.49,.34,.58],[.416,.115,.98],[-.416,.115,.98]],"#53728a");
+  }
+  if (Math.abs(across) > .46) {
+    face([[s*.49,-.45,.58],[s*.49,.34,.58],[s*.416,.115,.98],[s*.416,-.305,.98]],roof);
+    face([[s*.49,-.4,.61],[s*.49,.29,.61],[s*.42,.1,.935],[s*.42,-.28,.935]],"#304c63");
+    face([[s*.49,-.045,.61],[s*.49,-.01,.61],[s*.42,-.025,.94],[s*.42,-.058,.94]],"#142e44");
+  }
+  if (along < .48) {
+    face([[-.49,-.45,.58],[.49,-.45,.58],[.416,-.305,.98],[-.416,-.305,.98]],roof);
+    face([[-.457,-.44,.61],[.457,-.44,.61],[.389,-.32,.95],[-.389,-.32,.95]],"#38536a");
+    face([[-.43,-.414,.67],[.43,-.414,.67],[.39,-.32,.95],[-.39,-.32,.95]],"#455f74");
+  }
+  face([[-.416,-.305,.98],[.416,-.305,.98],[.416,.115,.98],[-.416,.115,.98]],roof);
 }
 
 export function distanceTags(ctx, traffic, project, width, height) {

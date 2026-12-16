@@ -1,4 +1,5 @@
 import {MotionBuffer} from "./tracking.js?v=20261209-4";
+import {createSumoChase} from "./sumo-chase.js?v=20261216-1";
 
 const origin = [114.33163, 30.51374];
 const boundsDefault = [[114.32995, 30.51256], [114.33321, 30.51494]];
@@ -19,9 +20,8 @@ const bodyShape = [[-.37,-.5],[.37,-.5],[.50,-.35],[.50,.34],[.36,.5],
 const cabinShape = [[-.34,-.25],[.34,-.25],[.36,.08],[.28,.27],[-.28,.27],[-.36,.08]];
 const position = actor => [actor.longitude, actor.latitude];
 const nearPlane = .5;
-const chaseDistance = 9;
-const chaseHeight = 4.5;
-const chasePitch = radians(16);
+const chase = {distance:9, height:4.5, pitch:radians(16)};
+const sumoChase = {distance:11.8, height:5.65};
 
 function footprint(points) {
   const axes = [0, 1].map(axis => points.map(point => point[axis]));
@@ -78,6 +78,8 @@ export function makeMap(wrapper, choose, inspect) {
   const canvas = wrapper.querySelector("canvas");
   const context = canvas.getContext("2d");
   const followNotice = wrapper.querySelector("#map-follow-notice");
+  const guideLabel = document.getElementById("sumo-guide-label");
+  let sumo, mapData;
   const motion = new MotionBuffer();
   let view = {};
   let bounds = boundsDefault;
@@ -103,8 +105,9 @@ export function makeMap(wrapper, choose, inspect) {
     const right = (east - x) * followCamera.cos - (north - y) * followCamera.sin;
     const forward = (east - x) * followCamera.sin + (north - y) * followCamera.cos;
     if (mode === "bird") return [right, -forward, -z];
-    const distance = forward + chaseDistance;
-    const rise = z - chaseHeight;
+    const {distance:offset,height:eye,pitch:chasePitch} = followCamera;
+    const distance = forward + offset;
+    const rise = z - eye;
     return [right, -distance * Math.sin(chasePitch) - rise * Math.cos(chasePitch),
       distance * Math.cos(chasePitch) - rise * Math.sin(chasePitch)];
   }
@@ -127,6 +130,7 @@ export function makeMap(wrapper, choose, inspect) {
       let right = (x - width / 2) / followCamera.pixels;
       let forward = (height / 2 - y) / followCamera.pixels;
       if (perspective()) {
+        const {distance:chaseDistance,height:chaseHeight,pitch:chasePitch} = followCamera;
         const rayHeight = -Math.sin(chasePitch) + forward * Math.cos(chasePitch);
         if (rayHeight >= 0) return null;
         const distance = -chaseHeight / rayHeight;
@@ -223,11 +227,12 @@ export function makeMap(wrapper, choose, inspect) {
     context.strokeStyle = "#c8d4d4";
     context.lineWidth = 4 * strokeScale;
     context.stroke(shape);
-    context.fillStyle = "#46575f";
+    context.fillStyle = sumo ? "#687b89" : "#46575f";
     context.fill(shape);
     context.strokeStyle = "#788a90";
     context.lineWidth = .7 * strokeScale;
     context.stroke(shape);
+    if (!chase) sumo?.overhead();
     context.restore();
   }
 
@@ -270,7 +275,7 @@ export function makeMap(wrapper, choose, inspect) {
     if (perspective()) {
       const [x,y] = followCamera.target;
       groundCorners = rectangle(x - 350, y - 350, x + 350, y + 350);
-      const horizon = height / 2 - Math.tan(chasePitch) * followCamera.pixels;
+      const horizon = height / 2 - Math.tan(followCamera.pitch) * followCamera.pixels;
       if (horizon > 0) {
         const sky = context.createLinearGradient(0, 0, 0, horizon);
         sky.addColorStop(0, "#b7cfdf");
@@ -340,7 +345,7 @@ export function makeMap(wrapper, choose, inspect) {
     context.save();
     context.translate(width - 32, 32);
     const angle = followCamera?.heading ?? bearing;
-    const northCompression = perspective() ? Math.sin(chasePitch) : followCamera ? 1 : Math.cos(pitch);
+    const northCompression = perspective() ? Math.sin(followCamera.pitch) : followCamera ? 1 : Math.cos(pitch);
     context.rotate(-Math.atan2(Math.sin(angle), Math.cos(angle) * northCompression));
     context.fillStyle = "#385362";
     context.beginPath();
@@ -358,16 +363,39 @@ export function makeMap(wrapper, choose, inspect) {
     scheduled = false;
     if (!(width > 72 && height > 86 && scale > 0)) return;
     const vehicles = motion.read(now);
-    const ego = following() && vehicles.find(actor => actor.channel === "ego");
+    const useSumo = mode === "chase" && sumo && mapData;
+    let ego = following() && vehicles.find(actor => actor.channel === "ego");
+    if (useSumo && !ego && view.preview) ego = sumo.preview(view.start);
     if (ego) {
       const heading = radians(ego.heading ?? 0);
-      const pixels = Math.min(width, height) * followZoom * (mode === "chase" ? .84 : 1 / 52);
-      followCamera = {target:local(position(ego)), heading, cos:Math.cos(heading), sin:Math.sin(heading),
-        pixels, groundScale:mode === "chase" ? pixels / chaseDistance : pixels};
+      const pixels = followZoom * (useSumo ? Math.min(width*1.12,height*1.44) :
+        Math.min(width, height) * (mode === "chase" ? .84 : 1 / 52));
+      // Keep the rear axle in frame as the lens zooms or the panel changes aspect ratio.
+      const angle = Math.atan2(.39*height,pixels);
+      const slope = Math.min(Math.atan2(.34*height,pixels),
+        Math.atan2(sumoChase.height,sumoChase.distance-2.32) - angle);
+      const pose = useSumo ? {...sumoChase, pitch:slope,
+        height:Math.tan(slope+angle)*(sumoChase.distance-2.32)} : chase;
+      followCamera = {...pose,target:local(position(ego)), heading, cos:Math.cos(heading), sin:Math.sin(heading),
+        pixels, groundScale:mode === "chase" ? pixels / pose.distance : pixels};
     } else {
       followCamera = null;
     }
     followNotice.hidden = !following() || Boolean(ego);
+    if (!followNotice.hidden) {
+      followNotice.textContent = useSumo && view.preview ? "起点未匹配车道，请在全局地图选点" : "等待主车定位，收到后自动跟随";
+    }
+    wrapper.parentElement.classList.toggle("sumo-chase",Boolean(useSumo && ego));
+    if (useSumo && ego) {
+      context.lineCap = "round";
+      context.lineJoin = "round";
+      const label = sumo.draw({width,height,roads,followCamera,view,ego,vehicles,
+        localPlan:projectedLocalPlan,globalPlan:projectedPlan});
+      if (guideLabel.textContent !== label) guideLabel.textContent = label ?? "";
+      guideLabel.hidden = !label;
+      if (motion.moving(now)) requestDraw();
+      return;
+    }
     context.fillStyle = "#e1e9e4";
     context.fillRect(0, 0, width, height);
     context.lineCap = "round";
@@ -434,7 +462,10 @@ export function makeMap(wrapper, choose, inspect) {
       const [x,y] = [event.offsetX,event.offsetY];
       const selected = motion.read(performance.now()).find(actor => {
         const projected = project([...local(position(actor)), .7]);
-        return projected && Math.hypot(x - projected[0], y - projected[1]) < 14;
+        if (!projected) return false;
+        const radius = perspective() && sumo ? Math.max(14,followCamera.pixels /
+          Math.max(1,camera(local(position(actor)))[2])) : 14;
+        return Math.hypot(x - projected[0], y - projected[1]) < radius;
       });
       const picking = wrapper.classList.contains("picking");
       inspect(selected && !picking ?
@@ -495,6 +526,10 @@ export function makeMap(wrapper, choose, inspect) {
       }
     },
     render(data) {
+      if (data.localSumo && !sumo) {
+        sumo = createSumoChase({context, project, camera, path, trace, local, visibleFromChase, requestDraw});
+        if (mapData) sumo.prepare(mapData);
+      }
       if (data.globalPlan !== planSource) {
         planSource = data.globalPlan;
         projectedPlan = planSource?.map(local);
@@ -528,6 +563,8 @@ export function makeMap(wrapper, choose, inspect) {
       return {points, corners:footprint(points)};
     });
     laneLines = data.features.filter(f => f.geometry.type === "LineString").map(f => f.geometry.coordinates.map(local));
+    mapData = data;
+    sumo?.prepare(data);
     if (data.bbox) bounds = [data.bbox.slice(0,2), data.bbox.slice(2)];
     if (!moved) fit();
     requestDraw();

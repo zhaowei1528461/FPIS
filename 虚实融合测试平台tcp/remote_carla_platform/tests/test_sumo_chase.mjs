@@ -19,6 +19,18 @@ test("Nanhu start matches an eastbound lane with shared and outside edges", () =
   assert.equal(matchLane(scene, [500, 500]), null);
 });
 
+test("both traffic islands use closed inner edges and stay free of tall scenery", () => {
+  assert.equal(scene.islands.length, 2);
+  for (const [x,y,r] of [[50,41,24],[-73,-42,10]]) {
+    const island = scene.islands.find(({center:[a,b]}) => Math.hypot(a-x,b-y) < 2);
+    assert.ok(island);
+    assert.deepEqual(island.ring[0],island.ring.at(-1));
+    assert.ok(island.ring.every(([a,b]) => Math.abs(Math.hypot(a-x,b-y)-r) < 3));
+    assert.ok(scene.scenery.every(({point:[a,b]}) => Math.hypot(a-x,b-y) > r));
+  }
+  assert.ok(scene.lines.some(l => l.kind === "curb" && l.points.every(p => p[2] > 0)));
+});
+
 test("lane preview stops at a fork and never guesses the opposite direction", () => {
   const lanes = [
     {center:[[0,0], [0,10]], half:2, next:[]},

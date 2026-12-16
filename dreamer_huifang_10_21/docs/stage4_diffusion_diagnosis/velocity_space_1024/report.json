@@ -1,0 +1,78 @@
+{
+  "scope": "fixed8 train windows only; not validation",
+  "representation": "integrated interval velocity",
+  "cv": {
+    "mean_ADE_m": 2.24553552944326,
+    "mean_FDE_m": 5.2989110852914205,
+    "minADE_m": 2.24553552944326,
+    "minFDE_m": 5.2989110852914205,
+    "endpoint_diversity_m": 0.0
+  },
+  "probes": {
+    "0": {
+      "mean_ADE_m": 3.8874048159976073,
+      "mean_FDE_m": 7.518268860639381,
+      "minADE_m": 3.3172453678940776,
+      "minFDE_m": 6.313573550774585,
+      "endpoint_diversity_m": 1.5097060398326958,
+      "motion_valid_rate": 0.0,
+      "peak_p95": {
+        "jerk": 182.46505561919685,
+        "initial_velocity_jump": 2.4901576068557714,
+        "accel": 16.88387074929654
+      }
+    },
+    "32": {
+      "mean_ADE_m": 2.089500799678176,
+      "mean_FDE_m": 3.9805882639182975,
+      "minADE_m": 1.6711298359537907,
+      "minFDE_m": 3.0581935733741914,
+      "endpoint_diversity_m": 1.5914743385406755,
+      "motion_valid_rate": 0.0,
+      "peak_p95": {
+        "jerk": 103.2553327009322,
+        "initial_velocity_jump": 2.2997286572943674,
+        "accel": 10.962902802786878
+      }
+    },
+    "128": {
+      "mean_ADE_m": 1.7013242188512754,
+      "mean_FDE_m": 3.4937978648361985,
+      "minADE_m": 1.0401785508501233,
+      "minFDE_m": 1.9835890712539483,
+      "endpoint_diversity_m": 2.220306876232719,
+      "motion_valid_rate": 0.0,
+      "peak_p95": {
+        "jerk": 78.47666617672631,
+        "initial_velocity_jump": 1.9371808338369367,
+        "accel": 7.808024802137159
+      }
+    },
+    "512": {
+      "mean_ADE_m": 0.8620626725026889,
+      "mean_FDE_m": 1.24767234456412,
+      "minADE_m": 0.5185713525960725,
+      "minFDE_m": 0.6001756553074804,
+      "endpoint_diversity_m": 1.1858836328620226,
+      "motion_valid_rate": 0.03125,
+      "peak_p95": {
+        "jerk": 64.33030024915318,
+        "initial_velocity_jump": 1.6095373316019432,
+        "accel": 6.139813713647562
+      }
+    },
+    "1024": {
+      "mean_ADE_m": 0.5065621609669375,
+      "mean_FDE_m": 0.8538493504746812,
+      "minADE_m": 0.31124280589846864,
+      "minFDE_m": 0.38522306791956806,
+      "endpoint_diversity_m": 0.9769213936853024,
+      "motion_valid_rate": 0.375,
+      "peak_p95": {
+        "jerk": 47.85466834233665,
+        "initial_velocity_jump": 0.909275928645632,
+        "accel": 5.169280529239213
+      }
+    }
+  }
+}

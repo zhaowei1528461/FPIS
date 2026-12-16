@@ -1,0 +1,44 @@
+{
+  "scope": "Local single recorded train episode,128 prefix windows; not server val.",
+  "windows": 128,
+  "episodes": 1,
+  "counts": {
+    "recorded_states": {
+      "valid": 121,
+      "jerk": 7
+    },
+    "recorded_xy_reconstructed": {
+      "valid": 121,
+      "jerk": 7
+    },
+    "constant_velocity": {
+      "valid": 128
+    }
+  },
+  "peak_p95": {
+    "recorded_states": {
+      "speed": 3.952383169344198,
+      "accel": 1.4300082748700433,
+      "decel": 1.832393616393418,
+      "jerk": 14.132577437442691,
+      "yaw_rate": 0.08777018618506993,
+      "lateral_accel": 0.3501364794156516
+    },
+    "recorded_xy_reconstructed": {
+      "speed": 3.914210376593379,
+      "accel": 1.4391804600544107,
+      "decel": 1.7960178515069851,
+      "jerk": 15.090083408466683,
+      "yaw_rate": 0.3500450415933992,
+      "lateral_accel": 1.2255968172795004
+    },
+    "constant_velocity": {
+      "speed": 3.494373251743084,
+      "accel": 1.4521075022385542e-12,
+      "decel": 1.5074538092372733e-12,
+      "jerk": 5.093585802745078,
+      "yaw_rate": 2.0120571875281708e-12,
+      "lateral_accel": 2.8995324930046076e-12
+    }
+  }
+}
