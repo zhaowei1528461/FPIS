@@ -1,0 +1,41 @@
+{
+  "vehicle_id": "VEHICLE_001",
+  "map_id": "test_6_15",
+  "max_background": 30,
+  "freshness_ms": 2000,
+  "history_limit": 18000,
+  "frequencies": {"ego": 10},
+  "ssh": {
+    "host": "10.83.1.229",
+    "user": "hmx",
+    "port": 22,
+    "remote_redis_port": 6379,
+    "remote_web_port": 8888
+  },
+  "redis": {
+    "url": "redis://127.0.0.1:16381/0",
+    "key_prefix": "nanhu:dev",
+    "channel_prefix": "nanhu.dev.",
+    "channels": {
+      "control": "xpcontrolchannel",
+      "ego": "xpdatachannel",
+      "status": "STATUSResult",
+      "background": "xpbackgroundchannel"
+    }
+  },
+  "agent": {
+    "source": "live",
+    "web_url": "http://127.0.0.1:18888",
+    "simulate_control_ready": false,
+    "live_state": "run/ego.json",
+    "task_state": "run/task.json",
+    "control_ready_file": "run/control_ready.json",
+    "background_output": "run/background.json",
+    "replay_csv": "../test_tcp/test.csv",
+    "yaw_scale": -1,
+    "yaw_offset_deg": 0,
+    "ros_topic": "/global_info",
+    "ros_speed_scale": 1,
+    "ros_heading_offset_deg": 0
+  }
+}

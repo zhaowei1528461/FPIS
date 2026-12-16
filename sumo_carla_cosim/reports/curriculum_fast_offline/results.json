@@ -1,0 +1,425 @@
+{
+  "status": "passed",
+  "episodes": [
+    {
+      "status": "passed",
+      "mode": "offline_bicycle",
+      "episode_id": 1,
+      "steps": 448,
+      "goal_reached": true,
+      "collision": false,
+      "max_abs_lateral_m": 0.5191763406976236,
+      "final_speed_mps": 0.04710330529866419,
+      "final_station_m": 165.06238799182174,
+      "planning_mean_ms": 39.45327991051987,
+      "request_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\scenarios\\nanhu_curriculum\\scene_0001_warmup.route.json",
+      "colors": {
+        "ego": "255,0,0",
+        "npc": "0,255,0"
+      },
+      "curriculum": {
+        "scene_id": 1,
+        "stage": "warmup",
+        "route_case": "northeast_inner_to_southwest",
+        "seed": 42,
+        "entry_group": "northeast",
+        "exit_group": "southwest",
+        "parameters": {
+          "stage": "warmup",
+          "stage_index": 1,
+          "initial_npcs": 0,
+          "total_flow_vph": 0,
+          "max_speed_mps": 5.0,
+          "tau_s": 1.8,
+          "min_gap_m": 2.8,
+          "sigma": 0.1,
+          "conflict_route_probability": 0
+        }
+      },
+      "sumo_cfg_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\scenarios\\nanhu_curriculum\\scene_0001_warmup.sumocfg",
+      "episode_report_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\reports\\curriculum_fast_offline\\northeast_inner_to_southwest\\scene_0001\\episode_report.json",
+      "comparison": {
+        "default_ring_mean_mps": 3.8878770852937787,
+        "fast_ring_mean_mps": 5.756636944068852
+      }
+    },
+    {
+      "status": "passed",
+      "mode": "offline_bicycle",
+      "episode_id": 1,
+      "steps": 621,
+      "goal_reached": true,
+      "collision": false,
+      "max_abs_lateral_m": 0.5373770557927375,
+      "final_speed_mps": 0.1934281574130938,
+      "final_station_m": 266.67625093578323,
+      "planning_mean_ms": 41.73538711764608,
+      "request_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\scenarios\\nanhu_curriculum\\scene_0002_warmup.route.json",
+      "colors": {
+        "ego": "255,0,0",
+        "npc": "0,255,0"
+      },
+      "curriculum": {
+        "scene_id": 2,
+        "stage": "warmup",
+        "route_case": "northeast_inner_to_northeast",
+        "seed": 43,
+        "entry_group": "northeast",
+        "exit_group": "northeast",
+        "parameters": {
+          "stage": "warmup",
+          "stage_index": 1,
+          "initial_npcs": 0,
+          "total_flow_vph": 0,
+          "max_speed_mps": 5.0,
+          "tau_s": 1.8,
+          "min_gap_m": 2.8,
+          "sigma": 0.1,
+          "conflict_route_probability": 0
+        }
+      },
+      "sumo_cfg_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\scenarios\\nanhu_curriculum\\scene_0002_warmup.sumocfg",
+      "episode_report_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\reports\\curriculum_fast_offline\\northeast_inner_to_northeast\\scene_0002\\episode_report.json",
+      "comparison": {
+        "default_ring_mean_mps": 3.940679190788767,
+        "fast_ring_mean_mps": 5.853405351939654
+      }
+    },
+    {
+      "status": "passed",
+      "mode": "offline_bicycle",
+      "episode_id": 1,
+      "steps": 461,
+      "goal_reached": true,
+      "collision": false,
+      "max_abs_lateral_m": 0.4918580612937188,
+      "final_speed_mps": 0.04656482276623933,
+      "final_station_m": 171.09227710277665,
+      "planning_mean_ms": 38.82607939256188,
+      "request_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\scenarios\\nanhu_curriculum\\scene_0003_warmup.route.json",
+      "colors": {
+        "ego": "255,0,0",
+        "npc": "0,255,0"
+      },
+      "curriculum": {
+        "scene_id": 3,
+        "stage": "warmup",
+        "route_case": "northeast_outer_to_southwest",
+        "seed": 44,
+        "entry_group": "northeast",
+        "exit_group": "southwest",
+        "parameters": {
+          "stage": "warmup",
+          "stage_index": 1,
+          "initial_npcs": 0,
+          "total_flow_vph": 0,
+          "max_speed_mps": 5.0,
+          "tau_s": 1.8,
+          "min_gap_m": 2.8,
+          "sigma": 0.1,
+          "conflict_route_probability": 0
+        }
+      },
+      "sumo_cfg_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\scenarios\\nanhu_curriculum\\scene_0003_warmup.sumocfg",
+      "episode_report_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\reports\\curriculum_fast_offline\\northeast_outer_to_southwest\\scene_0003\\episode_report.json",
+      "comparison": {
+        "default_ring_mean_mps": 3.8835260083738965,
+        "fast_ring_mean_mps": 5.712833700835555
+      }
+    },
+    {
+      "status": "passed",
+      "mode": "offline_bicycle",
+      "episode_id": 1,
+      "steps": 641,
+      "goal_reached": true,
+      "collision": false,
+      "max_abs_lateral_m": 0.45902189605027066,
+      "final_speed_mps": 0.04710329712700842,
+      "final_station_m": 278.4764142240948,
+      "planning_mean_ms": 41.586977379221665,
+      "request_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\scenarios\\nanhu_curriculum\\scene_0004_warmup.route.json",
+      "colors": {
+        "ego": "255,0,0",
+        "npc": "0,255,0"
+      },
+      "curriculum": {
+        "scene_id": 4,
+        "stage": "warmup",
+        "route_case": "northeast_outer_to_northeast",
+        "seed": 45,
+        "entry_group": "northeast",
+        "exit_group": "northeast",
+        "parameters": {
+          "stage": "warmup",
+          "stage_index": 1,
+          "initial_npcs": 0,
+          "total_flow_vph": 0,
+          "max_speed_mps": 5.0,
+          "tau_s": 1.8,
+          "min_gap_m": 2.8,
+          "sigma": 0.1,
+          "conflict_route_probability": 0
+        }
+      },
+      "sumo_cfg_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\scenarios\\nanhu_curriculum\\scene_0004_warmup.sumocfg",
+      "episode_report_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\reports\\curriculum_fast_offline\\northeast_outer_to_northeast\\scene_0004\\episode_report.json",
+      "comparison": {
+        "default_ring_mean_mps": 3.9442887675995904,
+        "fast_ring_mean_mps": 5.857471926513702
+      }
+    },
+    {
+      "status": "passed",
+      "mode": "offline_bicycle",
+      "episode_id": 1,
+      "steps": 718,
+      "goal_reached": true,
+      "collision": false,
+      "max_abs_lateral_m": 0.5208675586240099,
+      "final_speed_mps": 0.19287923063811774,
+      "final_station_m": 316.21487578984954,
+      "planning_mean_ms": 42.90813537601154,
+      "request_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\scenarios\\nanhu_curriculum\\scene_0005_warmup.route.json",
+      "colors": {
+        "ego": "255,0,0",
+        "npc": "0,255,0"
+      },
+      "curriculum": {
+        "scene_id": 5,
+        "stage": "warmup",
+        "route_case": "northeast_outer_to_northwest",
+        "seed": 46,
+        "entry_group": "northeast",
+        "exit_group": "northwest",
+        "parameters": {
+          "stage": "warmup",
+          "stage_index": 1,
+          "initial_npcs": 0,
+          "total_flow_vph": 0,
+          "max_speed_mps": 5.0,
+          "tau_s": 1.8,
+          "min_gap_m": 2.8,
+          "sigma": 0.1,
+          "conflict_route_probability": 0
+        }
+      },
+      "sumo_cfg_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\scenarios\\nanhu_curriculum\\scene_0005_warmup.sumocfg",
+      "episode_report_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\reports\\curriculum_fast_offline\\northeast_outer_to_northwest\\scene_0005\\episode_report.json",
+      "comparison": {
+        "default_ring_mean_mps": 3.8768954704122955,
+        "fast_ring_mean_mps": 5.714649546013437
+      }
+    },
+    {
+      "status": "passed",
+      "mode": "offline_bicycle",
+      "episode_id": 1,
+      "steps": 618,
+      "goal_reached": true,
+      "collision": false,
+      "max_abs_lateral_m": 0.5736662159181696,
+      "final_speed_mps": 0.04710702087744903,
+      "final_station_m": 268.10407724367536,
+      "planning_mean_ms": 41.840099838160036,
+      "request_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\scenarios\\nanhu_curriculum\\scene_0006_warmup.route.json",
+      "colors": {
+        "ego": "255,0,0",
+        "npc": "0,255,0"
+      },
+      "curriculum": {
+        "scene_id": 6,
+        "stage": "warmup",
+        "route_case": "southwest_inner_to_southwest",
+        "seed": 47,
+        "entry_group": "southwest",
+        "exit_group": "southwest",
+        "parameters": {
+          "stage": "warmup",
+          "stage_index": 1,
+          "initial_npcs": 0,
+          "total_flow_vph": 0,
+          "max_speed_mps": 5.0,
+          "tau_s": 1.8,
+          "min_gap_m": 2.8,
+          "sigma": 0.1,
+          "conflict_route_probability": 0
+        }
+      },
+      "sumo_cfg_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\scenarios\\nanhu_curriculum\\scene_0006_warmup.sumocfg",
+      "episode_report_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\reports\\curriculum_fast_offline\\southwest_inner_to_southwest\\scene_0006\\episode_report.json",
+      "comparison": {
+        "default_ring_mean_mps": 3.9886278405543814,
+        "fast_ring_mean_mps": 5.940117712384534
+      }
+    },
+    {
+      "status": "passed",
+      "mode": "offline_bicycle",
+      "episode_id": 1,
+      "steps": 469,
+      "goal_reached": true,
+      "collision": false,
+      "max_abs_lateral_m": 0.5545361785889177,
+      "final_speed_mps": 0.1928792336372015,
+      "final_station_m": 182.45942118085028,
+      "planning_mean_ms": 40.521248187822,
+      "request_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\scenarios\\nanhu_curriculum\\scene_0007_warmup.route.json",
+      "colors": {
+        "ego": "255,0,0",
+        "npc": "0,255,0"
+      },
+      "curriculum": {
+        "scene_id": 7,
+        "stage": "warmup",
+        "route_case": "southwest_inner_to_northeast",
+        "seed": 48,
+        "entry_group": "southwest",
+        "exit_group": "northeast",
+        "parameters": {
+          "stage": "warmup",
+          "stage_index": 1,
+          "initial_npcs": 0,
+          "total_flow_vph": 0,
+          "max_speed_mps": 5.0,
+          "tau_s": 1.8,
+          "min_gap_m": 2.8,
+          "sigma": 0.1,
+          "conflict_route_probability": 0
+        }
+      },
+      "sumo_cfg_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\scenarios\\nanhu_curriculum\\scene_0007_warmup.sumocfg",
+      "episode_report_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\reports\\curriculum_fast_offline\\southwest_inner_to_northeast\\scene_0007\\episode_report.json",
+      "comparison": {
+        "default_ring_mean_mps": 3.9748307641382397,
+        "fast_ring_mean_mps": 5.88827259955113
+      }
+    },
+    {
+      "status": "passed",
+      "mode": "offline_bicycle",
+      "episode_id": 1,
+      "steps": 649,
+      "goal_reached": true,
+      "collision": false,
+      "max_abs_lateral_m": 0.5465585715317487,
+      "final_speed_mps": 0.18166925640056786,
+      "final_station_m": 286.5443827039966,
+      "planning_mean_ms": 40.05775993833575,
+      "request_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\scenarios\\nanhu_curriculum\\scene_0008_warmup.route.json",
+      "colors": {
+        "ego": "255,0,0",
+        "npc": "0,255,0"
+      },
+      "curriculum": {
+        "scene_id": 8,
+        "stage": "warmup",
+        "route_case": "southwest_outer_to_southwest",
+        "seed": 49,
+        "entry_group": "southwest",
+        "exit_group": "southwest",
+        "parameters": {
+          "stage": "warmup",
+          "stage_index": 1,
+          "initial_npcs": 0,
+          "total_flow_vph": 0,
+          "max_speed_mps": 5.0,
+          "tau_s": 1.8,
+          "min_gap_m": 2.8,
+          "sigma": 0.1,
+          "conflict_route_probability": 0
+        }
+      },
+      "sumo_cfg_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\scenarios\\nanhu_curriculum\\scene_0008_warmup.sumocfg",
+      "episode_report_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\reports\\curriculum_fast_offline\\southwest_outer_to_southwest\\scene_0008\\episode_report.json",
+      "comparison": {
+        "default_ring_mean_mps": 3.9899250194745357,
+        "fast_ring_mean_mps": 5.937538758800447
+      }
+    },
+    {
+      "status": "passed",
+      "mode": "offline_bicycle",
+      "episode_id": 1,
+      "steps": 472,
+      "goal_reached": true,
+      "collision": false,
+      "max_abs_lateral_m": 0.5423033338888209,
+      "final_speed_mps": 0.19287926656676316,
+      "final_station_m": 184.2061720746235,
+      "planning_mean_ms": 32.94675572045489,
+      "request_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\scenarios\\nanhu_curriculum\\scene_0009_warmup.route.json",
+      "colors": {
+        "ego": "255,0,0",
+        "npc": "0,255,0"
+      },
+      "curriculum": {
+        "scene_id": 9,
+        "stage": "warmup",
+        "route_case": "southwest_outer_to_northeast",
+        "seed": 50,
+        "entry_group": "southwest",
+        "exit_group": "northeast",
+        "parameters": {
+          "stage": "warmup",
+          "stage_index": 1,
+          "initial_npcs": 0,
+          "total_flow_vph": 0,
+          "max_speed_mps": 5.0,
+          "tau_s": 1.8,
+          "min_gap_m": 2.8,
+          "sigma": 0.1,
+          "conflict_route_probability": 0
+        }
+      },
+      "sumo_cfg_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\scenarios\\nanhu_curriculum\\scene_0009_warmup.sumocfg",
+      "episode_report_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\reports\\curriculum_fast_offline\\southwest_outer_to_northeast\\scene_0009\\episode_report.json",
+      "comparison": {
+        "default_ring_mean_mps": 3.974035243940029,
+        "fast_ring_mean_mps": 5.886617893895289
+      }
+    },
+    {
+      "status": "passed",
+      "mode": "offline_bicycle",
+      "episode_id": 1,
+      "steps": 569,
+      "goal_reached": true,
+      "collision": false,
+      "max_abs_lateral_m": 0.5609852649184834,
+      "final_speed_mps": 0.19342802684889224,
+      "final_station_m": 231.65193896161432,
+      "planning_mean_ms": 30.72627469253201,
+      "request_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\scenarios\\nanhu_curriculum\\scene_0010_warmup.route.json",
+      "colors": {
+        "ego": "255,0,0",
+        "npc": "0,255,0"
+      },
+      "curriculum": {
+        "scene_id": 10,
+        "stage": "warmup",
+        "route_case": "southwest_outer_to_northwest",
+        "seed": 51,
+        "entry_group": "southwest",
+        "exit_group": "northwest",
+        "parameters": {
+          "stage": "warmup",
+          "stage_index": 1,
+          "initial_npcs": 0,
+          "total_flow_vph": 0,
+          "max_speed_mps": 5.0,
+          "tau_s": 1.8,
+          "min_gap_m": 2.8,
+          "sigma": 0.1,
+          "conflict_route_probability": 0
+        }
+      },
+      "sumo_cfg_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\scenarios\\nanhu_curriculum\\scene_0010_warmup.sumocfg",
+      "episode_report_file": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\sumo_carla_cosim\\reports\\curriculum_fast_offline\\southwest_outer_to_northwest\\scene_0010\\episode_report.json",
+      "comparison": {
+        "default_ring_mean_mps": 3.83103634848631,
+        "fast_ring_mean_mps": 5.612770685491159
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "stage": "sumo",
+  "status": "passed",
+  "python": "3.14.4",
+  "cfg": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\nanhu_map\\nanhu.sumocfg",
+  "xodr": "C:\\Users\\MEC\\Desktop\\\u6bd5\u4e1a\u5927\u8bba\u6587\u73af\u5c9b\u7684\u8bad\u7ec3\\nanhu_map\\carla_huandao_map1.xodr",
+  "step_length": 0.1,
+  "road_count": 61,
+  "routes": {
+    "merge_auto": [
+      "13",
+      "17",
+      "3",
+      "69",
+      "55",
+      "65",
+      "54",
+      "46"
+    ],
+    "merge_1": [
+      "8",
+      "7",
+      "6",
+      "9"
+    ],
+    "npc_inner_from_13": [
+      "13",
+      "17",
+      "3",
+      "69",
+      "55",
+      "65",
+      "54",
+      "46"
+    ],
+    "npc_outer_from_14": [
+      "14",
+      "18",
+      "4",
+      "68",
+      "56",
+      "53",
+      "45",
+      "49"
+    ],
+    "npc_north_exit_from_44": [
+      "44",
+      "57",
+      "53",
+      "59",
+      "20",
+      "4",
+      "6",
+      "9"
+    ],
+    "npc_east_exit_from_43": [
+      "43",
+      "52",
+      "65",
+      "54",
+      "46"
+    ]
+  },
+  "net_offset": [
+    0.0,
+    0.0
+  ],
+  "departed": 20,
+  "arrived": 20,
+  "collisions": 0,
+  "teleports": 0,
+  "peak_vehicles": 6,
+  "ego_seen": true,
+  "ego_distance_m": 294.04505086058543,
+  "steps_completed": 10000,
+  "simulation_time_s": 1000.0,
+  "wall_time_s": 2.995
+}

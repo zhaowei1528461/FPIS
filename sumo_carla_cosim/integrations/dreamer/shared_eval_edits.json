@@ -1,0 +1,47 @@
+[
+  {
+    "path": "train.py",
+    "old": "            eval_env = make_envs(\n                config,\n                mode='eval',\n",
+    "new": "            cleanup.append(env)\n            from embodied.run.shared_eval import make_eval_env\n            eval_env = make_eval_env(\n                config, env, make_envs,\n"
+  },
+  {
+    "path": "train.py",
+    "old": "            cleanup += [env, eval_env]",
+    "new": "            cleanup.append(eval_env)"
+  },
+  {
+    "path": "embodied/run/train_eval.py",
+    "old": "    driver_train = embodied.Driver(train_env)   # 训练环境的采样驱动器",
+    "new": "    from .shared_eval import make_drivers\n    driver_train, driver_eval = make_drivers(train_env, eval_env)"
+  },
+  {
+    "path": "embodied/run/train_eval.py",
+    "old": "    driver_eval = embodied.Driver(eval_env)\n    driver_eval.on_step(eval_replay.add)",
+    "new": "    # Evaluation driver is created with the training driver above.\n    driver_eval.on_step(eval_replay.add)"
+  },
+  {
+    "path": "embodied/run/train_eval.py",
+    "old": "    policy_eval = lambda *args: agent.policy(*args, mode='eval')\n    phase_marker = logdir / 'danger_posttrain_started.txt'",
+    "new": "    policy_eval = lambda *args: agent.policy(*args, mode='eval')\n    from .policy_timing import measure_policy\n    timing_enabled=bool(getattr(args,'policy_timing',False))\n    policy_train=measure_policy(policy_train,train_env,'train',enabled=timing_enabled)\n    policy_eval=measure_policy(policy_eval,eval_env,'eval',enabled=timing_enabled)\n    phase_marker = logdir / 'danger_posttrain_started.txt'"
+  },
+  {
+    "path": "embodied/core/parallel.py",
+    "old": "    self.callables = {}\n\n  def __getattr__",
+    "new": "    self.callables = {}\n    self._closed = False\n\n  def __getattr__"
+  },
+  {
+    "path": "embodied/core/parallel.py",
+    "old": "  def close(self):\n    self.worker.close()\n",
+    "new": "  def close(self):\n    if self._closed:\n      return\n    self._closed = True\n    try:\n      self.worker(Message.CALL, 'close')()\n    finally:\n      self.worker.close()\n"
+  },
+  {
+    "path": "embodied/core/parallel.py",
+    "old": "  def _respond(ctor, state, message, name, *args, **kwargs):\n    state = state or ctor()",
+    "new": "  def _respond(ctor, state, message, name, *args, **kwargs):\n    if state is None and message == Message.CALL and name == 'close':\n      return None, None\n    state = state or ctor()"
+  },
+  {
+    "path": "embodied/core/parallel.py",
+    "old": "    elif message == Message.CALL:\n      result = getattr(state, name)(*args, **kwargs)\n",
+    "new": "    elif message == Message.CALL:\n      try:\n        result = getattr(state, name)(*args, **kwargs)\n      except BaseException:\n        if name != 'close':\n          try:\n            state.close()\n          except Exception:\n            pass  # Preserve the original failed call after best-effort cleanup.\n        raise\n"
+  }
+]

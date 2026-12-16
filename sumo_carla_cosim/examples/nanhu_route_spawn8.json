@@ -1,0 +1,29 @@
+{
+  "input_frame": "map",
+  "start": {
+    "road_id": "13",
+    "lane_id": -1,
+    "s": 8.0
+  },
+  "via": [
+    {
+      "road_id": "3",
+      "lane_id": -1,
+      "s": 4.0
+    }
+  ],
+  "goal": {
+    "road_id": "46",
+    "lane_id": -1,
+    "s": 15.0
+  },
+  "settings": {
+    "spacing": 0.5,
+    "control_spacing": 2.0,
+    "max_deviation": 0.35,
+    "max_snap_distance": 5.0,
+    "max_connection_gap": 2.0,
+    "vehicle_width": 1.8,
+    "margin": 0.2
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "policy_info": "RL action 0.667 / requested 5.00 m/s / r 0.501 / cost 0.000",
+  "steering": "+6.2\u00b0",
+  "planning_frame": 249,
+  "observation_frame": 250,
+  "screenshot": "rl_dashboard_preview.png"
+}

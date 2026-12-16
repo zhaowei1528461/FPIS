@@ -1,0 +1,2 @@
+[8148:17168:1201/101913.699:ERROR:chrome\installer\util\google_update_settings_win.cc:272] Failed opening key Software\Google\Update\ClientStateMedium\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5
+100639 bytes written to file C:\Users\MEC\Desktop\毕业大论文环岛的训练\sumo_carla_cosim\reports\live_dashboard_preview.png

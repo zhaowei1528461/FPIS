@@ -1,0 +1,19 @@
+{
+  "desired_speed": 4.0,
+  "lateral_accel_tight": 0.5,
+  "lateral_accel_medium": 0.6,
+  "lateral_accel_gentle": 0.7,
+  "horizon": 5.0,
+  "trajectory_dt": 0.1,
+  "velocity_step": 0.2,
+  "max_acceleration": 3.0,
+  "max_deceleration": 3.0,
+  "max_jerk": 1000.0,
+  "weight_center": 20.0,
+  "weight_obstacle": 100.0,
+  "weight_consistency": 0.1,
+  "weight_efficiency": 200000.0,
+  "goal_distance": 1.0,
+  "steer_filter_seconds": 0.3,
+  "brake_full_scale": 25.0
+}

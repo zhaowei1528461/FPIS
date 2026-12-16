@@ -1,0 +1,4 @@
+# Install the CARLA Python API supplied with the target CARLA server separately.
+# SUMO tools (traci, sumolib) are loaded from SUMO_HOME/tools.
+# No additional pip packages are required beyond CARLA and the SUMO tools.
+# Optional live dashboard uses only the Python standard library and a browser.

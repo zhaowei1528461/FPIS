@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<configuration>
+  <input>
+    <net-file value="../../../nanhu_map/nanhu.net.xml" />
+    <route-files value="scene_0367_hard.rou.xml" />
+  </input>
+  <time>
+    <begin value="0" />
+    <end value="1000" />
+    <step-length value="0.1" />
+  </time>
+</configuration>

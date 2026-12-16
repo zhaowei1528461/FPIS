@@ -1,0 +1,68 @@
+.Error inside process worker: Traceback (most recent call last):
+  File "C:\Users\MEC\AppData\Local\Temp\world_reuse_install_mqw707jo\dreamer\embodied\core\worker.py", line 202, in _loop
+    state, result = function(state, *args, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MEC\AppData\Local\Temp\world_reuse_install_mqw707jo\dreamer\embodied\core\parallel.py", line 50, in _respond
+    result = getattr(state, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MEC\AppData\Local\Temp\world_reuse_install_mqw707jo\dreamer\tests\test_parallel_cleanup.py", line 13, in fail
+    def fail(self):raise RuntimeError('step failed')
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: step failed
+.
+..
+----------------------------------------------------------------------
+Ran 3 tests in 4.967s
+
+OK
+
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.994s
+
+OK
+
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.050s
+
+OK
+[driver dual] enabled=False ratio=0.000 envs=2 dual_count=0 active_episode_dual=0
+[driver dual] enabled=False ratio=0.000 envs=1 dual_count=0 active_episode_dual=0
+[driver dual] enabled=False ratio=0.000 envs=2 dual_count=0 active_episode_dual=0
+[driver dual] enabled=False ratio=0.000 envs=1 dual_count=0 active_episode_dual=0
+[driver dual] enabled=True ratio=0.500 envs=2 dual_count=1 active_episode_dual=1
+[driver dual] enabled=False ratio=0.000 envs=1 dual_count=0 active_episode_dual=0
+
+..111
+env NanhuCosim(len=0, obs_space={'state': Space(dtype=float32, shape=(31,), low=-inf, high=inf), 'route': Space(dtype=float32, shape=(32,), low=-inf, high=inf), 'reward': Space(dtype=float32, shape=(), low=-inf, high=inf), 'cost': Space(dtype=float32, shape=(), low=-inf, high=inf), 'is_first': Space(dtype=bool, shape=(), low=False, high=True), 'is_last': Space(dtype=bool, shape=(), low=False, high=True), 'is_terminal': Space(dtype=bool, shape=(), low=False, high=True), 'arrive_dest': Space(dtype=bool, shape=(), low=False, high=True), 'log_scene_id': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_step': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_requested_speed': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_target_speed': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_lateral': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_progress': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_planner_limited': Space(dtype=float32, shape=(), low=-inf, high=inf)}, act_space={'action': Space(dtype=float32, shape=(1,), low=-1.0, high=1.0), 'reset': Space(dtype=bool, shape=(), low=False, high=True)})
+[DASHBOARD] http://127.0.0.1:61067/
+111
+env NanhuCosim(len=0, obs_space={'state': Space(dtype=float32, shape=(31,), low=-inf, high=inf), 'route': Space(dtype=float32, shape=(32,), low=-inf, high=inf), 'reward': Space(dtype=float32, shape=(), low=-inf, high=inf), 'cost': Space(dtype=float32, shape=(), low=-inf, high=inf), 'is_first': Space(dtype=bool, shape=(), low=False, high=True), 'is_last': Space(dtype=bool, shape=(), low=False, high=True), 'is_terminal': Space(dtype=bool, shape=(), low=False, high=True), 'arrive_dest': Space(dtype=bool, shape=(), low=False, high=True), 'log_scene_id': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_step': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_requested_speed': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_target_speed': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_lateral': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_progress': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_planner_limited': Space(dtype=float32, shape=(), low=-inf, high=inf)}, act_space={'action': Space(dtype=float32, shape=(1,), low=-1.0, high=1.0), 'reset': Space(dtype=bool, shape=(), low=False, high=True)})
+.111
+env NanhuCosim(len=0, obs_space={'state': Space(dtype=float32, shape=(31,), low=-inf, high=inf), 'route': Space(dtype=float32, shape=(32,), low=-inf, high=inf), 'reward': Space(dtype=float32, shape=(), low=-inf, high=inf), 'cost': Space(dtype=float32, shape=(), low=-inf, high=inf), 'is_first': Space(dtype=bool, shape=(), low=False, high=True), 'is_last': Space(dtype=bool, shape=(), low=False, high=True), 'is_terminal': Space(dtype=bool, shape=(), low=False, high=True), 'arrive_dest': Space(dtype=bool, shape=(), low=False, high=True), 'log_scene_id': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_step': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_requested_speed': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_target_speed': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_lateral': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_progress': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_planner_limited': Space(dtype=float32, shape=(), low=-inf, high=inf)}, act_space={'action': Space(dtype=float32, shape=(1,), low=-1.0, high=1.0), 'reset': Space(dtype=bool, shape=(), low=False, high=True)})
+111
+env NanhuCosim(len=0, obs_space={'state': Space(dtype=float32, shape=(31,), low=-inf, high=inf), 'route': Space(dtype=float32, shape=(32,), low=-inf, high=inf), 'reward': Space(dtype=float32, shape=(), low=-inf, high=inf), 'cost': Space(dtype=float32, shape=(), low=-inf, high=inf), 'is_first': Space(dtype=bool, shape=(), low=False, high=True), 'is_last': Space(dtype=bool, shape=(), low=False, high=True), 'is_terminal': Space(dtype=bool, shape=(), low=False, high=True), 'arrive_dest': Space(dtype=bool, shape=(), low=False, high=True), 'log_scene_id': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_step': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_requested_speed': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_target_speed': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_lateral': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_progress': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_planner_limited': Space(dtype=float32, shape=(), low=-inf, high=inf)}, act_space={'action': Space(dtype=float32, shape=(1,), low=-1.0, high=1.0), 'reset': Space(dtype=bool, shape=(), low=False, high=True)})
+...111
+env NanhuCosim(len=0, obs_space={'state': Space(dtype=float32, shape=(31,), low=-inf, high=inf), 'route': Space(dtype=float32, shape=(32,), low=-inf, high=inf), 'reward': Space(dtype=float32, shape=(), low=-inf, high=inf), 'cost': Space(dtype=float32, shape=(), low=-inf, high=inf), 'is_first': Space(dtype=bool, shape=(), low=False, high=True), 'is_last': Space(dtype=bool, shape=(), low=False, high=True), 'is_terminal': Space(dtype=bool, shape=(), low=False, high=True), 'arrive_dest': Space(dtype=bool, shape=(), low=False, high=True), 'log_scene_id': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_step': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_requested_speed': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_target_speed': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_lateral': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_progress': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_planner_limited': Space(dtype=float32, shape=(), low=-inf, high=inf)}, act_space={'action': Space(dtype=float32, shape=(1,), low=-1.0, high=1.0), 'reset': Space(dtype=bool, shape=(), low=False, high=True)})
+111
+env NanhuCosim(len=0, obs_space={'state': Space(dtype=float32, shape=(31,), low=-inf, high=inf), 'route': Space(dtype=float32, shape=(32,), low=-inf, high=inf), 'reward': Space(dtype=float32, shape=(), low=-inf, high=inf), 'cost': Space(dtype=float32, shape=(), low=-inf, high=inf), 'is_first': Space(dtype=bool, shape=(), low=False, high=True), 'is_last': Space(dtype=bool, shape=(), low=False, high=True), 'is_terminal': Space(dtype=bool, shape=(), low=False, high=True), 'arrive_dest': Space(dtype=bool, shape=(), low=False, high=True), 'log_scene_id': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_step': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_requested_speed': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_target_speed': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_lateral': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_progress': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_planner_limited': Space(dtype=float32, shape=(), low=-inf, high=inf)}, act_space={'action': Space(dtype=float32, shape=(1,), low=-1.0, high=1.0), 'reset': Space(dtype=bool, shape=(), low=False, high=True)})
+.
+----------------------------------------------------------------------
+Ran 7 tests in 29.679s
+
+OK
+[driver dual] enabled=False ratio=0.000 envs=1 dual_count=0 active_episode_dual=0
+[make_envs] building env index=0 amount=2
+[make_envs] building env index=1 amount=2
+[driver dual] enabled=True ratio=0.500 envs=2 dual_count=1 active_episode_dual=1
+[driver dual] enabled=False ratio=0.000 envs=1 dual_count=0 active_episode_dual=0
+[make_envs] building env index=0 amount=2
+[make_envs] building env index=1 amount=2
+111
+env NanhuCosim(len=0, obs_space={'state': Space(dtype=float32, shape=(31,), low=-inf, high=inf), 'route': Space(dtype=float32, shape=(32,), low=-inf, high=inf), 'reward': Space(dtype=float32, shape=(), low=-inf, high=inf), 'cost': Space(dtype=float32, shape=(), low=-inf, high=inf), 'is_first': Space(dtype=bool, shape=(), low=False, high=True), 'is_last': Space(dtype=bool, shape=(), low=False, high=True), 'is_terminal': Space(dtype=bool, shape=(), low=False, high=True), 'arrive_dest': Space(dtype=bool, shape=(), low=False, high=True), 'log_scene_id': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_step': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_requested_speed': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_target_speed': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_lateral': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_progress': Space(dtype=float32, shape=(), low=-inf, high=inf), 'log_planner_limited': Space(dtype=float32, shape=(), low=-inf, high=inf)}, act_space={'action': Space(dtype=float32, shape=(1,), low=-1.0, high=1.0), 'reset': Space(dtype=bool, shape=(), low=False, high=True)})
+[make_envs] building env index=0 amount=2
+[make_envs] building env index=1 amount=2
+[driver dual] enabled=True ratio=0.500 envs=2 dual_count=1 active_episode_dual=1
+[driver dual] enabled=False ratio=0.000 envs=1 dual_count=0 active_episode_dual=0
+[driver dual] enabled=False ratio=0.000 envs=1 dual_count=0 active_episode_dual=0

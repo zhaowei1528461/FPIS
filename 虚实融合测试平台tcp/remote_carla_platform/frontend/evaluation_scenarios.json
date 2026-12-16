@@ -1,0 +1,71 @@
+{
+  "map_id": "test_6_15",
+  "background_count": 0,
+  "scenarios": [
+    {
+      "id": "RB-01",
+      "name": "东北内侧进 → 西南内侧出",
+      "start": {
+        "latitude": 30.5146605062,
+        "longitude": 114.3328138403
+      },
+      "destination": {
+        "latitude": 30.5138290085,
+        "longitude": 114.331540638
+      }
+    },
+    {
+      "id": "RB-02",
+      "name": "东北外侧进 → 东北外侧出",
+      "start": {
+        "latitude": 30.5146984263,
+        "longitude": 114.3327581429
+      },
+      "destination": {
+        "latitude": 30.5143716409,
+        "longitude": 114.3329400718
+      }
+    },
+    {
+      "id": "RB-03",
+      "name": "西南内侧进 → 东北内侧出",
+      "start": {
+        "latitude": 30.5135757872,
+        "longitude": 114.3313637523
+      },
+      "destination": {
+        "latitude": 30.5143955028,
+        "longitude": 114.3328956395
+      }
+    },
+    {
+      "id": "RB-04",
+      "name": "西南外侧进 → 西南外侧出",
+      "start": {
+        "latitude": 30.5135543693,
+        "longitude": 114.3314054618
+      },
+      "destination": {
+        "latitude": 30.5138354102,
+        "longitude": 114.3314735703
+      }
+    },
+    {
+      "id": "RB-05",
+      "name": "西南外侧进 → 西北出",
+      "start": {
+        "latitude": 30.5135793397,
+        "longitude": 114.3314488408
+      },
+      "destination": {
+        "latitude": 30.5146345239,
+        "longitude": 114.331862165
+      },
+      "route_settings": {
+        "connection_blend": 3.0,
+        "max_deviation": 1.0,
+        "max_curvature": 0.25
+      }
+    }
+  ]
+}

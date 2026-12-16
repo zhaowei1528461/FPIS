@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "sumo_server": [
+    22,
+    "SUMO 1.24.0"
+  ],
+  "modern_payload": true,
+  "six_value_payload": true,
+  "old_server_rejection_simulated": true
+}

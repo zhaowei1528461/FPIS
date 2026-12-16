@@ -1,0 +1,34 @@
+{
+  "vehicle_id": "LOCAL_SUMO",
+  "map_id": "test_6_15",
+  "web": {"host": "127.0.0.1", "port": 8770},
+  "frequencies": {"sumo": 20, "ego": 20, "background": 20, "web": 30},
+  "agent": {
+    "source": "live",
+    "live_state": "run/local-sumo/ego.json",
+    "task_state": "run/local-sumo/task.json",
+    "control_ready_file": "run/local-sumo/control_ready.json",
+    "background_output": "run/local-sumo/background.json",
+    "replay_csv": "../test_tcp/test.csv",
+    "yaw_scale": -1,
+    "yaw_offset_deg": 0,
+    "ros_topic": "/global_info",
+    "ros_speed_scale": 1,
+    "ros_heading_offset_deg": 0
+  },
+  "scenario": {
+    "start": {"latitude": 30.51371786, "longitude": 114.33168697},
+    "destination": {"latitude": 30.51423437, "longitude": 114.33273354}
+  },
+  "sumo": {
+    "cfg": "../../nanhu_map/nanhu.sumocfg",
+    "xodr": "../../nanhu_map/carla_huandao_map1.xodr",
+    "seed": 15,
+    "snap_m": 10,
+    "spawn_radius_m": 70,
+    "min_spawn_distance_m": 12,
+    "ego_type": "egoType",
+    "background_type": "npc_mix",
+    "routes": ["merge_1", "npc_outer_from_14", "npc_east_exit_from_43", "npc_north_exit_from_44", "npc_inner_from_13"]
+  }
+}

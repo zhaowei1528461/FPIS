@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "南湖 Redis 虚实融合协议 2.0",
+  "type": "object",
+  "required": ["protocol_version", "type", "task_id", "vehicle_id", "seq", "timestamp"],
+  "properties": {
+    "protocol_version": {"const": "2.0"},
+    "type": {"type": "string"},
+    "task_id": {"type": "string", "minLength": 1},
+    "vehicle_id": {"type": "string", "minLength": 1},
+    "seq": {"type": "integer", "minimum": 1},
+    "timestamp": {"type": "integer", "minimum": 0},
+    "received_timestamp": {"type": "integer", "minimum": 0},
+    "command_seq": {"type": "integer", "minimum": 1}
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "type": {"enum": ["TASK_DISPATCH", "TASK_START", "TASK_PAUSE", "TASK_RESUME", "TASK_STOP"]},
+        "map_id": {"type": "string", "minLength": 1},
+        "start": {"$ref": "#/$defs/point"},
+        "destination": {"$ref": "#/$defs/point"},
+        "background": {
+          "type": "object",
+          "required": ["vehicle_count", "generation_mode"],
+          "properties": {
+            "vehicle_count": {"type": "integer", "minimum": 0},
+            "generation_mode": {"enum": ["traffic_manager", "sumo"]}
+          }
+        },
+        "desired": {"enum": ["ARMED", "RUNNING", "PAUSED", "STOPPED"]}
+      },
+      "required": ["map_id", "start", "destination", "background", "desired"]
+    },
+    {
+      "properties": {
+        "type": {"const": "TASK_STATUS"},
+        "source": {"enum": ["VEHICLE", "CARLA"]},
+        "status": {
+          "enum": ["RECEIVED", "READY", "WAITING_DATA", "RUNNING", "PAUSED", "COMPLETED", "CANCELLED", "FAILED"]
+        },
+        "message": {"type": "string"}
+      },
+      "required": ["command_seq", "source", "status", "message"]
+    },
+    {
+      "properties": {
+        "type": {"const": "EGO_STATE"},
+        "position": {"$ref": "#/$defs/point"},
+        "status": {"const": "RUNNING"},
+        "recorded_timestamp": {"type": "integer", "minimum": 0},
+        "link_latency": {
+          "type": "object",
+          "properties": {
+            "ego_publish_ms": {"type": "number", "minimum": 0},
+            "obstacle_receive_ms": {"type": "number", "minimum": 0},
+            "obstacle_background_seq": {"type": "integer", "minimum": 1},
+            "clock_probe_rtt_ms": {"type": "number", "minimum": 0}
+          }
+        },
+        "motion": {
+          "type": "object",
+          "required": ["speed", "heading", "steering_angle"],
+          "properties": {
+            "speed": {"$ref": "#/$defs/speed"},
+            "heading": {"$ref": "#/$defs/heading"},
+            "steering_angle": {"type": ["number", "null"]}
+          }
+        }
+      },
+      "required": ["command_seq", "position", "motion", "status", "received_timestamp"]
+    },
+    {
+      "properties": {
+        "type": {"const": "BACKGROUND_STATE"},
+        "ego_seq": {"type": "integer", "minimum": 0},
+        "ego_timestamp": {"type": "integer", "minimum": 0},
+        "carla_received_timestamp": {"type": "integer", "minimum": 0},
+        "sim_frame": {"type": "integer", "minimum": 0},
+        "redis_publish_timestamp": {"type": "integer", "minimum": 0},
+        "scene": {"enum": ["demo", "carla", "cosim", "sumo"]},
+        "vehicles": {"type": "array", "items": {"$ref": "#/$defs/background_actor"}}
+      },
+      "required": ["command_seq", "vehicles", "received_timestamp"]
+    }
+  ],
+  "$defs": {
+    "point": {
+      "type": "object",
+      "required": ["latitude", "longitude"],
+      "properties": {
+        "latitude": {"type": "number", "minimum": -90, "maximum": 90},
+        "longitude": {"type": "number", "minimum": -180, "maximum": 180},
+        "altitude": {"type": "number"}
+      }
+    },
+    "speed": {"type": "number", "minimum": 0},
+    "heading": {"type": "number", "minimum": 0, "exclusiveMaximum": 360},
+    "background_actor": {
+      "allOf": [
+        {"$ref": "#/$defs/point"},
+        {
+          "properties": {
+            "id": {"type": ["integer", "string"]},
+            "sumo_id": {"type": "string", "minLength": 1},
+            "route_id": {"type": "string", "minLength": 1},
+            "speed": {"$ref": "#/$defs/speed"},
+            "heading": {"$ref": "#/$defs/heading"},
+            "length": {"type": "number", "exclusiveMinimum": 0},
+            "width": {"type": "number", "exclusiveMinimum": 0},
+            "vehicle_type": {"type": "string"}
+          },
+          "required": ["id", "speed", "heading", "length", "width", "vehicle_type"]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "curriculum": "scenarios/nanhu_roundabout_eval5/manifest.json",
+  "planner_config": "examples/python_onsite_speed_up.json",
+  "max_steps": 1800,
+  "log_dir": "reports/nanhu_roundabout_eval5"
+}

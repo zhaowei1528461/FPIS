@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>南湖虚实融合测试平台</title>
+  <link rel="stylesheet" href="/assets/styles.css?v=20261212-1">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">◎</span><div><h1>南湖虚实融合测试平台</h1><div class="subtitle" id="platform-subtitle">真实车辆 · CARLA 背景交通</div></div></div>
+    <div class="connection"><span id="feed" class="pill">等待连接</span><span id="mode" class="pill">正在检查</span></div>
+  </header>
+  <main>
+    <aside>
+      <section class="panel">
+        <div class="section-title"><h2>测试任务</h2><span id="phase" class="pill">未创建</span></div>
+        <label for="task-list">历史任务</label>
+        <select id="task-list"><option value="">新建任务</option></select>
+        <form id="task-form">
+          <div class="columns">
+            <label>测试车辆<input id="vehicle" readonly></label>
+            <label>实验地图<input id="map-id" readonly></label>
+          </div>
+          <div id="evaluation-scenarios-field" hidden>
+            <label for="evaluation-scenario">环岛评估场景</label>
+            <select id="evaluation-scenario"><option value="">选择预设路线</option></select>
+          </div>
+          <fieldset>
+            <legend>起点 <button type="button" class="text-button" data-pick="start">地图选点</button></legend>
+            <div class="columns">
+              <label>纬度<input id="start-lat" type="number" step="any" min="-90" max="90" value="30.51456575" required></label>
+              <label>经度<input id="start-lon" type="number" step="any" min="-180" max="180" value="114.331905" required></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>终点 <button type="button" class="text-button" data-pick="destination">地图选点</button></legend>
+            <div class="columns">
+              <label>纬度<input id="destination-lat" type="number" step="any" min="-90" max="90" value="30.514531" required></label>
+              <label>经度<input id="destination-lon" type="number" step="any" min="-180" max="180" value="114.33263153" required></label>
+            </div>
+          </fieldset>
+          <label>背景车辆数量<input id="count" type="number" min="0" max="30" step="1" value="3" required></label>
+          <button class="primary" type="submit">创建并开始</button>
+        </form>
+        <div class="controls">
+          <button data-action="start">开始</button><button data-action="pause">暂停</button>
+          <button data-action="resume">继续</button><button data-action="stop" class="danger">停止</button>
+        </div>
+        <div id="active-task" hidden>
+          <div><strong>当前联仿任务</strong><div id="active-task-status"></div></div>
+          <div class="active-task-actions">
+            <button id="view-current" type="button" hidden>查看当前任务</button>
+            <button id="end-current" type="button" class="danger">结束当前任务</button>
+          </div>
+        </div>
+        <dl id="test-progress" hidden aria-label="测试进度">
+          <div><dt>自车定位</dt><dd id="progress-ego">等待</dd></div>
+          <div><dt id="control-label">规控状态</dt><dd id="progress-control">等待就绪</dd></div>
+          <div><dt id="test-label">联仿状态</dt><dd id="progress-test">待下发</dd></div>
+        </dl>
+        <button id="local-control-ready" type="button" hidden>规控已就绪，开始测试</button>
+        <p id="notice" role="status"></p>
+      </section>
+      <section class="panel small">
+        <div class="section-title"><h2>服务连接</h2></div>
+        <dl><div><dt>数据服务</dt><dd id="backend-status">检查中</dd></div>
+        <div><dt id="vehicle-label">车端 Agent</dt><dd id="vehicle-status">等待连接</dd></div>
+        <div><dt id="worker-label">CARLA Worker</dt><dd id="carla-status">等待连接</dd></div></dl>
+        <p id="worker-message" class="muted"></p>
+      </section>
+    </aside>
+    <div class="content">
+      <section class="panel map-panel">
+        <div class="section-title map-title">
+          <div><h2>实验地图</h2><p id="map-note">南湖 · OpenDRIVE</p></div>
+          <div class="map-actions">
+            <div class="view-options" role="group" aria-label="地图视角">
+              <button data-view="overview" aria-pressed="true" title="按住 Shift 拖动可旋转和倾斜">全局 3D</button>
+              <button data-view="top" aria-pressed="false">全局俯视</button>
+              <button data-view="chase" aria-pressed="false" title="从主车尾部后方向前看">主车跟拍</button>
+              <button data-view="bird" aria-pressed="false" title="以主车为中心，车头朝上">主车鸟瞰</button>
+            </div>
+            <button id="fit">回到实验区</button>
+          </div>
+        </div>
+        <div id="map-view" aria-label="南湖实验区地图">
+          <canvas id="offline-map" aria-label="主车和背景车辆位置"></canvas>
+          <div id="map-detail" hidden></div>
+          <div id="map-follow-notice" role="status" hidden>等待主车定位，收到后自动跟随</div>
+          <div class="map-buttons"><button id="zoom-in" aria-label="放大">+</button><button id="zoom-out" aria-label="缩小">−</button></div>
+        </div>
+        <div class="legend">
+          <span><i class="ego"></i>主车</span><span><i class="npc"></i>背景车</span>
+          <span><i class="start"></i>起点</span><span><i class="destination"></i>终点</span>
+          <span><i class="global-plan-line"></i><span id="global-plan-label">全局规划</span></span>
+          <span id="local-plan-legend" hidden><i class="local-plan-line"></i>局部规划轨迹</span>
+          <label class="trail-option"><input id="show-bg-trails" type="checkbox">显示背景车轨迹</label>
+        </div>
+      </section>
+      <div class="metrics">
+        <section class="panel metric"><span>自车速度</span><strong id="speed">—</strong><small>m/s</small></section>
+        <section class="panel metric"><span>自车航向</span><strong id="heading">—</strong><small>° · 正北顺时针</small></section>
+        <section class="panel metric"><span>背景车辆</span><strong id="npc-count">—</strong><small>实际 / 目标</small></section>
+        <section class="panel metric" id="ego-link-card" title="车端提交自车位置到 Redis 确认写入的往返耗时">
+          <span>自车位置发布延迟</span><strong id="ego-publish-latency">—</strong><small>ms · Redis 写入往返</small>
+        </section>
+        <section class="panel metric" id="obstacle-link-card" title="用 Redis 时钟校准，估算背景帧发布到车端 Agent 收到的单程耗时">
+          <span>障碍物到达车端</span><strong id="obstacle-latency">—</strong><small id="obstacle-latency-note">ms · 单程估计</small>
+        </section>
+      </div>
+      <section class="panel" id="control-telemetry" hidden>
+        <div class="section-title"><h2>局部规控</h2><span class="chart-window">最近 30 秒</span></div>
+        <div class="control-charts">
+          <div>
+            <div class="chart-legend">
+              <span><i class="target-speed-line"></i>期望车速 <strong id="target-speed">—</strong> m/s</span>
+              <span><i class="actual-speed-line"></i>实际车速 <strong id="chart-actual-speed">—</strong> m/s</span>
+            </div>
+            <canvas id="speed-chart" role="img" aria-label="期望车速与实际车速时间曲线"></canvas>
+          </div>
+          <div>
+            <div class="chart-legend">
+              <span><i class="target-steering-line"></i>前轮转角指令 <strong id="target-steering">—</strong> °</span>
+            </div>
+            <canvas id="steering-chart" role="img" aria-label="前轮转角指令时间曲线"></canvas>
+          </div>
+        </div>
+      </section>
+      <section class="panel readings">
+        <div class="section-title"><h2>自车状态</h2><button id="history">载入历史轨迹</button></div>
+        <dl><div><dt>GPS</dt><dd id="gps">—</dd></div><div><dt>转向反馈</dt><dd id="steering">—</dd></div>
+        <div><dt>最近采样</dt><dd id="last-update">—</dd></div><div><dt>仿真帧</dt><dd id="sim-frame">—</dd></div>
+        <div><dt>网页收到的新帧（主车 / 背景）</dt><dd id="feed-rates">—</dd></div>
+        <div><dt id="sim-rate-label">CARLA 推进频率</dt><dd id="sim-rate">—</dd></div>
+        <div><dt>背景车来源</dt><dd id="background-source">—</dd></div>
+        <div><dt>当前 SUMO 路线</dt><dd id="background-routes">—</dd></div></dl>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/assets/dashboard.js?v=20261212-1"></script>
+</body>
+</html>

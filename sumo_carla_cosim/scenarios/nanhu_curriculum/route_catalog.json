@@ -1,0 +1,435 @@
+[
+  {
+    "id": "northeast_inner_to_southwest",
+    "entry_group": "northeast",
+    "exit_group": "southwest",
+    "lane": "inner",
+    "entry_road": "13",
+    "exit_road": "21",
+    "request": {
+      "input_frame": "carla",
+      "start": {
+        "x": 127.57044912372034,
+        "y": -112.58905348146355,
+        "yaw": 145.54765349273075
+      },
+      "via": [],
+      "goal": {
+        "x": -5.401757946249505,
+        "y": -13.120300181277761,
+        "yaw": 147.0869193916627
+      },
+      "settings": {
+        "spacing": 0.5,
+        "control_spacing": 2.0,
+        "max_deviation": 0.5,
+        "max_snap_distance": 2.0,
+        "max_connection_gap": 2.0,
+        "vehicle_width": 1.8,
+        "margin": 0.2,
+        "max_curvature": 0.25
+      }
+    },
+    "road_sequence": [
+      "13",
+      "17",
+      "3",
+      "69",
+      "23",
+      "21"
+    ],
+    "length_m": 175.96142086822255
+  },
+  {
+    "id": "northeast_inner_to_northeast",
+    "entry_group": "northeast",
+    "exit_group": "northeast",
+    "lane": "inner",
+    "entry_road": "13",
+    "exit_road": "46",
+    "request": {
+      "input_frame": "carla",
+      "start": {
+        "x": 127.57044912372034,
+        "y": -112.58905348146355,
+        "yaw": 145.54765349273075
+      },
+      "via": [],
+      "goal": {
+        "x": 128.00101545894745,
+        "y": -78.11887210857195,
+        "yaw": -34.43809956132663
+      },
+      "settings": {
+        "spacing": 0.5,
+        "control_spacing": 2.0,
+        "max_deviation": 0.5,
+        "max_snap_distance": 2.0,
+        "max_connection_gap": 2.0,
+        "vehicle_width": 1.8,
+        "margin": 0.2,
+        "max_curvature": 0.25
+      }
+    },
+    "road_sequence": [
+      "13",
+      "17",
+      "3",
+      "69",
+      "55",
+      "65",
+      "54",
+      "46"
+    ],
+    "length_m": 267.40497039442306
+  },
+  {
+    "id": "northeast_outer_to_southwest",
+    "entry_group": "northeast",
+    "exit_group": "southwest",
+    "lane": "outer",
+    "entry_road": "14",
+    "exit_road": "22",
+    "request": {
+      "input_frame": "carla",
+      "start": {
+        "x": 123.87349946778679,
+        "y": -117.92430800852978,
+        "yaw": 145.5476130992063
+      },
+      "via": [],
+      "goal": {
+        "x": -7.6417973572612095,
+        "y": -16.546827008006336,
+        "yaw": 147.08693497611404
+      },
+      "settings": {
+        "spacing": 0.5,
+        "control_spacing": 2.0,
+        "max_deviation": 0.5,
+        "max_snap_distance": 2.0,
+        "max_connection_gap": 2.0,
+        "vehicle_width": 1.8,
+        "margin": 0.2,
+        "max_curvature": 0.25
+      }
+    },
+    "road_sequence": [
+      "14",
+      "18",
+      "4",
+      "68",
+      "24",
+      "22"
+    ],
+    "length_m": 175.9989818156639
+  },
+  {
+    "id": "northeast_outer_to_northeast",
+    "entry_group": "northeast",
+    "exit_group": "northeast",
+    "lane": "outer",
+    "entry_road": "14",
+    "exit_road": "49",
+    "request": {
+      "input_frame": "carla",
+      "start": {
+        "x": 123.87349946778679,
+        "y": -117.92430800852978,
+        "yaw": 145.5476130992063
+      },
+      "via": [],
+      "goal": {
+        "x": 130.6164015026657,
+        "y": -74.34252556552067,
+        "yaw": -34.438103898961764
+      },
+      "settings": {
+        "spacing": 0.5,
+        "control_spacing": 2.0,
+        "max_deviation": 0.5,
+        "max_snap_distance": 2.0,
+        "max_connection_gap": 2.0,
+        "vehicle_width": 1.8,
+        "margin": 0.2,
+        "max_curvature": 0.25
+      }
+    },
+    "road_sequence": [
+      "14",
+      "18",
+      "4",
+      "68",
+      "56",
+      "53",
+      "45",
+      "49"
+    ],
+    "length_m": 282.73572550576387
+  },
+  {
+    "id": "northeast_outer_to_northwest",
+    "entry_group": "northeast",
+    "exit_group": "northwest",
+    "lane": "outer",
+    "entry_road": "14",
+    "exit_road": "9",
+    "request": {
+      "input_frame": "carla",
+      "start": {
+        "x": 123.87349946778679,
+        "y": -117.92430800852978,
+        "yaw": 145.5476130992063
+      },
+      "via": [
+        {
+          "x": 31.223252077932262,
+          "y": -66.99074162254752,
+          "yaw": 129.53943712434338
+        }
+      ],
+      "goal": {
+        "x": 26.555171438327946,
+        "y": -105.45595468922158,
+        "yaw": -135.3656645759135
+      },
+      "settings": {
+        "spacing": 0.5,
+        "control_spacing": 2.0,
+        "max_deviation": 1.0,
+        "max_snap_distance": 2.0,
+        "max_connection_gap": 2.0,
+        "vehicle_width": 1.8,
+        "margin": 0.2,
+        "max_curvature": 0.25,
+        "connection_blend": 3.0
+      }
+    },
+    "road_sequence": [
+      "14",
+      "18",
+      "4",
+      "68",
+      "56",
+      "53",
+      "59",
+      "20",
+      "4",
+      "6",
+      "9"
+    ],
+    "length_m": 326.0875974452019
+  },
+  {
+    "id": "southwest_inner_to_southwest",
+    "entry_group": "southwest",
+    "exit_group": "southwest",
+    "lane": "inner",
+    "entry_road": "43",
+    "exit_road": "21",
+    "request": {
+      "input_frame": "carla",
+      "start": {
+        "x": -27.35652067724451,
+        "y": 18.304807056556083,
+        "yaw": -33.61752043802473
+      },
+      "via": [],
+      "goal": {
+        "x": -5.401757946249505,
+        "y": -13.120300181277761,
+        "yaw": 147.0869193916627
+      },
+      "settings": {
+        "spacing": 0.5,
+        "control_spacing": 2.0,
+        "max_deviation": 0.5,
+        "max_snap_distance": 2.0,
+        "max_connection_gap": 2.0,
+        "vehicle_width": 1.8,
+        "margin": 0.2,
+        "max_curvature": 0.25
+      }
+    },
+    "road_sequence": [
+      "43",
+      "52",
+      "65",
+      "5",
+      "66",
+      "3",
+      "69",
+      "23",
+      "21"
+    ],
+    "length_m": 273.4693290546992
+  },
+  {
+    "id": "southwest_inner_to_northeast",
+    "entry_group": "southwest",
+    "exit_group": "northeast",
+    "lane": "inner",
+    "entry_road": "43",
+    "exit_road": "46",
+    "request": {
+      "input_frame": "carla",
+      "start": {
+        "x": -27.35652067724451,
+        "y": 18.304807056556083,
+        "yaw": -33.61752043802473
+      },
+      "via": [],
+      "goal": {
+        "x": 128.00101545894745,
+        "y": -78.11887210857195,
+        "yaw": -34.43809956132663
+      },
+      "settings": {
+        "spacing": 0.5,
+        "control_spacing": 2.0,
+        "max_deviation": 0.5,
+        "max_snap_distance": 2.0,
+        "max_connection_gap": 2.0,
+        "vehicle_width": 1.8,
+        "margin": 0.2,
+        "max_curvature": 0.25
+      }
+    },
+    "road_sequence": [
+      "43",
+      "52",
+      "65",
+      "54",
+      "46"
+    ],
+    "length_m": 191.7847232389794
+  },
+  {
+    "id": "southwest_outer_to_southwest",
+    "entry_group": "southwest",
+    "exit_group": "southwest",
+    "lane": "outer",
+    "entry_road": "44",
+    "exit_road": "22",
+    "request": {
+      "input_frame": "carla",
+      "start": {
+        "x": -25.018513635161266,
+        "y": 21.786516321034668,
+        "yaw": -33.61754473143475
+      },
+      "via": [],
+      "goal": {
+        "x": -7.6417973572612095,
+        "y": -16.546827008006336,
+        "yaw": 147.08693497611404
+      },
+      "settings": {
+        "spacing": 0.5,
+        "control_spacing": 2.0,
+        "max_deviation": 0.5,
+        "max_snap_distance": 2.0,
+        "max_connection_gap": 2.0,
+        "vehicle_width": 1.8,
+        "margin": 0.2,
+        "max_curvature": 0.25
+      }
+    },
+    "road_sequence": [
+      "44",
+      "57",
+      "53",
+      "59",
+      "20",
+      "4",
+      "68",
+      "24",
+      "22"
+    ],
+    "length_m": 289.75106292436436
+  },
+  {
+    "id": "southwest_outer_to_northeast",
+    "entry_group": "southwest",
+    "exit_group": "northeast",
+    "lane": "outer",
+    "entry_road": "44",
+    "exit_road": "49",
+    "request": {
+      "input_frame": "carla",
+      "start": {
+        "x": -25.018513635161266,
+        "y": 21.786516321034668,
+        "yaw": -33.61754473143475
+      },
+      "via": [],
+      "goal": {
+        "x": 130.6164015026657,
+        "y": -74.34252556552067,
+        "yaw": -34.438103898961764
+      },
+      "settings": {
+        "spacing": 0.5,
+        "control_spacing": 2.0,
+        "max_deviation": 0.5,
+        "max_snap_distance": 2.0,
+        "max_connection_gap": 2.0,
+        "vehicle_width": 1.8,
+        "margin": 0.2,
+        "max_curvature": 0.25
+      }
+    },
+    "road_sequence": [
+      "44",
+      "57",
+      "53",
+      "45",
+      "49"
+    ],
+    "length_m": 192.05551240844503
+  },
+  {
+    "id": "southwest_outer_to_northwest",
+    "entry_group": "southwest",
+    "exit_group": "northwest",
+    "lane": "outer",
+    "entry_road": "44",
+    "exit_road": "9",
+    "request": {
+      "input_frame": "carla",
+      "start": {
+        "x": -25.018513635161266,
+        "y": 21.786516321034668,
+        "yaw": -33.61754473143475
+      },
+      "via": [],
+      "goal": {
+        "x": 26.555171438327946,
+        "y": -105.45595468922158,
+        "yaw": -135.3656645759135
+      },
+      "settings": {
+        "spacing": 0.5,
+        "control_spacing": 2.0,
+        "max_deviation": 1.0,
+        "max_snap_distance": 2.0,
+        "max_connection_gap": 2.0,
+        "vehicle_width": 1.8,
+        "margin": 0.2,
+        "max_curvature": 0.25,
+        "connection_blend": 3.0
+      }
+    },
+    "road_sequence": [
+      "44",
+      "57",
+      "53",
+      "59",
+      "20",
+      "4",
+      "6",
+      "9"
+    ],
+    "length_m": 235.57650939663233
+  }
+]

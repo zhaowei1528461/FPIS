@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "stage": "sumo_background_only",
+  "steps": 10000,
+  "departed": 19,
+  "arrived": 19,
+  "collisions": 0,
+  "automatic_ego_removed": true
+}

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 276">
+  <defs>
+    <linearGradient id="paint" x2="1" y2="0">
+      <stop stop-color="#062438"/><stop offset=".04" stop-color="#266082"/>
+      <stop offset=".09" stop-color="#103d59"/><stop offset=".26" stop-color="#115070"/>
+      <stop offset=".55" stop-color="#0c3e60"/><stop offset=".92" stop-color="#082e49"/>
+      <stop offset=".965" stop-color="#37677e"/><stop offset="1" stop-color="#071e33"/>
+    </linearGradient>
+    <linearGradient id="roof" x2=".18" y2="1">
+      <stop stop-color="#99b8c8"/><stop offset=".17" stop-color="#43718d"/>
+      <stop offset=".85" stop-color="#164467"/><stop offset="1" stop-color="#092e45"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".3" y2="1">
+      <stop stop-color="#58798f"/><stop offset=".34" stop-color="#23425a"/>
+      <stop offset="1" stop-color="#0b253b"/>
+    </linearGradient>
+    <linearGradient id="rear" x2=".07" y2="1">
+      <stop stop-color="#031620"/><stop offset=".8" stop-color="#09283a"/><stop offset="1" stop-color="#17425b"/>
+    </linearGradient>
+    <linearGradient id="trim" x2="0" y2="1">
+      <stop stop-color="#051625"/><stop offset=".32" stop-color="#263c49"/>
+      <stop offset="1" stop-color="#0a151f"/>
+    </linearGradient>
+    <linearGradient id="lamp" x2="0" y2="1">
+      <stop stop-color="#550922"/><stop offset=".55" stop-color="#e91a37"/><stop offset="1" stop-color="#78051b"/>
+    </linearGradient>
+    <g id="flank">
+      <path fill="#0b1a26" d="M20 156L17 190L16 252Q16 271 23 273H43L49 234Z"/>
+      <path fill="#0c273b" d="M38 67L18 64L16 59L32 57Z"/>
+      <path fill="url(#paint)" stroke="#112b40" d="M24 56Q22 44 13 44L4 48Q1 51 4 59L23 62Z"/>
+      <path stroke="#a9c9da" fill="none" d="M4 52Q12 46 22 50"/>
+      <path fill="#051e2c" d="M45 22L28 51L18 140L14 166L26 192L42 75Z"/>
+      <path fill="#345973" d="M39 48L29 61L25 94L31 89Z"/>
+      <path fill="#1e4056" d="M29 96L24 100L19 137L24 136Z"/>
+      <path fill="url(#roof)" d="M30 91L44 26Q45 13 61 8L48 52L35 141L26 166L25 143Z"/>
+      <path stroke="#b7d4e2" fill="none" stroke-width="1.6" d="M33 96L46 28Q48 14 57 12"/>
+      <path stroke="#071d31" fill="none" stroke-width="4.5" d="M56 37L42 119"/>
+      <path stroke="#638ea6" fill="none" stroke-width="2" d="M56 34L42 112"/>
+      <path fill="#7fa7bd" d="M17 144L22 143L18 161L15 172Z"/>
+    </g>
+    <g id="tail">
+      <path fill="url(#lamp)" stroke="#071c2b" d="M16 185L30 191L89 197L91 211L32 207L15 199Z"/>
+      <path fill="#ff5b51" d="M17 189L32 195L84 200L85 203L32 199L17 193Z"/>
+      <path stroke="#ffb28b" stroke-width="1.6" fill="none" d="M18 190L32 196L61 199"/>
+      <path fill="#750417" d="M32 193L35 192L35 206L32 205Z"/>
+      <path fill="#cfe6f0" d="M24 203L32 206L55 208L55 210L32 209L24 206Z"/>
+      <path fill="#051826" d="M20 224L49 232L55 240L24 236Z"/>
+      <path stroke="#e33242" stroke-width="3" fill="none" d="M23 229L47 235"/>
+      <path stroke="#577487" fill="none" d="M26 251L59 258"/>
+    </g>
+  </defs>
+  <path fill="url(#paint)" stroke="#08283a" stroke-width="2" d="M58 7Q120 -2 182 7Q192 10 198 26L225 167Q231 193 224 242Q221 258 200 261Q120 274 40 261Q19 258 16 242Q9 193 15 167L42 26Q48 10 58 7Z"/>
+  <use href="#flank"/><use href="#flank" transform="translate(240 0) scale(-1 1)"/>
+  <path fill="url(#roof)" d="M60 7Q120 0 180 7L202 122L38 122Z"/>
+  <path fill="url(#glass)" stroke="#153447" stroke-width="2" d="M65 13Q120 6 175 13L183 43L57 43Z"/>
+  <path fill="url(#glass)" stroke="#163247" stroke-width="2" d="M56 48H184L192 93Q120 98 48 93Z"/>
+  <path fill="#b7dae9" opacity=".11" d="M68 13L107 11L150 94L97 94Z"/>
+  <path fill="#bad8e9" opacity=".16" d="M124 11L144 11L179 93L169 94Z"/>
+  <path fill="#09253a" d="M115 109L118 94Q120 90 122 94L125 109Q120 112 115 109"/>
+  <path fill="url(#rear)" stroke="#081f2f" d="M38 119L202 119L218 177Q219 183 211 186Q120 195 29 186Q21 183 22 177Z"/>
+  <path fill="#33546b" opacity=".32" d="M43 127L74 127L148 188L91 188Z"/>
+  <path fill="#37647e" opacity=".29" d="M120 127L174 127L213 181L195 184Z"/>
+  <path fill="#051a28" d="M32 121Q120 127 208 121L205 131Q120 137 35 131Z"/>
+  <path fill="url(#paint)" stroke="#7296aa" d="M36 113Q120 119 204 113L211 123Q120 130 29 123Z"/>
+  <path stroke="#ef3041" stroke-width="2.8" fill="none" d="M85 129Q120 131 155 129"/>
+  <path fill="#082839" d="M75 186L113 181L161 182L161 184L118 184L114 187Z"/>
+  <path fill="#396880" d="M18 179Q120 202 222 179L218 187Q120 204 22 187Z"/>
+  <path fill="#081e2a" d="M32 193Q120 204 208 193L208 207Q120 218 32 207Z"/>
+  <path stroke="#db2436" fill="none" stroke-width="2.8" d="M32 197Q120 208 208 197"/>
+  <use href="#tail"/><use href="#tail" transform="translate(240 0) scale(-1 1)"/>
+  <path fill="url(#trim)" d="M15 234Q120 257 225 234L221 250Q217 259 196 263Q120 276 44 263Q23 259 19 250Z"/>
+  <path fill="#546b79" d="M49 251L75 254L80 258H160L165 254L191 251L187 258L162 263H78L53 258Z"/>
+  <path fill="url(#paint)" stroke="#06213a" d="M67 214L77 193Q120 196 163 193L173 214L161 239Q120 245 79 239Z"/>
+  <path fill="#061d31" d="M71 213L76 200Q120 205 164 200L169 213Z"/>
+  <path fill="#d6ecf4" d="M107 206L116 206L120 209L124 206L133 206L120 213Z"/>
+  <rect fill="#0c263b" stroke="#43617a" x="92" y="219" width="56" height="16" rx="3"/>
+  <text x="120" y="231" font-family="Arial,sans-serif" font-weight="bold" font-size="11" letter-spacing="2" fill="white" text-anchor="middle">SUMO</text>
+</svg>

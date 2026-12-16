@@ -1,0 +1,51 @@
+{
+  "vehicle_id": "VEHICLE_001",
+  "map_id": "test_6_15",
+  "max_background": 30,
+  "freshness_ms": 2000,
+  "history_limit": 18000,
+  "frequencies": {"ego": 10, "carla": 20, "background": 10, "web": 10},
+  "web": {"host": "127.0.0.1", "port": 8765},
+  "redis": {
+    "url": "redis://127.0.0.1:6379/0",
+    "key_prefix": "nanhu:dev",
+    "channel_prefix": "nanhu.dev.",
+    "channels": {
+      "control": "xpcontrolchannel",
+      "ego": "xpdatachannel",
+      "status": "STATUSResult",
+      "background": "xpbackgroundchannel"
+    }
+  },
+  "agent": {
+    "replay_csv": "../test_tcp/test.csv",
+    "yaw_scale": -1,
+    "yaw_offset_deg": 0,
+    "ros_topic": "/global_info",
+    "ros_speed_scale": 1,
+    "ros_heading_offset_deg": 0,
+    "live_state": "run/ego.json",
+    "background_output": "run/background.json"
+  },
+  "carla": {
+    "host": "127.0.0.1",
+    "port": 2000,
+    "rpc_timeout": 10,
+    "xodr": "../../nanhu_map/carla_huandao_map1.xodr",
+    "offset_x": 0,
+    "offset_y": 0,
+    "heading_offset_deg": 0,
+    "ego_blueprint": "vehicle.tesla.model3",
+    "npc_blueprint": "vehicle.audi.a2",
+    "ego_z": 0.6,
+    "traffic_manager_port": 8000,
+    "traffic_seed": 15,
+    "no_rendering": false,
+    "spawn_radius_m": 70,
+    "despawn_radius_m": 100,
+    "min_spawn_distance_m": 12,
+    "max_road_distance_m": 10,
+    "spawn_interval_sec": 0.5,
+    "interpolation_ms": 50
+  }
+}

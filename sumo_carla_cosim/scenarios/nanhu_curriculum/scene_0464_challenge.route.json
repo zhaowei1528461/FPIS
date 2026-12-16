@@ -1,0 +1,24 @@
+{
+  "input_frame": "carla",
+  "start": {
+    "x": 122.88657714147851,
+    "y": -117.24722193075496,
+    "yaw": 145.5476130992063
+  },
+  "via": [],
+  "goal": {
+    "x": 132.06338752303984,
+    "y": -75.33471167618391,
+    "yaw": -34.43810388860225
+  },
+  "settings": {
+    "spacing": 0.5,
+    "control_spacing": 2.0,
+    "max_deviation": 0.5,
+    "max_snap_distance": 2.0,
+    "max_connection_gap": 2.0,
+    "vehicle_width": 1.8,
+    "margin": 0.2,
+    "max_curvature": 0.25
+  }
+}

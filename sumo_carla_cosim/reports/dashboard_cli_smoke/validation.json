@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "http_samples": 73,
+  "planned_trajectory_observed": true,
+  "physical_angles_unavailable_offline": true,
+  "episode_status": "passed"
+}

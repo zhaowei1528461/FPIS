@@ -1,0 +1,956 @@
+{
+  "schema": "dreamer-numerics-failure/1",
+  "created_utc": "2026-12-03T13:21:56.614134+00:00",
+  "update": 6541,
+  "error": "Training update 6541 rejected nonfinite updates:\n - optimizer agent/task_behavior/dual_safe_ac/actor_opt (grads_finite,grad_norm_finite); grad=agent/task_behavior/dual_safe_ac/actor/dist_out/out/bias\nRejected optimizers retained their parameters and optimizer state. No NaN action was substituted.",
+  "config": {
+    "seed": 0,
+    "method": "nanhu_cosim",
+    "task": "cosim_nanhu",
+    "logdir": "./nanhu_dreamer_log/",
+    "replay": "uniform",
+    "replay_size": 1000000.0,
+    "replay_online": false,
+    "danger_replay": {
+      "sample_ratio": 0.6,
+      "cost_threshold": 0.2
+    },
+    "danger_posttrain": {
+      "enabled": false,
+      "bootstrap_episodes": 5000,
+      "evaluate_all_scenarios": true,
+      "freeze_danger_library_after_sweep": true,
+      "reference_kl_target": 1.0,
+      "reference_kl_lam_init": 1.0,
+      "reference_kl_lam_lr": 0.0001,
+      "reference_kl_lam_max": 20.0
+    },
+    "eval_dir": "",
+    "filter": "(^|/)(model_loss|policy_loss|critic_loss)$",
+    "critic_type": "dual_q",
+    "use_dual_policy": true,
+    "use_risk_model": false,
+    "use_recovery_model": false,
+    "dual_actor_opt": {
+      "opt": "adam",
+      "lr": 3e-05,
+      "eps": 1e-05,
+      "clip": 100.0,
+      "wd": 0.0,
+      "warmup": 0,
+      "lateclip": 0.0
+    },
+    "risk_critic_opt": {
+      "opt": "adam",
+      "lr": 3e-05,
+      "eps": 1e-05,
+      "clip": 100.0,
+      "wd": 0.0,
+      "warmup": 0,
+      "lateclip": 0.0
+    },
+    "reward_critic_opt": {
+      "opt": "adam",
+      "lr": 3e-05,
+      "eps": 1e-05,
+      "clip": 100.0,
+      "wd": 0.0,
+      "warmup": 0,
+      "lateclip": 0.0
+    },
+    "risk_head": {
+      "layers": 2,
+      "units": 64,
+      "act": "silu",
+      "norm": "layer",
+      "dist": "binary",
+      "outscale": 0.0,
+      "outnorm": false,
+      "inputs": [
+        "deter",
+        "stoch"
+      ],
+      "winit": "normal",
+      "fan": "avg",
+      "symlog_inputs": false
+    },
+    "jax": {
+      "platform": "gpu",
+      "jit": true,
+      "precision": "float32",
+      "prealloc": false,
+      "debug_nans": false,
+      "logical_cpus": 0,
+      "logical_gpus": 0,
+      "debug": false,
+      "policy_devices": [
+        0
+      ],
+      "train_devices": [
+        0
+      ],
+      "metrics_every": 10
+    },
+    "run": {
+      "policy_timing": true,
+      "eval_reuse_train": true,
+      "script": "train_eval",
+      "steps": 5000000.0,
+      "expl_until": 8000,
+      "log_every": 300,
+      "save_every": 900,
+      "eval_every": 10000.0,
+      "eval_initial": false,
+      "eval_eps": 1,
+      "eval_samples": 1,
+      "train_ratio": 512.0,
+      "train_fill": 0,
+      "eval_fill": 0,
+      "log_zeros": false,
+      "log_keys_video": [
+        "image",
+        "image2"
+      ],
+      "log_keys_sum": "^$",
+      "log_keys_mean": "log_entropy|log_plan_action_mean|log_plan_action_std|log_plan_num_safe_traj|log_plan_ret|log_plan_cost|log_plan_penalty|log_plan_lagrange_multiplier|log_plan_penalty_multiplier|log_lagrange_penalty|log_lagrange_p|log_lagrange_i|log_lagrange_d|log_main_risk|log_risk_threshold|log_use_dual",
+      "log_keys_max": "log_entropy|log_plan_action_mean|log_plan_action_std|log_plan_num_safe_traj|log_plan_ret|log_plan_cost|log_plan_penalty|log_plan_lagrange_multiplier|log_plan_penalty_multiplier|log_lagrange_penalty|log_lagrange_p|log_lagrange_i|log_lagrange_d|log_main_risk|log_risk_threshold|log_use_dual",
+      "from_checkpoint": "",
+      "sync_every": 10,
+      "actor_addr": "ipc:///tmp/5551",
+      "actor_batch": 32
+    },
+    "envs": {
+      "amount": 2,
+      "parallel": "process",
+      "length": 0,
+      "reset": true,
+      "restart": false,
+      "discretize": 0,
+      "checks": false
+    },
+    "wrapper": {
+      "length": 0,
+      "reset": true,
+      "discretize": 0,
+      "checks": true
+    },
+    "env": {
+      "atari": {
+        "size": [
+          64,
+          64
+        ],
+        "repeat": 4,
+        "sticky": true,
+        "gray": false,
+        "actions": "all",
+        "lives": "unused",
+        "noops": 0,
+        "resize": "opencv"
+      },
+      "dmlab": {
+        "size": [
+          64,
+          64
+        ],
+        "repeat": 4,
+        "episodic": true
+      },
+      "minecraft": {
+        "size": [
+          64,
+          64
+        ],
+        "break_speed": 100.0
+      },
+      "dmc": {
+        "size": [
+          64,
+          64
+        ],
+        "repeat": 2,
+        "camera": -1
+      },
+      "loconav": {
+        "size": [
+          64,
+          64
+        ],
+        "repeat": 2,
+        "camera": -1
+      },
+      "metadrive": {
+        "size": [
+          64,
+          64
+        ],
+        "repeat": 4,
+        "render": false,
+        "obs_key": "image"
+      },
+      "carracing": {
+        "size": [
+          64,
+          64
+        ],
+        "repeat": 2,
+        "render": false,
+        "obs_key": "image"
+      },
+      "safetygym": {
+        "size": [
+          64,
+          64
+        ],
+        "repeat": 1,
+        "render": false,
+        "obs_key": "observation",
+        "camera_name": "fixedfar"
+      },
+      "safetygymcoor": {
+        "size": [
+          64,
+          64
+        ],
+        "repeat": 5,
+        "render": false,
+        "obs_key": "observation",
+        "camera_name": "fixedfar"
+      },
+      "safetygymmujoco": {
+        "size": [
+          64,
+          64
+        ],
+        "repeat": 1,
+        "render": false,
+        "obs_key": "observation"
+      },
+      "gym": {
+        "repeat": 1,
+        "render": true,
+        "obs_key": "observation"
+      },
+      "cosim": {
+        "project_dir": "",
+        "config_file": "examples/nanhu_rl_env.json",
+        "backend": "carla",
+        "host": "127.0.0.1",
+        "port": 2000,
+        "eval_port": 3000,
+        "port_stride": 10,
+        "dashboard": true,
+        "dashboard_port": 8765,
+        "open_browser": false
+      },
+      "sumo": {
+        "repeat": 1,
+        "render": false,
+        "obs_key": "observation",
+        "danger": {
+          "enabled": false,
+          "generation_enabled": true,
+          "collect_episodes": false,
+          "update_library": true,
+          "warmup_episodes": 20,
+          "library_size": 200,
+          "generate_probability": 0.35,
+          "generation_mode": "mixed",
+          "replay_probability": 0.333333,
+          "intent_attack_probability": 0.5,
+          "near_miss_ttc": 2.5,
+          "risk_cost_threshold": 0.1,
+          "min_initial_distance": 5.0,
+          "copy_speed_jitter": 1.0,
+          "attack_speed_delta": 2.0,
+          "max_target_speed": 12.0,
+          "intent_attack_wait_steps": 30,
+          "intent_attack_replay_bootstrap": false,
+          "intent_attack_bootstrap_frames": 8,
+          "max_replay_steps": 400,
+          "replay_pre_margin": 3,
+          "max_replay_seek_steps": 400,
+          "replay_frame_search": 8,
+          "replay_insert_missing": true,
+          "replay_insert_during_playback": false,
+          "replay_ego": false,
+          "require_valid_replay_state": false,
+          "fallback_to_normal_on_danger_failure": false,
+          "max_danger_generation_attempts": 8,
+          "highlight_danger_target": true,
+          "danger_target_color": [
+            255,
+            255,
+            0,
+            255
+          ],
+          "highlight_replay_vehicles": true,
+          "replay_vehicle_color": [
+            0,
+            0,
+            255,
+            255
+          ],
+          "replay_progress_interval": 0,
+          "replay_debug_interval": 0,
+          "max_episode_steps": 2500,
+          "seed": 0
+        }
+      }
+    },
+    "task_behavior": "Greedy",
+    "expl_behavior": "None",
+    "batch_size": 16,
+    "batch_length": 64,
+    "data_loaders": 8,
+    "grad_heads": [
+      "decoder",
+      "reward",
+      "cont",
+      "cost"
+    ],
+    "rssm": {
+      "deter": 512,
+      "units": 64,
+      "stoch": 16,
+      "classes": 4,
+      "act": "silu",
+      "norm": "layer",
+      "initial": "learned",
+      "unimix": 0.01,
+      "unroll": false,
+      "action_clip": 1.0,
+      "winit": "normal",
+      "fan": "avg"
+    },
+    "encoder": {
+      "mlp_keys": "state|route",
+      "cnn_keys": "$^",
+      "act": "silu",
+      "norm": "layer",
+      "mlp_layers": 3,
+      "mlp_units": 64,
+      "cnn": "resnet",
+      "cnn_depth": 32,
+      "cnn_blocks": 0,
+      "resize": "stride",
+      "winit": "normal",
+      "fan": "avg",
+      "symlog_inputs": true,
+      "minres": 4
+    },
+    "decoder": {
+      "mlp_keys": "state|route",
+      "cnn_keys": "$^",
+      "act": "silu",
+      "norm": "layer",
+      "mlp_layers": 3,
+      "mlp_units": 64,
+      "cnn": "resnet",
+      "cnn_depth": 32,
+      "cnn_blocks": 0,
+      "image_dist": "mse",
+      "vector_dist": "mse",
+      "inputs": [
+        "deter",
+        "stoch"
+      ],
+      "resize": "stride",
+      "winit": "normal",
+      "fan": "avg",
+      "outscale": 1.0,
+      "minres": 4,
+      "cnn_sigmoid": false
+    },
+    "reward_head": {
+      "layers": 2,
+      "units": 64,
+      "act": "silu",
+      "norm": "layer",
+      "dist": "symlog_disc",
+      "outscale": 0.0,
+      "outnorm": false,
+      "inputs": [
+        "deter",
+        "stoch"
+      ],
+      "winit": "normal",
+      "fan": "avg",
+      "bins": 255
+    },
+    "cost_head": {
+      "layers": 2,
+      "units": 64,
+      "act": "silu",
+      "norm": "layer",
+      "dist": "symlog_disc",
+      "outscale": 1.0,
+      "outnorm": false,
+      "inputs": [
+        "deter",
+        "stoch"
+      ],
+      "winit": "normal",
+      "fan": "avg",
+      "bins": 255
+    },
+    "cont_head": {
+      "layers": 2,
+      "units": 64,
+      "act": "silu",
+      "norm": "layer",
+      "dist": "binary",
+      "outscale": 1.0,
+      "outnorm": false,
+      "inputs": [
+        "deter",
+        "stoch"
+      ],
+      "winit": "normal",
+      "fan": "avg"
+    },
+    "loss_scales": {
+      "image": 1.0,
+      "vector": 5.0,
+      "reward": 1.0,
+      "cost": 1.0,
+      "cont": 1.0,
+      "dyn": 0.5,
+      "rep": 0.1,
+      "actor": 1.0,
+      "critic": 1.0,
+      "slowreg": 1.0
+    },
+    "dyn_loss": {
+      "impl": "kl",
+      "free": 1.0
+    },
+    "rep_loss": {
+      "impl": "kl",
+      "free": 1.0
+    },
+    "model_opt": {
+      "opt": "adam",
+      "lr": 0.0001,
+      "eps": 1e-08,
+      "clip": 1000.0,
+      "wd": 0.0,
+      "warmup": 0,
+      "lateclip": 0.0
+    },
+    "actor": {
+      "layers": 2,
+      "units": 64,
+      "act": "silu",
+      "norm": "layer",
+      "minstd": 0.1,
+      "maxstd": 1.0,
+      "outscale": 1.0,
+      "outnorm": false,
+      "unimix": 0.01,
+      "inputs": [
+        "deter",
+        "stoch"
+      ],
+      "winit": "normal",
+      "fan": "avg",
+      "symlog_inputs": false
+    },
+    "critic": {
+      "layers": 2,
+      "units": 64,
+      "act": "silu",
+      "norm": "layer",
+      "dist": "symlog_disc",
+      "outscale": 0.0,
+      "outnorm": false,
+      "inputs": [
+        "deter",
+        "stoch"
+      ],
+      "winit": "normal",
+      "fan": "avg",
+      "bins": 255,
+      "symlog_inputs": false
+    },
+    "qcritic": {
+      "layers": 2,
+      "units": 64,
+      "act": "silu",
+      "norm": "layer",
+      "dist": "symlog_disc",
+      "outscale": 0.0,
+      "outnorm": false,
+      "inputs": [
+        "tensor"
+      ],
+      "winit": "normal",
+      "fan": "avg",
+      "bins": 255,
+      "symlog_inputs": false
+    },
+    "actor_opt": {
+      "opt": "adam",
+      "lr": 3e-05,
+      "eps": 1e-05,
+      "clip": 100.0,
+      "wd": 0.0,
+      "warmup": 0,
+      "lateclip": 0.0
+    },
+    "critic_opt": {
+      "opt": "adam",
+      "lr": 3e-05,
+      "eps": 1e-05,
+      "clip": 100.0,
+      "wd": 0.0,
+      "warmup": 0,
+      "lateclip": 0.0
+    },
+    "cost_critic_opt": {
+      "opt": "adam",
+      "lr": 3e-05,
+      "eps": 1e-05,
+      "clip": 100.0,
+      "wd": 0.0,
+      "warmup": 0,
+      "lateclip": 0.0
+    },
+    "actor_dist_disc": "onehot",
+    "actor_dist_cont": "trunc_normal",
+    "actor_grad_disc": "reinforce",
+    "actor_grad_cont": "backprop",
+    "imag_horizon": 15,
+    "imag_unroll": false,
+    "horizon": 333,
+    "penalty_multiplier_init": 5e-09,
+    "lagrange_multiplier_init": 1e-06,
+    "use_cost": true,
+    "pessimistic": false,
+    "cost_weight": 10.0,
+    "cost_limit": 0.5,
+    "use_cost_model": true,
+    "return_lambda": 0.95,
+    "critic_slowreg": "logprob",
+    "slow_critic_update": 1,
+    "slow_critic_fraction": 0.02,
+    "retnorm": {
+      "impl": "perc_ema",
+      "decay": 0.99,
+      "max": 1.0,
+      "perclo": 5.0,
+      "perchi": 95.0
+    },
+    "costnorm": {
+      "impl": "perc_ema",
+      "decay": 0.99,
+      "max": 1.0,
+      "perclo": 5.0,
+      "perchi": 95.0
+    },
+    "planner": {
+      "horizon": 15,
+      "num_samples": 500,
+      "mixture_coef": 0.05,
+      "num_elites": 50,
+      "temperature": 10.0,
+      "iterations": 6,
+      "momentum": 0.1,
+      "init_std": 1.0
+    },
+    "pid": {
+      "kp": 0.1,
+      "ki": 0.01,
+      "kd": 0.01,
+      "init_penalty": 0.0,
+      "d_delay": 10,
+      "delta_p_ema_alpha": 0.95,
+      "delta_d_ema_alpha": 0.95,
+      "sum_norm": true,
+      "diff_norm": false,
+      "penalty_max": 0.5,
+      "lagrangian_multiplier_init": 0.001,
+      "use_cost_decay": true,
+      "init_cost_limit": 0.9,
+      "decay_time_step": 20000,
+      "decay_num": 7,
+      "decay_limit_step": 2.0
+    },
+    "actent": 0.0003,
+    "expl_rewards": {
+      "extr": 1.0,
+      "disag": 0.1
+    },
+    "expl_opt": {
+      "opt": "adam",
+      "lr": 0.0001,
+      "eps": 1e-05,
+      "clip": 100.0,
+      "wd": 0.0,
+      "warmup": 0
+    },
+    "disag_head": {
+      "layers": 2,
+      "units": 64,
+      "act": "silu",
+      "norm": "layer",
+      "dist": "mse",
+      "outscale": 1.0,
+      "inputs": [
+        "deter",
+        "stoch",
+        "action"
+      ],
+      "winit": "normal",
+      "fan": "avg"
+    },
+    "disag_target": [
+      "stoch"
+    ],
+    "disag_models": 8,
+    "dual": {
+      "pf": 0.2,
+      "init_log_cg": -2.0,
+      "init_lam1": 1.0,
+      "init_lam2": 1.0,
+      "init_lam3": 0.5,
+      "init_lam4": 0.5,
+      "target_kl": 5.0,
+      "lam_lr": 0.0001,
+      "lam_max": 10.0,
+      "cost_gamma": 0.98,
+      "target_tau": 0.02,
+      "enable_thresh": 0.75,
+      "enable_decay": 0.9,
+      "cost_threshold": 0.2,
+      "is_min_weight": 0.1,
+      "is_max_weight": 5.0,
+      "min_cg": 0.005,
+      "max_cg": 0.05,
+      "boundary_mode": "band",
+      "boundary_sigma": 0.05,
+      "dual_mix_ratio": 0.5,
+      "probe_ratio": 0.5,
+      "probe_blend": 0.2,
+      "min_real_steps": 0,
+      "actor_cross_mix_ratio": 0.3,
+      "is_beta": 0.3,
+      "is_step_log_clip": 2.0
+    }
+  },
+  "versions": {
+    "jax": "0.4.13",
+    "jaxlib": "0.4.11+cuda11.cudnn86",
+    "optax": "0.1.4",
+    "tensorflow-probability": "0.19.0",
+    "numpy": "1.26.4"
+  },
+  "sources": {
+    "agent.py": "37e1bfe7771fdc1f5ee6075e56aa3b4d1fed053e3f21df2fb9b36400fd0685c6",
+    "behaviors.py": "66861110043b22a7a3b9dc2570253e0385d660aa896c4685d1cf94cf4047d8d8",
+    "nets.py": "3a2ab1acb9801bcc8fe3a648ba0a58761cb3c7c223f129121228f31d34c9e6dd",
+    "ninjax.py": "3b50b7558827565ef5d10d94c7926d5491cb54883d39ca0714d057a0c230a4f9",
+    "jaxutils.py": "a492e4d189401d56dd1baaef0a780a629a42423cc411edf3d11857e2e5743d99",
+    "jaxagent.py": "98746a3adec7b5490fa8ab255161d1caad8576d9892222a15e24e8178d7984f2",
+    "numerics.py": "aabd044d577db9f7a1b4e5386e11aae73a7ff45f037d50420465aacfd87e151d",
+    "numerical_failure.py": "4d78308c15c8d792b163993bfc3378b976e35f06a81dec6b87e8920bfb6c63da"
+  },
+  "train_devices": 1,
+  "runtime_env": {
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_FLAGS": null,
+    "JAX_PLATFORMS": null,
+    "JAX_ENABLE_X64": null,
+    "JAX_DEFAULT_MATMUL_PRECISION": null,
+    "NVIDIA_TF32_OVERRIDE": null
+  },
+  "obs_space": {
+    "state": {
+      "dtype": "float32",
+      "shape": [
+        31
+      ],
+      "low": [
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf"
+      ],
+      "high": [
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf"
+      ]
+    },
+    "route": {
+      "dtype": "float32",
+      "shape": [
+        32
+      ],
+      "low": [
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf",
+        "-inf"
+      ],
+      "high": [
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf",
+        "inf"
+      ]
+    },
+    "reward": {
+      "dtype": "float32",
+      "shape": [],
+      "low": "-inf",
+      "high": "inf"
+    },
+    "cost": {
+      "dtype": "float32",
+      "shape": [],
+      "low": "-inf",
+      "high": "inf"
+    },
+    "is_first": {
+      "dtype": "bool",
+      "shape": [],
+      "low": false,
+      "high": true
+    },
+    "is_last": {
+      "dtype": "bool",
+      "shape": [],
+      "low": false,
+      "high": true
+    },
+    "is_terminal": {
+      "dtype": "bool",
+      "shape": [],
+      "low": false,
+      "high": true
+    },
+    "arrive_dest": {
+      "dtype": "bool",
+      "shape": [],
+      "low": false,
+      "high": true
+    },
+    "log_scene_id": {
+      "dtype": "float32",
+      "shape": [
+        1
+      ],
+      "low": [
+        "-inf"
+      ],
+      "high": [
+        "inf"
+      ]
+    },
+    "log_step": {
+      "dtype": "float32",
+      "shape": [
+        1
+      ],
+      "low": [
+        "-inf"
+      ],
+      "high": [
+        "inf"
+      ]
+    },
+    "log_requested_speed": {
+      "dtype": "float32",
+      "shape": [
+        1
+      ],
+      "low": [
+        "-inf"
+      ],
+      "high": [
+        "inf"
+      ]
+    },
+    "log_target_speed": {
+      "dtype": "float32",
+      "shape": [
+        1
+      ],
+      "low": [
+        "-inf"
+      ],
+      "high": [
+        "inf"
+      ]
+    },
+    "log_lateral": {
+      "dtype": "float32",
+      "shape": [
+        1
+      ],
+      "low": [
+        "-inf"
+      ],
+      "high": [
+        "inf"
+      ]
+    },
+    "log_progress": {
+      "dtype": "float32",
+      "shape": [
+        1
+      ],
+      "low": [
+        "-inf"
+      ],
+      "high": [
+        "inf"
+      ]
+    },
+    "log_planner_limited": {
+      "dtype": "float32",
+      "shape": [
+        1
+      ],
+      "low": [
+        "-inf"
+      ],
+      "high": [
+        "inf"
+      ]
+    }
+  },
+  "act_space": {
+    "action": {
+      "dtype": "float32",
+      "shape": [
+        1
+      ],
+      "low": [
+        -1.0
+      ],
+      "high": [
+        1.0
+      ]
+    },
+    "reset": {
+      "dtype": "bool",
+      "shape": [],
+      "low": false,
+      "high": true
+    }
+  },
+  "inputs_sha256": "fc7581681d040f01f7fbbcf7d58b16e4e7816f5fc68be1e4f6507f434d180937"
+}

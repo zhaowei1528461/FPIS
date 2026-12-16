@@ -1,0 +1,9 @@
+....................................[DASHBOARD] http://127.0.0.1:49299/
+.........................................[DASHBOARD] http://127.0.0.1:49378/
+...............[DASHBOARD] http://127.0.0.1:49384/
+................WARNING:root:SUMO rejected the newer moveToXY payload; using the legacy six-value payload. Check the printed SUMO binary and TraCI module paths.
+..........
+----------------------------------------------------------------------
+Ran 118 tests in 66.598s
+
+OK

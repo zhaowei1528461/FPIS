@@ -1,0 +1,7 @@
+{
+  "desired_speed": 6.0,
+  "road_speed_limit": 6.0,
+  "lateral_accel_tight": 0.9,
+  "lateral_accel_medium": 1.1,
+  "lateral_accel_gentle": 1.3
+}

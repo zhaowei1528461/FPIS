@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<routes>
+  <vType id="npc_sedan" vClass="passenger" guiShape="passenger/sedan" color="0,255,0" length="4.45" width="1.80" height="1.45" maxSpeed="5" speedFactor="normc(1.0,0.08,0.80,1.10)" carFollowModel="Krauss" accel="2.3" decel="4.4" sigma="0.3" tau="1.35" minGap="2.2" />
+  <vType id="npc_suv" vClass="passenger" guiShape="passenger/wagon" color="0,255,0" length="4.80" width="1.92" height="1.72" maxSpeed="5" speedFactor="normc(0.96,0.07,0.80,1.08)" carFollowModel="Krauss" accel="1.9" decel="4.2" sigma="0.3" tau="1.35" minGap="2.2" />
+  <vType id="npc_van" vClass="delivery" guiShape="delivery" color="0,255,0" length="5.40" width="2.00" height="2.28" maxSpeed="5" speedFactor="normc(0.88,0.06,0.75,1.0)" carFollowModel="Krauss" accel="1.5" decel="3.8" sigma="0.3" tau="1.35" minGap="2.2" />
+  <route id="northeast_inner_to_southwest" edges="13 17 3 69 23 21" />
+  <route id="northeast_inner_to_northeast" edges="13 17 3 69 55 65 54 46" />
+  <route id="northeast_outer_to_southwest" edges="14 18 4 68 24 22" />
+  <route id="northeast_outer_to_northeast" edges="14 18 4 68 56 53 45 49" />
+  <route id="northeast_outer_to_northwest" edges="14 18 4 68 56 53 59 20 4 6 9" />
+  <route id="southwest_inner_to_southwest" edges="43 52 65 5 66 3 69 23 21" />
+  <route id="southwest_inner_to_northeast" edges="43 52 65 54 46" />
+  <route id="southwest_outer_to_southwest" edges="44 57 53 59 20 4 68 24 22" />
+  <route id="southwest_outer_to_northeast" edges="44 57 53 45 49" />
+  <route id="southwest_outer_to_northwest" edges="44 57 53 59 20 4 6 9" />
+  <route id="circulate_69_to_21" edges="69 23 21" />
+  <route id="circulate_69_to_46" edges="69 55 65 54 46" />
+  <route id="circulate_65_to_21" edges="65 5 66 3 69 23 21" />
+  <route id="circulate_65_to_46" edges="65 54 46" />
+  <route id="circulate_17_to_21" edges="17 3 69 23 21" />
+  <route id="circulate_17_to_46" edges="17 3 69 55 65 54 46" />
+  <route id="circulate_66_to_21" edges="66 3 69 23 21" />
+  <route id="circulate_66_to_46" edges="66 3 69 55 65 54 46" />
+  <route id="circulate_68_to_22" edges="68 24 22" />
+  <route id="circulate_68_to_49" edges="68 56 53 45 49" />
+  <route id="circulate_68_to_9" edges="68 56 53 59 20 4 6 9" />
+  <route id="circulate_53_to_22" edges="53 59 20 4 68 24 22" />
+  <route id="circulate_53_to_49" edges="53 45 49" />
+  <route id="circulate_53_to_9" edges="53 59 20 4 6 9" />
+  <route id="circulate_18_to_22" edges="18 4 68 24 22" />
+  <route id="circulate_18_to_49" edges="18 4 68 56 53 45 49" />
+  <route id="circulate_18_to_9" edges="18 4 6 9" />
+  <route id="circulate_20_to_22" edges="20 4 68 24 22" />
+  <route id="circulate_20_to_49" edges="20 4 68 56 53 45 49" />
+  <route id="circulate_20_to_9" edges="20 4 6 9" />
+  <vehicle id="npc_001" type="npc_sedan" route="southwest_inner_to_northeast" depart="0" departLane="0" departPos="55.500000" departSpeed="2.321" color="0,255,0" />
+  <vehicle id="npc_002" type="npc_suv" route="circulate_66_to_46" depart="0" departLane="0" departPos="8.000000" departSpeed="1.974" color="0,255,0" />
+  <vehicle id="npc_003" type="npc_sedan" route="circulate_69_to_46" depart="0" departLane="0" departPos="8.000000" departSpeed="2.347" color="0,255,0" />
+  <vehicle id="npc_004" type="npc_van" route="northeast_inner_to_northeast" depart="0" departLane="0" departPos="8.000000" departSpeed="2.669" color="0,255,0" />
+  <vehicle id="npc_005" type="npc_van" route="southwest_inner_to_southwest" depart="0" departLane="0" departPos="36.500000" departSpeed="2.669" color="0,255,0" />
+  <vehicle id="npc_006" type="npc_van" route="northeast_inner_to_northeast" depart="0" departLane="0" departPos="27.000000" departSpeed="1.465" color="0,255,0" />
+  <vehicle id="npc_007" type="npc_van" route="circulate_65_to_21" depart="0" departLane="0" departPos="27.000000" departSpeed="1.330" color="0,255,0" />
+  <vehicle id="npc_008" type="npc_van" route="northeast_outer_to_southwest" depart="0" departLane="0" departPos="27.000000" departSpeed="2.483" color="0,255,0" />
+  <vehicle id="npc_009" type="npc_sedan" route="circulate_68_to_22" depart="0" departLane="0" departPos="27.000000" departSpeed="1.307" color="0,255,0" />
+  <flow id="flow_13" type="npc_van" route="northeast_inner_to_northeast" begin="5" end="180" vehsPerHour="61.0" departLane="0" departPos="base" departSpeed="desired" color="0,255,0" />
+  <flow id="flow_14" type="npc_van" route="northeast_outer_to_northwest" begin="6" end="180" vehsPerHour="61.0" departLane="0" departPos="base" departSpeed="desired" color="0,255,0" />
+  <flow id="flow_43" type="npc_suv" route="southwest_inner_to_northeast" begin="7" end="180" vehsPerHour="61.0" departLane="0" departPos="base" departSpeed="desired" color="0,255,0" />
+  <flow id="flow_44" type="npc_suv" route="southwest_outer_to_southwest" begin="8" end="180" vehsPerHour="61.0" departLane="0" departPos="base" departSpeed="desired" color="0,255,0" />
+</routes>

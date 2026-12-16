@@ -1,0 +1,18 @@
+{
+  "input_frame": "map",
+  "start": {
+    "x": -11.69448470753389,
+    "y": -12.928167523998814
+  },
+  "goal": {
+    "x": 27.9783800276483,
+    "y": 104.05079810372213
+  },
+  "settings": {
+    "vehicle_width": 1.8,
+    "max_snap_distance": 8,
+    "connection_blend": 3.0,
+    "max_deviation": 1.0,
+    "max_curvature": 0.25
+  }
+}

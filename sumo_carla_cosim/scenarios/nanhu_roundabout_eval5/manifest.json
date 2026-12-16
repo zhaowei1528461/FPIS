@@ -1,0 +1,132 @@
+{
+  "schema_version": "nanhu_curriculum/1.0",
+  "scope": "right_main_roundabout",
+  "count": 5,
+  "map": {
+    "xodr_sha256": "b31b9c4acc726f8013a86bd06d6454b5d028e9f2ae35c41c5978e6997818010a",
+    "net_sha256": "465f76ffd1107ba8250a58bd6e36498fbb535e642885c5af0935ab4a020f88b5"
+  },
+  "scenes": [
+    {
+      "scene_id": 1,
+      "seed": 1601,
+      "stage": "evaluation",
+      "route_case": "RB-01",
+      "entry_group": "northeast",
+      "exit_group": "southwest",
+      "request": "eval_01.route.json",
+      "sumo_cfg": "empty.sumocfg",
+      "parameters": {
+        "initial_npcs": 0,
+        "total_flow_vph": 0
+      },
+      "route_length_m": 163.134,
+      "road_sequence": [
+        "13",
+        "17",
+        "3",
+        "69",
+        "23",
+        "21"
+      ]
+    },
+    {
+      "scene_id": 2,
+      "seed": 1602,
+      "stage": "evaluation",
+      "route_case": "RB-02",
+      "entry_group": "northeast",
+      "exit_group": "northeast",
+      "request": "eval_02.route.json",
+      "sumo_cfg": "empty.sumocfg",
+      "parameters": {
+        "initial_npcs": 0,
+        "total_flow_vph": 0
+      },
+      "route_length_m": 271.845,
+      "road_sequence": [
+        "14",
+        "18",
+        "4",
+        "68",
+        "56",
+        "53",
+        "45",
+        "49"
+      ]
+    },
+    {
+      "scene_id": 3,
+      "seed": 1603,
+      "stage": "evaluation",
+      "route_case": "RB-03",
+      "entry_group": "southwest",
+      "exit_group": "northeast",
+      "request": "eval_03.route.json",
+      "sumo_cfg": "empty.sumocfg",
+      "parameters": {
+        "initial_npcs": 0,
+        "total_flow_vph": 0
+      },
+      "route_length_m": 181.788,
+      "road_sequence": [
+        "43",
+        "52",
+        "65",
+        "54",
+        "46"
+      ]
+    },
+    {
+      "scene_id": 4,
+      "seed": 1604,
+      "stage": "evaluation",
+      "route_case": "RB-04",
+      "entry_group": "southwest",
+      "exit_group": "southwest",
+      "request": "eval_04.route.json",
+      "sumo_cfg": "empty.sumocfg",
+      "parameters": {
+        "initial_npcs": 0,
+        "total_flow_vph": 0
+      },
+      "route_length_m": 281.007,
+      "road_sequence": [
+        "44",
+        "57",
+        "53",
+        "59",
+        "20",
+        "4",
+        "68",
+        "24",
+        "22"
+      ]
+    },
+    {
+      "scene_id": 5,
+      "seed": 1605,
+      "stage": "evaluation",
+      "route_case": "RB-05",
+      "entry_group": "southwest",
+      "exit_group": "northwest",
+      "request": "eval_05.route.json",
+      "sumo_cfg": "empty.sumocfg",
+      "parameters": {
+        "initial_npcs": 0,
+        "total_flow_vph": 0
+      },
+      "route_length_m": 217.577,
+      "road_sequence": [
+        "44",
+        "57",
+        "53",
+        "59",
+        "20",
+        "4",
+        "6",
+        "9"
+      ]
+    }
+  ]
+}

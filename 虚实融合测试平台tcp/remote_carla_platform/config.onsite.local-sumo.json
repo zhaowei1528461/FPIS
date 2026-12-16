@@ -1,0 +1,37 @@
+{
+  "vehicle_id": "LOCAL_SUMO",
+  "map_id": "test_6_15",
+  "freshness_ms": 2000,
+  "frequencies": {"ego": 10},
+  "agent": {
+    "source": "ros2",
+    "ros_topic": "/global_info",
+    "ros_speed_scale": 1,
+    "ros_heading_offset_deg": 0,
+    "web_url": "http://127.0.0.1:8770",
+    "simulate_control_ready": false,
+    "task_state": "run/local-sumo/task.json",
+    "control_ready_file": "run/local-sumo/control_ready.json",
+    "background_output": "run/local-sumo/background.json"
+  },
+  "onsite": {
+    "planner_root": "../../sumo_carla_cosim",
+    "xodr": "../../nanhu_map/carla_huandao_map1.xodr",
+    "offset_x": 0,
+    "offset_y": 0,
+    "heading_offset_deg": 0,
+    "obs_topic": "/obs_info",
+    "global_plan_topic": "/global_plan",
+    "preview_control_topic": "/onsite/ctrl_preview",
+    "vehicle_control_topic": "/ctrl_info",
+    "enable_vehicle_output": false,
+    "control_hz": 10,
+    "input_max_age_ms": 500,
+    "ego_length": 4.5,
+    "ego_width": 1.8,
+    "control_mode": 10,
+    "hold_brake_bar": 25,
+    "route_settings": {"max_snap_distance": 8},
+    "controller": {"desired_speed": 4}
+  }
+}

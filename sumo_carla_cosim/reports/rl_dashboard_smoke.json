@@ -1,0 +1,56 @@
+{
+  "validation_status": "passed",
+  "episodes": [
+    {
+      "schema_version": "nanhu_rl/1.0",
+      "scene_id": 1,
+      "stage": "warmup",
+      "route_case": "northeast_inner_to_southwest",
+      "seed": 42,
+      "curriculum_epoch": 0,
+      "episode": 1,
+      "step": 60,
+      "agent_step": 60,
+      "frame": 60,
+      "sim_time": 6.0,
+      "reason": "time_limit",
+      "cost": 0.0,
+      "requested_speed_mps": 5.0,
+      "station_m": 23.412591292081768,
+      "lateral_m": 7.675165514540093e-06,
+      "progress": 0.1409953446024122,
+      "min_ttc_s": null,
+      "arrive_dest": 0,
+      "reward_components": {
+        "progress": 0.46404388961899556,
+        "speed": 0.01547317703673851,
+        "time": -0.005000000000000001,
+        "lateral": -1.1185411176990706e-13,
+        "action_change": 0.0,
+        "goal": 0.0,
+        "collision": 0.0,
+        "offroad": 0.0,
+        "timeout": -5.0
+      },
+      "backend": "bicycle",
+      "no_rendering": true,
+      "action_mapping_max_mps": 6.0,
+      "executed_ticks": 1,
+      "transition_dt": 0.1,
+      "applied_control": {
+        "steer": -2.4546255791354432e-05,
+        "throttle": 0.16770150346215962,
+        "brake": 0.0
+      },
+      "controller_target_speed_mps": 4.96244816683923,
+      "safety_override": false,
+      "planner_limited": false,
+      "episode_reward": 18.891858701445567,
+      "episode_cost": 0.0,
+      "terminated": false,
+      "truncated": true
+    }
+  ],
+  "goal_count": 0,
+  "error": null
+}
