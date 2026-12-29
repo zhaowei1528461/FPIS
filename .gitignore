@@ -3,3 +3,4 @@
 events.out.tfevents*
 __pycache__/
 *.pyc
+/sumo_carla_cosim/runs/traffic_ppo/

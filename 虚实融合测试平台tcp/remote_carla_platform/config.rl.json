@@ -1,0 +1,23 @@
+{
+  "training_root": "../../dreamer_huifang_10_21",
+  "max_target_speed": 6.0,
+  "inference_timeout_ms": 150,
+  "ppo": {
+    "checkpoint": "run/models/ppo-lag/model_final.zip",
+    "upstream": "../../rl_upstream/stable-baselines3",
+    "python": "",
+    "device": "cpu"
+  },
+  "dreamer": {
+    "checkpoint": "run/models/dreamer/checkpoint.ckpt",
+    "config": "run/models/dreamer/config.yaml",
+    "python": "",
+    "device": "cpu"
+  },
+  "dsac": {
+    "checkpoint": "run/models/dsact-lag/model_final.zip",
+    "upstream": "../../rl_upstream/DSAC-v2-StableBaselines3",
+    "python": "",
+    "device": "cpu"
+  }
+}

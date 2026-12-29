@@ -285,6 +285,7 @@ class NanhuIntegrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)/'output'
             command = [sys.executable,str(package/'plan_global_route.py'),
+                       '--xodr',str(package/'scenarios/nanhu_course_map/carla_huandao_map1.xodr'),
                        '--request',str(package/'examples/nanhu_route.json'),
                        '--output-dir',str(output)]
             result = subprocess.run(command,cwd=directory,capture_output=True,

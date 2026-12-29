@@ -44,7 +44,7 @@ class RoadMapTests(unittest.TestCase):
     def test_nanhu_map_covers_global_route_in_same_coordinate_frame(self):
         from global_planner import GlobalPlanner
         from python_onsite.road_map import build_road_map
-        planner=GlobalPlanner(BASE.parent/'nanhu_map/carla_huandao_map1.xodr')
+        planner=GlobalPlanner(BASE/'scenarios/nanhu_course_map/carla_huandao_map1.xodr')
         data=build_road_map(planner.map)
         request=json.loads((BASE/'examples/nanhu_route.json').read_text(encoding='utf-8'))
         route=planner.plan(request)

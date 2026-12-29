@@ -1,0 +1,18 @@
+{
+  "steps": 156,
+  "episodes_started": 1,
+  "active": 124,
+  "collisions": 0,
+  "credited_contacts": 0,
+  "optimizer_steps": 12,
+  "planning": {
+    "ollama": 0,
+    "offline": 2,
+    "fallback": 0,
+    "skipped": 0,
+    "corrected": 0,
+    "rejected_replies": 0
+  },
+  "interrupted": false,
+  "checkpoint_steps": 156
+}

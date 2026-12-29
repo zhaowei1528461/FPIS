@@ -125,7 +125,8 @@ class ConnectionBlendingTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         from global_planner import GlobalPlanner
-        cls.planner=GlobalPlanner(BASE.parent/'nanhu_map/carla_huandao_map1.xodr')
+        # The trim station and corridor tolerances below refer to the course geometry.
+        cls.planner=GlobalPlanner(BASE/'scenarios/nanhu_course_map/carla_huandao_map1.xodr')
 
     def test_disabled_blending_preserves_original_result(self):
         from python_onsite.curriculum import route_request

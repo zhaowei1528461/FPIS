@@ -1,0 +1,43 @@
+{
+  "policy": "qwen_residual",
+  "seed": 42,
+  "device": "cpu",
+  "steps": 10000,
+  "rollout_steps": 256,
+  "ego_speed_mps": 5.2,
+  "candidates": 6,
+  "network": {"width": 64, "heads": 4, "layers": 2},
+  "ppo": {
+    "lr": 0.0003, "gamma": 0.99, "lam": 0.95,
+    "clip": 0.2, "entropy_coef": 0.01, "value_coef": 0.5,
+    "max_grad_norm": 0.5, "epochs": 4, "batch_size": 64
+  },
+  "planner": {
+    "mode": "ollama", "model": "qwen2.5:3b", "port": 11434, "timeout": 60,
+    "fallback": false, "max_actors": 4, "duration_steps": 24, "wait_steps": 140,
+    "weaknesses": ["gap_selection", "braking_response", "yield_decision"]
+  },
+  "interaction": {
+    "warmup_steps": 4, "max_replans": 1, "replan_interval": 100,
+    "residual_scale": 1.5, "acceleration_min": -3.0, "acceleration_max": 2.0,
+    "reward_mode": "semantic",
+    "risk_weight": 0.30, "contact_bonus": 0.0, "mission_weight": 0.45,
+    "style_weight": 0.10, "weakness_weight": 0.20, "realism_weight": 0.30,
+    "smooth_weight": 0.02, "reference_weight": 0.0
+  },
+  "environment": {
+    "backend": "sumo",
+    "map_dir": "scenarios/nanhu_course_map",
+    "curriculum": "scenarios/nanhu_curriculum/manifest.json",
+    "planner_config": "examples/python_onsite_speed_up.json",
+    "start_scene": 401,
+    "stop_scene": 500,
+    "scene_mode": "sequential",
+    "dt": 0.1,
+    "max_steps": 600,
+    "action_repeat": 1,
+    "dashboard": false,
+    "sumo_gui": false,
+    "no_rendering": true
+  }
+}

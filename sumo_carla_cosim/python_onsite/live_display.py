@@ -16,6 +16,7 @@ class LiveDashboard:
         buffer=self.buffer
         html=(Path(__file__).with_name('dashboard.html')).read_bytes()
         road_map=json.dumps(build_road_map(map_data),allow_nan=False).encode('utf-8')
+        self.road_map_json=road_map
         class Handler(BaseHTTPRequestHandler):
             def do_GET(self):
                 path=urlsplit(self.path).path
@@ -50,6 +51,34 @@ class LiveDashboard:
         if self.thread is not None:self.server.shutdown()
         self.server.server_close()
         if self.thread is not None:self.thread.join(timeout=2)
+
+    def record_route(self, directory):
+        """Persist the exact display map once and one reference path per reset."""
+        path=Path(directory)/'dashboard_map.json'
+        if not path.exists():
+            temporary=path.with_suffix('.tmp')
+            temporary.write_bytes(self.road_map_json)
+            temporary.replace(path)
+        route=self.buffer.route()
+        (path.parent/f"dashboard_route_{route['route_id']}.json").write_text(
+            json.dumps(route,allow_nan=False),encoding='utf8')
+
+    def replay_frame(self):
+        """Replay stores one pose per step, without duplicating history or risk diagnostics."""
+        with self.buffer.lock:
+            frame=dict(self.buffer.current,metadata=self.buffer.metadata,route_id=self.buffer.route_id,
+                       episode_id=self.buffer.episode_id,status=self.buffer.status)
+        frame['trajectory_risk']=dict(horizon_s=frame['trajectory_risk']['horizon_s'])
+        # Only presentation data is sampled. Do not modify the live telemetry.
+        def curve(points):
+            if len(points)>32:
+                points=[points[round(i*(len(points)-1)/31)] for i in range(32)]
+            return [[round(x,3),round(y,3)] for x,y in points]
+        for key in ('tracking','planned'):
+            frame[key]=curve(frame[key])
+        frame['obstacle_predictions']=[dict(id=p['id'],points=curve(p['points']))
+                                       for p in frame['obstacle_predictions']]
+        return frame
 
     def __enter__(self):return self.start()
     def __exit__(self,*args):self.close()

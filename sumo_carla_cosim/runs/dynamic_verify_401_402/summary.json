@@ -1,0 +1,33 @@
+{
+  "steps": 720,
+  "episodes_started": 3,
+  "active": 600,
+  "collisions": 1,
+  "credited_contacts": 1,
+  "optimizer_steps": 40,
+  "planning": {
+    "ollama": 0,
+    "offline": 12,
+    "fallback": 0,
+    "skipped": 0,
+    "corrected": 0,
+    "rejected_replies": 0
+  },
+  "interrupted": false,
+  "checkpoint_steps": 720,
+  "reward_totals": {
+    "risk": 37.91693857504452,
+    "contact": 0.0,
+    "mission": 71.01679108135261,
+    "style": 38.31119460025165,
+    "weakness": 0.5267336241442461,
+    "smooth": -2.0149484961521402,
+    "realism": -21.650626602327645,
+    "reference": 0.0
+  },
+  "semantic_coverage": {
+    "mission_steps": 394,
+    "weakness_steps": 183,
+    "observed_orders": 2
+  }
+}

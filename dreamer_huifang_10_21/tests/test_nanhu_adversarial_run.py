@@ -14,6 +14,104 @@ sys.path.insert(0, str(PROJECT))
 
 @unittest.skipUnless(importlib.util.find_spec('torch'), 'Stage 2 requires PyTorch')
 class StageTwoTests(unittest.TestCase):
+    def test_residual_controller_with_interrupted_adaptive_batch(self):
+        import embodied
+        from embodied.run.nanhu_adversarial import train_adversarial
+        import torch
+        cosim = PROJECT.parent / 'sumo_carla_cosim'
+        sys.path.insert(0, str(cosim))
+        self.addCleanup(sys.path.remove, str(cosim))
+        from python_onsite.models import EgoState, Obstacle
+        from python_onsite.simulation_session import SimulationFrame
+
+        class Env:
+            act_space = dict(action=embodied.Space(np.float32, (1,), -1., 1.), reset=embodied.Space(bool))
+            stop_before = None
+
+            def __len__(self):
+                return 1
+
+            def call(self, name, scene, seed, adversary, index):
+                assert name == 'prepare_stage2_episode'
+                if index == self.stop_before:
+                    raise InterruptedError
+                self.npc = adversary
+                self.info = dict(scene_id=scene, seed=seed, episode=index + 1,
+                                 stage='challenge', route_case='test', station_m=0.)
+
+            def step(self, action):
+                first = bool(action['reset'][0])
+                if self.npc and first:
+                    self.npc.on_scenario_reset(self.info, NS(points=[dict(lane_key='a', s=0.)]),
+                                               NS(successors={}), .1, 1)
+                elif self.npc:
+                    session = NS(set_background_style=lambda *x: True, natural_acceleration=lambda i: .2,
+                                 command_background_acceleration=lambda *x: True,
+                                 release_background=lambda i: None, background_contact=lambda *x: False)
+                    cars = [Obstacle(i, i + 3., 0., 0., 2., 4.5, 1.8) for i in (8, 12)]
+                    ego = EgoState(0., 0., 0., 3.)
+                    self.npc.before_step(SimulationFrame(ego, cars, 0, 0.), session)
+                    self.npc.after_transition(SimulationFrame(ego, cars, 1, .1), session, True, False,
+                                              'goal', dict(station=.3, min_ttc_s=None))
+                return dict(is_first=np.array([first]), is_last=np.array([not first]),
+                            is_terminal=np.array([not first]), arrive_dest=np.array([not first]),
+                            reward=np.array([0.]), cost=np.array([0.]))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bank = root / 'cases.jsonl'
+            bank.write_text(json.dumps(dict(scene_id=401, seed=32, reason='collision')), encoding='utf8')
+            scenario = root / 'scenario.json'
+            cfg = json.loads((cosim / 'examples/qwen_residual.json').read_text(encoding='utf8'))
+            cfg['planner']['mode'] = 'offline'
+            cfg['interaction']['warmup_steps'] = 0
+            cfg['network'] = dict(width=16, heads=2, layers=1)
+            cfg['ppo']['epochs'] = 1
+            scenario.write_text(json.dumps(cfg), encoding='utf8')
+            # The residual path needs only ASM for adaptive switching.
+            (root / 'asm.py').write_bytes((PROJECT.parent / 'ga2ad_stage2/asm.py').read_bytes())
+            config = NS(failure_logs=str(bank), scenario_config=str(scenario), ga2ad_dir=str(root),
+                        switching='adaptive', ppo_episodes=2, ppo_update_samples=100,
+                        asm_threshold=.5, ppo_decision_interval_s=1.)
+            agent = NS(save=lambda: {}, load=lambda data: None, sync=lambda: None,
+                       policy=lambda obs, state, mode: (dict(action=np.zeros((1, 1), np.float32)), None))
+            baseline = embodied.Checkpoint(root / 'stage1.ckpt', parallel=False)
+            baseline.agent = agent
+            baseline.save()
+            lag = NS(lagrange_penalty=0., delta_p=0., pid_i=0., pid_d=0.)
+
+            def run(name, *, resume=False, stop=None):
+                output = root / name
+                output.mkdir(exist_ok=True)
+                env, logs = Env(), []
+                env.stop_before = stop
+                args = NS(logdir=str(output), from_checkpoint=str(root / 'stage1.ckpt'),
+                          steps=6, save_every=2, batch_steps=1, train_fill=100, train_ratio=0., use_cost=False)
+                logger = embodied.Logger(embodied.Counter(), [logs.extend])
+                replay = embodied.replay.Uniform(1, 100, output / 'replay')
+                train_adversarial(agent, env, replay, logger, args, lag, config=config,
+                                  seed=42, use_dual=False, resumed=resume)
+                return logs
+
+            with self.assertRaises(InterruptedError):
+                run('resume', stop=1)
+            torch.rand(100)
+            logs = run('resume', resume=True)
+            self.assertEqual([v for _, k, v in logs if k == 'ppo/active'], [2])
+            self.assertEqual([v for _, k, v in logs if k == 'ppo/optimizer_steps'], [1])
+            self.assertEqual([v for _, k, v in logs if k == 'stage2/ppo_decision_interval_s'], [0., 0.])
+            run('continuous')
+            for filename in ('plans.jsonl', 'interaction_steps.jsonl'):
+                self.assertEqual((root / 'resume' / filename).read_bytes(),
+                                 (root / 'continuous' / filename).read_bytes())
+            cfg['interaction']['residual_scale'] = .25
+            scenario.write_text(json.dumps(cfg), encoding='utf8')
+            with self.assertRaisesRegex(ValueError, 'original background policy'):
+                run('resume', resume=True)
+            config.switching, config.ga2ad_dir, config.ppo_episodes = 'fixed', '', 1
+            logs = run('fixed')
+            self.assertEqual([v for _, k, v in logs if k == 'stage2/active_steps'], [1, 0, 1])
+
     def test_real_ppo_with_fake_simulator_and_checkpoint_resume(self):
         import embodied
         from embodied.run.nanhu_adversarial import train_adversarial

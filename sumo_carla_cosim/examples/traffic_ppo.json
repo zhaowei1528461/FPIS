@@ -1,0 +1,30 @@
+{
+  "seed": 42,
+  "device": "cpu",
+  "steps": 10000,
+  "rollout_steps": 256,
+  "ego_speed_mps": 5.2,
+  "candidates": 6,
+  "accelerations": [-1.5, -0.5, 0.5, 1.0],
+  "network": {"width": 64, "heads": 4, "layers": 2},
+  "ppo": {
+    "lr": 0.0003, "gamma": 0.99, "lam": 0.95,
+    "clip": 0.2, "entropy_coef": 0.01, "value_coef": 0.5,
+    "max_grad_norm": 0.5, "epochs": 4, "batch_size": 64
+  },
+  "environment": {
+    "backend": "sumo",
+    "map_dir": "scenarios/nanhu_course_map",
+    "curriculum": "scenarios/nanhu_curriculum/manifest.json",
+    "planner_config": "examples/python_onsite_speed_up.json",
+    "start_scene": 241,
+    "stop_scene": 500,
+    "scene_mode": "sequential",
+    "dt": 0.1,
+    "max_steps": 600,
+    "action_repeat": 1,
+    "dashboard": false,
+    "sumo_gui": false,
+    "no_rendering": true
+  }
+}

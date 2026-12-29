@@ -51,7 +51,7 @@ class RiskConfig:
 @dataclass
 class RLEnvConfig:
     backend: str='carla'
-    map_dir: str='../nanhu_map'
+    map_dir: str=None
     curriculum: str='scenarios/nanhu_curriculum/manifest.json'
     request: str=None
     planner_config: str=None
@@ -96,12 +96,17 @@ class RLEnvConfig:
     def validate(self):
         if isinstance(self.risk,dict):self.risk=RiskConfig(**self.risk)
         self.risk.validate()
+        if self.map_dir is None:
+            bundled = (PROJECT/'scenarios/nanhu_curriculum/manifest.json',
+                       PROJECT/'scenarios/nanhu_roundabout_eval5/manifest.json')
+            self.map_dir = 'scenarios/nanhu_course_map' if self.path(self.curriculum) in bundled else '../nanhu_map'
         for key in ('map_dir','curriculum','request','planner_config','log_dir'):
             value=getattr(self,key)
             if isinstance(value,Path):setattr(self,key,str(value))
         for key in ('repeat_curriculum','no_rendering','sumo_gui','dashboard','open_browser','realtime'):
             if not isinstance(getattr(self,key),bool):raise ValueError(key+' must be a boolean')
-        if self.backend not in ('carla','bicycle'):raise ValueError('backend must be carla or bicycle')
+        if self.backend not in ('carla','bicycle','sumo'):raise ValueError('backend must be carla, bicycle or sumo')
+        if self.backend=='sumo' and not self.curriculum:raise ValueError('SUMO traffic requires a Nanhu curriculum')
         if self.scene_mode not in ('sequential','random'):raise ValueError('Invalid scene_mode')
         for key in ('port','max_steps','action_repeat','start_scene','episodes_per_scene','scene_stride'):
             value=getattr(self,key)

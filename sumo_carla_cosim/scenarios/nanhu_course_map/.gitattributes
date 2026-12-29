@@ -1,0 +1,3 @@
+# The curriculum verifies these files byte for byte.
+*.xodr -text
+*.xml -text

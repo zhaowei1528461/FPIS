@@ -1,5 +1,7 @@
 # 南湖第二轮对抗训练
 
+默认背景策略为 GA2AD。需要用 Qwen 选择多辆车并由共享 PPO 按事件控制时，见[独立配置和 Stage 2 启动方式](../../sumo_carla_cosim/docs/qwen_residual.md#safedreamer-stage-2)。
+
 第二轮在第一轮 SafeDreamer checkpoint 上开始。原始失败场景通过 `scene_id` 和 `seed` 重置，主车和交通由仿真重新推进。
 
 ## 更新顺序

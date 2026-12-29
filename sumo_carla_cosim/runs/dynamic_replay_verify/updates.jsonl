@@ -1,0 +1,1 @@
+{"samples": 256, "active": 200, "optimizer_steps": 16, "initial_ratio_error": 4.76837158203125e-07, "policy_loss": 0.03189358860254288, "value_loss": 3.0929338932037354, "entropy": 0.5705753564834595, "approx_kl": 0.004782878793776035, "grad_norm": 4.340920448303223, "step": 256, "mean_reward": 0.19809611062785437}

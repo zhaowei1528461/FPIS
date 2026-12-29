@@ -1,6 +1,6 @@
 {
   "backend": "carla",
-  "map_dir": "../nanhu_map",
+  "map_dir": "scenarios/nanhu_course_map",
   "curriculum": "scenarios/nanhu_curriculum/manifest.json",
   "planner_config": "examples/python_onsite_speed_up.json",
   "start_scene": 1,

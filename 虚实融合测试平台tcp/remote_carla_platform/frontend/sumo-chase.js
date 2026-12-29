@@ -293,6 +293,8 @@ export function createSumoChase({context:ctx, project, camera, path, trace, loca
       ctx.fill(shape);
     }
     layer("pavement","#bcc5c3");
+    layer("rim","#779975");
+    layer("seam","#97a8a6");
     for (const island of scene.islands) {
       const [right,,depth] = camera(island.center);
       if (depth+island.radius > 0 && Math.abs(right)-island.radius < width*.5*(depth+island.radius)/cam.pixels) {
@@ -301,10 +303,10 @@ export function createSumoChase({context:ctx, project, camera, path, trace, loca
     }
     const asphalt = new Path2D();
     for (const road of roads) if (visibleFromChase(road.corners)) trace(road.points,asphalt,true);
-    ctx.strokeStyle = "#818f9d";
+    ctx.fillStyle = gradient(ctx,horizon,height,[[0,"#778896"],[.45,"#8495a3"],[1,"#92a4b2"]]);
+    ctx.strokeStyle = ctx.fillStyle;
     ctx.lineWidth = 3;
     ctx.stroke(asphalt);
-    ctx.fillStyle = gradient(ctx,horizon,height,[[0,"#778896"],[.45,"#8495a3"],[1,"#92a4b2"]]);
     ctx.fill(asphalt);
     for (const [kind,color] of Object.entries(colors)) layer(kind,color);
     for (const line of view.backgroundPaths) path(line,null,"#fcac5d",2);
@@ -335,7 +337,7 @@ export function createSumoChase({context:ctx, project, camera, path, trace, loca
     }
     // Keep dashboard text legible where tall lamps and trees cross the sky.
     const bar = 78 * clamp(Math.min(width/840,height/480),.74,1.45);
-    ctx.fillStyle = gradient(ctx,0,bar,[[0,"#e4f2fd"],[1,"#deeffbd9"]]);
+    ctx.fillStyle = gradient(ctx,0,bar,[[0,"#edf6fc"],[1,"#dfedf8"]]);
     ctx.fillRect(0,0,width,bar);
     const axle = d => [east+cam.sin*d,north+cam.cos*d];
     const bottom = project(axle(-2.32))[1], top = project([...axle(1.64),1.68])[1];

@@ -51,6 +51,9 @@ class NanhuCosimEnv:
         else:
             self._all_scenes=self._scenes=[dict(scene_id=0,seed=self.config.seed,stage='custom',route_case='custom_xy',
                 request_path=str(self.config.path(self.config.request)),parameters=dict(initial_npcs=0,total_flow_vph=0))]
+        if self.config.backend=='sumo' and session_factory is None:
+            from .sumo_session import SumoSession
+            session_factory=SumoSession
         self._session_factory=session_factory or (BicycleSession if self.config.backend=='bicycle' else CarlaSession)
         self._session=None;self._dashboard=None;self._done=True;self._resets=0
         self._selection_index=0;self._normal_scene_mode=self.config.scene_mode
@@ -109,7 +112,8 @@ class NanhuCosimEnv:
                                           map_data=self._planner.map).start()
         if self._dashboard:
             self._dashboard.buffer.reset(route,episode_id,dict(scene_id=scene['scene_id'],stage=scene['stage'],
-                route_case=scene['route_case'],mode='offline_bicycle' if self.config.backend=='bicycle' else 'carla_physics'))
+                route_case=scene['route_case'],mode={'bicycle':'offline_bicycle','sumo':'sumo_bicycle',
+                    'carla':'carla_physics'}[self.config.backend]))
         try:
             self._session=self._session_factory(self.config,self.planner_config)
             frame=self._session.reset(route,scene,episode_seed,episode_id)
@@ -138,13 +142,21 @@ class NanhuCosimEnv:
             map_matched_count=0,map_fallback_count=0,npcs=[],ego_source='reset',ego_extrapolated=False,
             raw_risk_sum=0.,weighted_risk_sum=0.,executed_ticks=0)
         self._last_info=self._info('reset',0.,0.,{})
+        if hasattr(self.background_adversary, 'on_scenario_reset'):
+            self.background_adversary.on_scenario_reset(
+                self.info, self.reference, self._planner.map, self.config.dt, self.config.action_repeat)
         if self._dashboard:
             from .models import Decision
             snapshot=build_snapshot(self.controller,frame.ego,frame.obstacles,
                 Decision(episode_id,0,reason='reset'),0,frame.wheels)
             snapshot.update(transition_frame=frame.frame,planning_frame=None)
-            self._dashboard.buffer.update(snapshot)
+            self._publish_dashboard(snapshot)
         return obs,dict(self._last_info)
+
+    def _publish_dashboard(self, snapshot):
+        if hasattr(self.background_adversary,'interaction_snapshot'):
+            snapshot['interaction']=self.background_adversary.interaction_snapshot()
+        self._dashboard.buffer.update(snapshot)
 
     def _info(self,reason,cost,target,parts):
         return dict(schema_version=SCHEMA,scene_id=self._scene['scene_id'],stage=self._scene['stage'],
@@ -211,7 +223,10 @@ class NanhuCosimEnv:
                     if frame.collision:reason='collision'
                 terminal=reason in ('collision','offroad','goal','goal_overshoot')
                 truncated=reason in ('time_limit','stalled','tracking_failure')
-                if self.background_adversary is not None:
+                if hasattr(self.background_adversary, 'after_transition'):
+                    self.background_adversary.after_transition(
+                        frame, self._session, terminal, truncated, reason, metrics)
+                elif self.background_adversary is not None:
                     self.background_adversary.after_step(frame,self._session,done=terminal or truncated)
                 reward,cost,parts=reward_and_cost(self.config,before,metrics,frame.ego,value,self._previous_action,reason,self.config.dt,
                     predicted_risk=risk['weighted_risk'])
@@ -235,7 +250,7 @@ class NanhuCosimEnv:
                     snapshot['reward_components']=dict(parts)
                     snapshot['longitudinal_ttc_s']=metrics['longitudinal_ttc_s']
                     snapshot['trajectory_risk']=dict(self._last_risk)
-                    self._dashboard.buffer.update(snapshot)
+                    self._publish_dashboard(snapshot)
                 if self.config.realtime:time.sleep(max(0,self.config.dt-(time.monotonic()-started)))
                 if terminal or truncated:break
         except BaseException:
@@ -281,7 +296,7 @@ class NanhuCosimEnv:
                     policy_action=value,rl_reward=total_reward,rl_cost=total_cost,
                     reward_components=dict(parts_sum),ppo_controlled_actor_id=ppo_actor)
                 snapshot['trajectory_risk']=dict(self._last_risk)
-                self._dashboard.buffer.update(snapshot)
+                self._publish_dashboard(snapshot)
                 self._dashboard.buffer.finish('passed' if reason=='goal' else reason)
         return obs,float(total_reward),bool(terminal),bool(truncated),dict(self._last_info)
 

@@ -368,14 +368,18 @@ export function makeMap(wrapper, choose, inspect) {
     if (useSumo && !ego && view.preview) ego = sumo.preview(view.start);
     if (ego) {
       const heading = radians(ego.heading ?? 0);
-      const pixels = followZoom * (useSumo ? Math.min(width*1.12,height*1.44) :
-        Math.min(width, height) * (mode === "chase" ? .84 : 1 / 52));
-      // Keep the rear axle in frame as the lens zooms or the panel changes aspect ratio.
-      const angle = Math.atan2(.39*height,pixels);
-      const slope = Math.min(Math.atan2(.34*height,pixels),
-        Math.atan2(sumoChase.height,sumoChase.distance-2.32) - angle);
-      const pose = useSumo ? {...sumoChase, pitch:slope,
-        height:Math.tan(slope+angle)*(sumoChase.distance-2.32)} : chase;
+      let pixels = followZoom * Math.min(width,height) * (mode === "chase" ? .84 : 1 / 52);
+      let pose = chase;
+      if (useSumo) {
+        // Hold the horizon above the road and the rear bumper at 89% of the viewport,
+        // including portrait fullscreen. Raise the eye when the available width is small.
+        pixels = Math.max(.8*height, followZoom*Math.min(1.44*height,Math.max(1.12*width,.98*height)));
+        const rear = sumoChase.distance-2.32;
+        const angle = Math.atan2(.39*height,pixels);
+        const slope = Math.max(Math.atan2(.26*height,pixels),Math.min(Math.atan2(.34*height,pixels),
+          Math.atan2(sumoChase.height,rear) - angle));
+        pose = {...sumoChase, pitch:slope, height:Math.tan(slope+angle)*rear};
+      }
       followCamera = {...pose,target:local(position(ego)), heading, cos:Math.cos(heading), sin:Math.sin(heading),
         pixels, groundScale:mode === "chase" ? pixels / pose.distance : pixels};
     } else {
@@ -383,7 +387,8 @@ export function makeMap(wrapper, choose, inspect) {
     }
     followNotice.hidden = !following() || Boolean(ego);
     if (!followNotice.hidden) {
-      followNotice.textContent = useSumo && view.preview ? "起点未匹配车道，请在全局地图选点" : "等待主车定位，收到后自动跟随";
+      const note = useSumo && view.preview ? "起点未匹配车道，请在全局地图选点" : "等待主车定位，收到后自动跟随";
+      if (followNotice.textContent !== note) followNotice.textContent = note;
     }
     wrapper.parentElement.classList.toggle("sumo-chase",Boolean(useSumo && ego));
     if (useSumo && ego) {

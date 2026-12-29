@@ -11,6 +11,7 @@ defaults:
   nanhu_adversarial:
     failure_logs: ''
     eval_cases: ''
+    scenario_config: ''  # Empty preserves the GA2AD background policy.
     reference_kl_enabled: False
     ga2ad_dir: ../ga2ad_stage2
     ppo_episodes: 1
@@ -548,6 +549,11 @@ nanhu_adversarial_stage2:
   envs.amount: 1
   envs.parallel: none
   envs.restart: False
+
+# Optional overlay after nanhu_cosim and nanhu_adversarial_stage2.
+nanhu_qwen_residual:
+  nanhu_adversarial.scenario_config: ../sumo_carla_cosim/examples/qwen_residual.json
+  nanhu_adversarial.ppo_decision_interval_s: 0.0
 
 nanhu_cosim:
   task: cosim_nanhu

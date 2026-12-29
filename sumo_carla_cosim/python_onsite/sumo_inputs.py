@@ -3,7 +3,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 
-def prepare_background_config(cfg_file,directory,ego_id='Auto'):
+def prepare_background_config(cfg_file,directory,ego_id='Auto',*,net_file=None):
     cfg_file=Path(cfg_file).resolve()
     directory=Path(directory).resolve()
     directory.mkdir(parents=True,exist_ok=True)
@@ -31,6 +31,10 @@ def prepare_background_config(cfg_file,directory,ego_id='Auto'):
         if item is not None:
             item.set('value',','.join(str((cfg_file.parent/name.strip()).resolve())
                                      for name in item.get('value').split(',')))
+    # Use the exact network validated against the curriculum, even when the
+    # portable .sumocfg still points at an older relative map location.
+    if net_file is not None:
+        root.find('./input/net-file').set('value',str(Path(net_file).resolve()))
     target=directory/'background.sumocfg'
     tree.write(str(target),encoding='utf-8',xml_declaration=True)
     return target

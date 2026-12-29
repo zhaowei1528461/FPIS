@@ -172,21 +172,6 @@ export function buildScene(data, project) {
     lines.push({kind:"yellow",points:inset(-.23)});
   }
 
-  function neighbor(lane, point) {
-    let closest = Infinity, angle;
-    for (const other of lanes) {
-      if (lane === other) continue;
-      const match = nearest(other.center,point);
-      if (!match) continue;
-      const gap = match.distance - other.half;
-      if (gap < closest) {
-        closest = gap;
-        angle = match.heading;
-      }
-    }
-    return {gap:closest, angle};
-  }
-
   function addEdge(lane, edge, side) {
     if (lane.island && side === 0) return;
     const offset = (i, meters) => mix(edge[i], lane.center[i], meters/lane.half);
@@ -202,12 +187,19 @@ export function buildScene(data, project) {
       lines.push({kind:lastKind,points:roundLane(row(.21))});
       if (lastKind !== "yellow" && lastKind !== "white") return;
       const outside = roundLane(row(-.3));
-      lines.push({kind:"pavement",points:outside.concat(roundLane(row(-1.7)).reverse())});
+      const verge = roundLane(row(-1.7));
+      lines.push({kind:"pavement",points:outside.concat([...verge].reverse())});
+      lines.push({kind:"rim",points:verge.concat(roundLane(row(-1.82)).reverse())});
+      for (let i = 1; i < outside.length; i += 2) {
+        lines.push({kind:"seam",points:[outside[i],verge[i],
+          mix(verge[i],verge[i-1],.025),mix(outside[i],outside[i-1],.025)]});
+      }
       curb(lines,roundLane(points),outside);
       for (let i = first+1; i <= end; i += 2) {
         const point = offset(i,-2.55);
         if (islands.some(island => length(island.center,point) < island.radius+1) ||
-            scenery.some(s => length(s.point,point) < 7) || neighbor(lane,point).gap < 1.9) continue;
+            scenery.some(s => length(s.point,point) < 7) ||
+            lanes.some(l => nearest(l.center,point)?.distance < l.half+1.9)) continue;
         const seed = Math.abs(Math.sin(point[0]*12 + point[1]*8));
         scenery.push({point, seed, lamp:scenery.length % 5 === 1, arm:offset(i,-.6)});
       }

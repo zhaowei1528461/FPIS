@@ -54,7 +54,7 @@ test("use forward plans in priority order without drawing past or disconnected r
   assert.equal(fallback.label, "全局规划");
   assert.ok(fallback.points.every(p => p[1] >= 0));
   assert.equal(guidance(scene, [50,0], 0, null, global), null);
-  assert.equal(guidance(scene, [0,0], 0, null, global.toReversed()), null);
+  assert.equal(guidance(scene, [0,0], 0, null, [...global].reverse()), null);
 });
 
 test("ribbon width uses meters through turns and repeated samples", () => {

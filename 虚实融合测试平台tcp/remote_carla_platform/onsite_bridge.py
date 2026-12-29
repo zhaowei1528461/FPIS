@@ -132,6 +132,7 @@ class OnsiteSession:
         self.revision = None
         self.episode = 0
         self.route = None
+        self.policy = None
 
     def map_position(self, position):
         return map_position(self.projection, position)
@@ -173,7 +174,15 @@ class OnsiteSession:
         if self.revision != task["command_seq"]:
             self.controller.reset(self.route, self.episode)
             self.revision = task["command_seq"]
-        return self.controller.step(self.ego_type(**ego), [self.obstacle_type(**ob) for ob in obstacles], dt)
+            if self.policy is not None:
+                self.policy.reset()
+        vehicle = self.ego_type(**ego)
+        traffic = [self.obstacle_type(**ob) for ob in obstacles]
+        if self.policy is None:
+            return self.controller.step(vehicle, traffic, dt)
+        speed = self.policy.target_speed(vehicle, traffic, self.controller.reference)
+        decision = dict(episode_id=self.episode, step_id=self.controller.step_id, target_speed=speed)
+        return self.controller.step(vehicle, traffic, dt, decision=decision)
 
     def zero_terminal_candidate_rejection(self, ego, station, lateral):
         """Replay the zero-terminal-speed, lane-centering candidate for diagnostics."""
@@ -247,12 +256,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", default=Path(__file__).with_name("config.onsite.json"))
     args = parser.parse_args()
-    path = Path(args.config).resolve()
+    run_bridge(Path(args.config), parser)
+
+
+def run_bridge(path, parser, policy=None):
+    path = path.resolve()
     config = read_config(path)
     settings = config["onsite"]
     for name in ("xodr", "planner_root"):
         settings[name] = str((path.parent / settings[name]).resolve())
     session = start_planner(settings)
+    session.policy = policy
     agent = config["agent"]
     task_path = Path(agent["task_state"])
     ready_path = Path(agent["control_ready_file"])
@@ -439,6 +453,9 @@ def main():
             ))
 
         def hold(self, reason, running_task=None, *, frame=None):
+            if session.policy is not None:
+                # A discarded frame must not advance the next recurrent prediction.
+                session.revision = None
             if self.sent_control:
                 values = (0.0, 0.0, hold_brake, mode, 0.0)
                 self.send_control(values)

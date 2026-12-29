@@ -32,7 +32,9 @@ export function drawTraffic(ctx, project, path, {point:[x,y],actor,distance}, ey
   }
   for (const v of [-.32,.32]) {
     for (const k of [-1,1]) {
-      face([[k*.34,v-.065,.04],[k*.48,v-.065,.04],[k*.48,v+.065,.04],[k*.34,v+.065,.04]],"#20303a");
+      for (const a of [-1,1]) {
+        face([[k*.34,v+a*.045,.01],[k*.48,v+a*.045,.01],[k*.48,v+a*.07,.22],[k*.34,v+a*.07,.22]],"#20303a");
+      }
       wheel(k*.44,v,.34,"#1d2832");
     }
   }

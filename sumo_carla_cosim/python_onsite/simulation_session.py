@@ -9,6 +9,7 @@ import socket
 import tempfile
 import threading
 
+from .background_driving import SumoBackgroundDriving
 from .models import EgoState
 from .coordinates import resolve_spawn_xy
 from .geometry import Box,overlap,wrap,predict_ctra
@@ -72,7 +73,7 @@ class BicycleSession:
         return SimulationFrame(self.ego,list(self.obstacles),self.frame,self.frame*self.config.dt,
                                collision=overlapping(self.ego,self.obstacles))
 
-    def advance(self,decision):
+    def _advance_ego(self,decision):
         if not self.active:raise RuntimeError('Session is not reset')
         dt=self.config.dt;ego=self.ego
         acceleration=3.5*decision.throttle-6*decision.brake-.12*ego.vx
@@ -83,6 +84,10 @@ class BicycleSession:
         self.ego=replace(ego,x=ego.x+travelled*math.cos(ego.yaw+yaw_rate*dt/2),
             y=ego.y+travelled*math.sin(ego.yaw+yaw_rate*dt/2),yaw=wrap(ego.yaw+yaw_rate*dt),
             vx=speed,yaw_rate=yaw_rate,ax=acceleration)
+
+    def advance(self,decision):
+        self._advance_ego(decision)
+        dt=self.config.dt
         updated=[]
         for o in self.obstacles:
             x,y,h,v=predict_ctra(o.x,o.y,o.yaw,o.speed,o.acceleration,o.yaw_rate,dt)
@@ -97,7 +102,7 @@ _PROCESS_LOCK=threading.Lock()
 _PROCESS_OWNER=None
 
 
-class CarlaSession:
+class CarlaSession(SumoBackgroundDriving):
     """Own exactly one global TraCI connection in this process, and one CARLA port."""
     def __init__(self,config,planner_config):
         self.config,self.planner_config=config,planner_config
@@ -161,7 +166,8 @@ class CarlaSession:
             self.imu_sensor.listen(self.frame_fence.record)
             self.temporary=tempfile.TemporaryDirectory(prefix='nanhu_rl_sumo_')
             cfg=scene.get('sumo_cfg_path') or self.config.path(self.config.map_dir)/'nanhu.sumocfg'
-            background=prepare_background_config(cfg,Path(self.temporary.name))
+            net=self.config.path(self.config.map_dir)/'nanhu.net.xml' if scene.get('sumo_cfg_path') else None
+            background=prepare_background_config(cfg,Path(self.temporary.name),net_file=net)
             self.sumo=SumoSimulation(str(background),self.config.dt,sumo_gui=self.config.sumo_gui,seed=seed)
             self.sync=SimulationSynchronization(self.sumo,self.simulation)
             angles=[w.max_steer_angle for w in self.ego.get_physics_control().wheels if w.max_steer_angle>1]
@@ -221,13 +227,25 @@ class CarlaSession:
         if self.recorder.has_initial_dynamic_contact():raise RuntimeError('Late vehicle contact during initialization invalidates reset')
         return self.sample()
 
-    def command_background_acceleration(self, actor_id, acceleration):
-        """Command a SUMO-owned mirror for one tick, keeping SUMO safety modes."""
+    def controllable_ids(self):
+        return set(self.sync.sumo2carla_ids.values())
+
+    def _background_target(self, actor_id, releasing=False):
+        if self.sync is None:
+            return None
         sumo_id = next((key for key, value in self.sync.sumo2carla_ids.items()
                         if value == actor_id), None)
         if sumo_id is None or sumo_id not in self.traci.vehicle.getIDList():
+            return None
+        return self.traci.vehicle, sumo_id
+
+    def command_background_acceleration(self, actor_id, acceleration):
+        """Command a SUMO-owned mirror for one tick, keeping SUMO safety modes."""
+        target = self._background_target(actor_id)
+        if target is None:
             return False
-        self.traci.vehicle.setAcceleration(sumo_id, float(acceleration), self.config.dt)
+        vehicle, sumo_id = target
+        vehicle.setAcceleration(sumo_id, float(acceleration), self.config.dt)
         return True
 
     def background_contact(self, actor_id, frame):

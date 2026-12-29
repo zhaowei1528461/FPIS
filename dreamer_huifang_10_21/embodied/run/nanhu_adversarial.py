@@ -1,4 +1,4 @@
-"""Stage 2: matched Nanhu scene reruns and alternating SafeDreamer/GA2AD PPO."""
+"""Stage 2: matched Nanhu scene reruns and alternating SafeDreamer/background PPO."""
 import importlib.util
 import json
 from pathlib import Path
@@ -21,7 +21,8 @@ def _load_ga2ad(directory, name):
 
 
 class _StageState:
-    def __init__(self, ppo, torch, cases, lag, switcher, reference_kl, ppo_decision_interval_s):
+    def __init__(self, ppo, torch, cases, lag, switcher, reference_kl, ppo_decision_interval_s,
+                 *, scenario=None, adversary=None):
         self.ppo, self.torch, self.cases = ppo, torch, cases
         self.lag = lag
         self.episode = self.train_steps = 0
@@ -29,16 +30,27 @@ class _StageState:
         self.switcher = switcher
         self.reference_kl = reference_kl
         self.ppo_decision_interval_s = ppo_decision_interval_s
+        self.scenario, self.adversary = scenario, adversary
 
     def save(self):
-        return dict(episode=self.episode, train_steps=self.train_steps, cases=self.cases,
-                    policy=self.ppo.policy.state_dict(), optimizer=self.ppo.optimizer.state_dict(),
-                    rng=self.torch.get_rng_state(), lag=vars(self.lag).copy(), last_eval_step=self.last_eval_step,
-                    asm=vars(self.switcher).copy() if self.switcher else None, reference_kl=self.reference_kl,
-                    ppo_decision_interval_s=self.ppo_decision_interval_s,
-                    ppo_buffer=vars(self.ppo.buffer).copy() if self.switcher else None)
+        model = self.ppo.model if self.scenario else self.ppo.policy
+        state = dict(episode=self.episode, train_steps=self.train_steps, cases=self.cases,
+                     policy=model.state_dict(), optimizer=self.ppo.optimizer.state_dict(),
+                     rng=self.torch.get_rng_state(), lag=vars(self.lag).copy(), last_eval_step=self.last_eval_step,
+                     asm=vars(self.switcher).copy() if self.switcher else None, reference_kl=self.reference_kl,
+                     ppo_decision_interval_s=self.ppo_decision_interval_s)
+        if self.scenario:
+            state.update(scenario=self.scenario, memory=self.adversary.memory.save(),
+                         ppo_buffer=list(self.adversary.rows))
+            if self.ppo.device.type == 'cuda':
+                state['cuda_rng'] = self.torch.cuda.get_rng_state(self.ppo.device)
+        else:
+            state['ppo_buffer'] = vars(self.ppo.buffer).copy() if self.switcher else None
+        return state
 
     def load(self, state):
+        if state.get('scenario') != self.scenario:
+            raise ValueError('Resume Stage 2 with its original background policy and scenario configuration')
         if state['cases'] != self.cases:
             raise ValueError('Stage 2 resume requires the same ordered failure case list')
         if state.get('reference_kl', False) != self.reference_kl:
@@ -52,11 +64,19 @@ class _StageState:
             if asm['threshold'] != self.switcher.threshold:
                 raise ValueError('Resume Stage 2 with its original ASM threshold')
             vars(self.switcher).update(asm)
-            vars(self.ppo.buffer).update(state['ppo_buffer'])
         self.episode, self.train_steps = state['episode'], state['train_steps']
         self.last_eval_step = state.get('last_eval_step', -1)
-        self.ppo.policy.load_state_dict(state['policy'])
-        self.ppo.policy_old.load_state_dict(state['policy'])
+        if self.scenario:
+            self.ppo.model.load_state_dict(state['policy'])
+            self.adversary.memory.load(state['memory'])
+            self.adversary.rows[:] = state['ppo_buffer']
+            if self.ppo.device.type == 'cuda':
+                self.torch.cuda.set_rng_state(state['cuda_rng'], self.ppo.device)
+        else:
+            if self.switcher:
+                vars(self.ppo.buffer).update(state['ppo_buffer'])
+            self.ppo.policy.load_state_dict(state['policy'])
+            self.ppo.policy_old.load_state_dict(state['policy'])
         self.ppo.optimizer.load_state_dict(state['optimizer'])
         self.torch.set_rng_state(state['rng'])
         vars(self.lag).update(state['lag'])
@@ -69,13 +89,14 @@ def train_adversarial(agent, env, replay, logger, args, lag, *, config, seed, us
     if switching not in ('fixed', 'adaptive'):
         raise ValueError('Stage 2 switching must be fixed or adaptive')
     adaptive = switching == 'adaptive'
+    scenario_path = getattr(config, 'scenario_config', '')
     reference_kl = getattr(config, 'reference_kl_enabled', False)
     if reference_kl and use_dual:
         raise ValueError('Stage 2 reference KL requires use_dual_policy=False')
     if adaptive and (use_dual or config.ppo_update_samples < 1):
         raise ValueError('Adaptive Stage 2 requires use_dual_policy=False and a positive PPO sample threshold')
     if ((config.ppo_episodes < 0 if adaptive else config.ppo_episodes < 1) or
-            not 0 <= config.activation_lower < config.activation_upper <= 2):
+            (not scenario_path and not 0 <= config.activation_lower < config.activation_upper <= 2)):
         raise ValueError('Invalid PPO phase length or activation interval')
     if not resumed and not args.from_checkpoint:
         raise ValueError('Nanhu Stage 2 requires the Stage 1 checkpoint via --run.from_checkpoint')
@@ -95,17 +116,32 @@ def train_adversarial(agent, env, replay, logger, args, lag, *, config, seed, us
                       for i in (n * len(held) // count for n in range(count))]
     import torch
     torch.manual_seed(seed)
-    module = _load_ga2ad(config.ga2ad_dir, 'PPO')
-    activation = _load_ga2ad(config.ga2ad_dir, 'asm')
-    module.device = torch.device('cpu')
-    ppo = module.PPO(STATE_SIZE, (CANDIDATES, len(ACCELERATIONS)),
-                     config.actor_lr, config.critic_lr, .99, 4, .2, False)
-    ppo_decision_interval_s = getattr(config, 'ppo_decision_interval_s', 0.)
-    adversary = BackgroundAdversary(ppo, activation.activation_value,
-        lambda value: activation.activation_flag(value, config.activation_lower, config.activation_upper),
-        decision_interval_s=ppo_decision_interval_s)
+    scenario = None
+    if scenario_path:
+        # NanhuCosim has added the selected co-simulation project to sys.path.
+        cfg = json.loads(Path(scenario_path).read_text(encoding='utf-8-sig'))
+        if not isinstance(cfg, dict) or cfg.get('policy') != 'qwen_residual':
+            raise ValueError('Stage 2 scenario_config requires policy=qwen_residual')
+        from traffic_ppo.interaction import build_interaction
+        spec, ppo, adversary = build_interaction(cfg, output=Path(args.logdir))
+        scenario = dict(config=cfg, spec=spec, ppo_episodes=config.ppo_episodes,
+                        update_samples=config.ppo_update_samples if adaptive else None)
+        ppo_decision_interval_s = 0.
+        activation = _load_ga2ad(config.ga2ad_dir, 'asm') if adaptive else None
+        print(f'[nanhu stage2] Qwen residual PPO on every physics tick ({scenario_path})')
+    else:
+        module = _load_ga2ad(config.ga2ad_dir, 'PPO')
+        activation = _load_ga2ad(config.ga2ad_dir, 'asm')
+        module.device = torch.device('cpu')
+        ppo = module.PPO(STATE_SIZE, (CANDIDATES, len(ACCELERATIONS)),
+                         config.actor_lr, config.critic_lr, .99, 4, .2, False)
+        ppo_decision_interval_s = getattr(config, 'ppo_decision_interval_s', 0.)
+        adversary = BackgroundAdversary(ppo, activation.activation_value,
+            lambda value: activation.activation_flag(value, config.activation_lower, config.activation_upper),
+            decision_interval_s=ppo_decision_interval_s)
     switcher = activation.AdaptiveSwitch(config.asm_threshold) if adaptive else None
-    stage = _StageState(ppo, torch, cases, lag, switcher, reference_kl, ppo_decision_interval_s)
+    stage = _StageState(ppo, torch, cases, lag, switcher, reference_kl, ppo_decision_interval_s,
+                        scenario=scenario, adversary=adversary)
     step = logger.step
     checkpoint = embodied.Checkpoint(embodied.Path(args.logdir) / 'checkpoint.ckpt', parallel=False)
     checkpoint.step = step
@@ -213,11 +249,17 @@ def train_adversarial(agent, env, replay, logger, args, lag, *, config, seed, us
                             next_is_ppo=int((warmup and stage.episode + 1 < config.ppo_episodes) or
                                             switcher.phase == 'BV')), prefix='stage2/asm')
         if phase == 'ppo':
+            samples = sum(row.active for row in adversary.rows) if scenario else sum(ppo.buffer.active_masks)
             if (not adaptive or int(step) >= args.steps or
-                    sum(ppo.buffer.active_masks) >= config.ppo_update_samples or
+                    samples >= config.ppo_update_samples or
                     (warmup and stage.episode + 1 == config.ppo_episodes) or
                     (not warmup and switcher.phase == 'TV')):
-                logger.add(ppo.update(), prefix='ppo')
+                if scenario:
+                    # Episode ends already carry their own terminal or timeout bootstrap.
+                    logger.add(ppo.update(adversary.rows, 0.), prefix='ppo')
+                    adversary.rows.clear()
+                else:
+                    logger.add(ppo.update(), prefix='ppo')
         elif args.use_cost and not dual:
             lag.pid_update(episode['cost'], int(step))
         stage.episode += 1
